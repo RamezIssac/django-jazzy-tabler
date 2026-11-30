@@ -5,7 +5,7 @@
     <div class="tabular inline-related {% if forloop.last %}last-related{% endif %}">
         {{ inline_admin_formset.formset.management_form }}
         <fieldset class="module {{ inline_admin_formset.classes }}">
-            {{ inline_admin_formset.formset.non_form_errors }}
+            <div id="errors-{{ inline_admin_formset.formset.prefix }}-__all__">{{ inline_admin_formset.formset.non_form_errors }}</div>
             <div class="table-responsive">
             <table class="table table-vcenter table-nowrap">
                 <thead><tr>
@@ -23,7 +23,7 @@
                 <tbody>
                 {% for inline_admin_form in inline_admin_formset %}
                     {% if inline_admin_form.form.non_field_errors %}
-                        <tr class="row-form-errors"><td colspan="{{ inline_admin_form|cell_count }}">{{ inline_admin_form.form.non_field_errors }}</td></tr>
+                        <tr class="row-form-errors"><td colspan="{{ inline_admin_form|cell_count }}" id="errors-{{ inline_admin_form.form.prefix }}-__all__">{{ inline_admin_form.form.non_field_errors }}</td></tr>
                     {% endif %}
                     <tr class="form-row{% if inline_admin_form.original or inline_admin_form.show_url %} has_original{% endif %}{% if forloop.last and inline_admin_formset.has_add_permission %} empty-form{% endif %}"
                         id="{{ inline_admin_formset.formset.prefix }}-{% if not forloop.last %}{{ forloop.counter0 }}{% else %}empty{% endif %}">
@@ -74,7 +74,7 @@
                                                 <p>{{ field.contents }}</p>
                                             {% else %}
                                                 {{ field.field }}
-                                                <div class="help-block text-danger small">
+                                                <div class="help-block text-danger small" id="errors-{{ field.field.html_name }}">
                                                     {{ field.field.errors.as_ul }}
                                                 </div>
                                             {% endif %}

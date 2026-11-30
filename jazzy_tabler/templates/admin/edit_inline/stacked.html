@@ -3,7 +3,7 @@
     <fieldset class="module {{ inline_admin_formset.classes }}">
         <div>
             {{ inline_admin_formset.formset.management_form }}
-            {{ inline_admin_formset.formset.non_form_errors }}
+            <div id="errors-{{ inline_admin_formset.formset.prefix }}-__all__">{{ inline_admin_formset.formset.non_form_errors }}</div>
 
             {% for inline_admin_form in inline_admin_formset %}
                 <div class="panel inline-related{% if inline_admin_form.original or inline_admin_form.show_url %} has_original{% endif %}{% if forloop.last and inline_admin_formset.has_add_permission %} empty-form last-related{% endif %}"
@@ -46,7 +46,7 @@
                             {% endif %}
                         </div>
                         <div class="card-body">
-                            {% if inline_admin_form.form.non_field_errors %}{{ inline_admin_form.form.non_field_errors }}{% endif %}
+                            <div id="errors-{{ inline_admin_form.form.prefix }}-__all__">{{ inline_admin_form.form.non_field_errors }}</div>
                             {% for fieldset in inline_admin_form %}
                                 {% include "admin/includes/fieldset.html" %}
                             {% endfor %}
