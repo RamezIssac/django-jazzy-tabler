@@ -48,6 +48,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   "Blog administration", "Select post to change" and "Change history: ..." respectively.
 - Login and logged-out cards show `title` as their heading; the login welcome sign sits under it.
 - The password change pages' `<title>` keeps the " | site title" suffix.
+- The `title` block loads `jazzy_settings` itself, so rendering it alone (an htmx partial
+  response) keeps the " | site title" suffix.
 - `tests/test_page_titles.py` checks `<title>`, `<meta charset>`, `<meta name="viewport">`
   and the visible heading on every stock admin page.
 

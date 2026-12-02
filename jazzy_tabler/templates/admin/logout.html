@@ -4,7 +4,7 @@
 {% get_jazzy_settings request as jazzy_settings %}
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 
-{% block title %}{% trans 'Logged out' %} | {{ jazzy_settings.site_title }}{% endblock %}
+{% block title %}{% get_jazzy_settings request as jazzy_settings %}{% trans 'Logged out' %} | {{ jazzy_settings.site_title }}{% endblock %}
 
 {% block content %}
     <div class="text-center mb-4">
