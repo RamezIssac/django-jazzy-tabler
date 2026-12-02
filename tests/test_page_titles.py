@@ -1,11 +1,14 @@
 """Every stock admin page carries its Django ``title`` in <title> and in the visible heading.
 
-Also guards the <meta charset> and <meta name="viewport"> tags. One case per page x check.
+Also guards the <meta charset> and <meta name="viewport"> tags, and the ``title`` block rendered
+alone (as an htmx partial response does). One case per page x check.
 """
 
 from html.parser import HTMLParser
 
 import pytest
+from django.template import RequestContext
+from django.template.loader_tags import BlockNode, ExtendsNode
 
 from jazzy_tabler.settings import get_settings
 
@@ -47,6 +50,18 @@ class PageHead(HTMLParser):
             heading[1] += data
 
 
+def render_block_alone(template, name, context):
+    """Render one block of ``template`` without the surrounding template, following ``{% extends %}``."""
+    nodelist = template.nodelist
+    while True:
+        for node in nodelist.get_nodes_by_type(BlockNode):
+            if node.name == name:
+                with context.bind_template(template):
+                    return node.render(context)
+        parent_name = nodelist.get_nodes_by_type(ExtendsNode)[0].parent_name.resolve(context)
+        nodelist = template.engine.get_template(parent_name).nodelist
+
+
 def _post():
     """Return the first seeded post."""
     from demo.blog.models import Post
@@ -71,7 +86,7 @@ PAGES = {
     "logout": lambda c: c.post("/admin/logout/"),
 }
 ANONYMOUS_PAGES = {"login"}
-CHECKS = ["title-tag", "meta-charset", "meta-viewport", "visible-heading"]
+CHECKS = ["title-tag", "meta-charset", "meta-viewport", "visible-heading", "title-block-alone"]
 
 
 @pytest.mark.django_db
@@ -82,14 +97,19 @@ def test_page_title_and_meta(page, check, seeded, admin_client, client):
     response = PAGES[page](client if page in ANONYMOUS_PAGES else admin_client)
     assert response.status_code == 200
     title = str(response.context["title"])
+    expected_title = f"{title} | {get_settings()['site_title']}"
     parsed = PageHead()
     parsed.feed(response.content.decode())
 
     if check == "title-tag":
-        assert " ".join(parsed.title.split()) == f"{title} | {get_settings()['site_title']}"
+        assert " ".join(parsed.title.split()) == expected_title
     elif check == "meta-charset":
         assert any(meta.get("charset", "").lower() == "utf-8" for meta in parsed.metas)
     elif check == "meta-viewport":
         assert any(meta.get("name") == "viewport" and meta.get("content") for meta in parsed.metas)
+    elif check == "title-block-alone":
+        template = response.templates[0]
+        context = RequestContext(response.wsgi_request, {"title": response.context["title"]})
+        assert " ".join(render_block_alone(template, "title", context).split()) == expected_title
     else:
         assert title in parsed.headings, f"no heading {title!r} in {parsed.headings}"
