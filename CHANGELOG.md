@@ -42,6 +42,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`accent-color`) in light and dark mode, including inside the dark sidebar.
 - `<meta name="color-scheme">` on the admin, login and error pages, kept in sync
   with the stored theme mode and the dark-mode toggle.
+- The page heading (`{% block content_title %}`) now defaults to Django's `title` on every
+  admin page, with `subtitle` (the object name on the change form) under it. The change form,
+  index, app index, changelist and history headings show "Change post", "Site administration",
+  "Blog administration", "Select post to change" and "Change history: ..." respectively.
+- Login and logged-out cards show `title` as their heading; the login welcome sign sits under it.
+- The password change pages' `<title>` keeps the " | site title" suffix.
+- `tests/test_page_titles.py` checks `<title>`, `<meta charset>`, `<meta name="viewport">`
+  and the visible heading on every stock admin page.
 
 ## [0.3.0] - 2026-11-19
 

@@ -5,7 +5,8 @@
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 
 {% block content %}
-    <h2 class="h2 text-center mb-4">{{ jazzy_settings.welcome_sign }}</h2>
+    <h2 class="page-title justify-content-center mb-1">{{ title }}</h2>
+    <p class="text-center text-secondary mb-4">{{ jazzy_settings.welcome_sign }}</p>
 
     <form action="{{ app_path }}" method="post">
         {% csrf_token %}
