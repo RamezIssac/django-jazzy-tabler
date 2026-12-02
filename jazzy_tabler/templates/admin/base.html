@@ -383,6 +383,7 @@
 
             <div class="page-body">
                 <div class="container-fluid">
+                    <div id="admin-htmx-messages">
                     {% block messages %}
                         {% for message in messages %}
                             {% if message.tags == 'success' %}
@@ -420,6 +421,7 @@
                             {% endif %}
                         {% endfor %}
                     {% endblock messages %}
+                    </div>
 
                     <div class="row">
                         {% block content %}{% endblock %}

@@ -36,13 +36,13 @@
                     {% else %}
                         {{ field.field }}
                     {% endif %}
-                    <div class="text-danger small">
+                    <div class="text-danger small"{% if not line.fields|length == 1 and not field.is_readonly %} id="errors-{{ field.field.html_name }}"{% endif %}>
                         {% if not line.fields|length == 1 and not field.is_readonly %}{{ field.errors }}{% endif %}
                     </div>
                     {% if field.field.help_text %}
                         <small class="form-hint">{{ field.field.help_text|safe }}</small>
                     {% endif %}
-                    <div class="text-danger small">
+                    <div class="text-danger small"{% if line.fields|length == 1 and not field.is_readonly %} id="errors-{{ field.field.html_name }}"{% endif %}>
                         {% if line.fields|length == 1 %}{{ line.errors }}{% endif %}
                     </div>
                 </div>

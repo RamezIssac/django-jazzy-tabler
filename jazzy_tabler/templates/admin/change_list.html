@@ -37,6 +37,7 @@
 {% block page_actions %}{% change_list_object_tools %}{% endblock %}
 
 {% block content %}
+<div id="content-main" class="col-12">
 
     {% block date_hierarchy %}{% if cl.date_hierarchy %}{% date_hierarchy cl %}{% endif %}{% endblock %}
 
@@ -82,7 +83,7 @@
     <div class="col-12">
         <div>
             <form id="changelist-form" method="post"{% if cl.formset and cl.formset.is_multipart %}enctype="multipart/form-data"{% endif %} novalidate>{% csrf_token %}
-                <div id="content-main">
+                <div>
                     {% if cl.formset and cl.formset.errors %}
                     <div class="alert alert-warning" role="alert">
                         {% if cl.formset.total_error_count == 1 %}
@@ -128,6 +129,7 @@
         </div>
         <br class="clear"/>
     </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}

@@ -20,9 +20,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Demo: `seed_demo --reset`, real migrations for the `blog` app, and a
   `demo.settings_hosted` deployment (read-only demo account, periodic data
   reset, Turnstile and django-axes on the login).
+- DOM hooks for an htmx companion package (django-admin-htmx). Pages render
+  the same without it.
+  - `admin/base.html`: `<div id="admin-htmx-messages">` wraps the `messages`
+    block.
+  - Field error slots: the element that prints a field's errors has
+    `id="errors-<html_name>"` (`errors-title`, `errors-comments-0-text`) in
+    `admin/includes/fieldset.html` (also used by stacked inlines) and
+    `admin/edit_inline/tabular.html`.
+  - Non-field error slots: `errors-__all__` in `admin/change_form.html`,
+    `errors-<prefix>-__all__` for an inline formset and
+    `errors-<prefix>-<n>-__all__` for an inline row.
+  - `jazzy_tabler/js/change_list.js`: the changelist widget setup also runs on
+    `htmx:load` when the event target is `#content-main`.
 
 ### Changed
 
+- `admin/change_list.html`: `<div id="content-main" class="col-12">` is the
+  root of the `content` block and holds the search form, filters and the
+  changelist form. The `#content-main` inside `#changelist-form` is removed.
 - Change form redesign: one sheet with a fixed label gutter, fields sized by
   data type, underline tabs, a sticky action bar with one primary Save and
   Delete at the far end, quieter stacked inlines, a compact date/time row.
