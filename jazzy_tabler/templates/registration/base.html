@@ -22,7 +22,7 @@
         })();
     </script>
 
-    <title>{% block title %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
+    <title>{% block title %}{% get_jazzy_settings request as jazzy_settings %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="{% static "vendor/fontawesome-free/css/all.min.css" %}">
