@@ -658,6 +658,11 @@ select:not(.form-select):not([multiple]):focus {
     margin-bottom: .375rem;
 }
 
+/* Page actions wrap below the title before they squeeze it into a sliver. */
+.page-header .row > .col {
+    min-width: min(100%, 14rem);
+}
+
 .page-body {
     margin-top: calc(var(--tblr-page-padding, 1.5rem) / 2);
 }

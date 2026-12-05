@@ -153,6 +153,29 @@ def test_page_title_groups_with_content(page, demo_server):
     )
 
 
+def test_long_page_action_wraps_below_title_on_phone(demo_server, browser):
+    """A wide Add button on a phone moves below the title, not over it (issue #17)."""
+    context = fresh_context(browser, demo_server.base_url, "light")
+    phone = context.new_page()
+    login(phone, demo_server.base_url)
+    phone.set_viewport_size({"width": 412, "height": 915})
+    phone.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    phone.locator(".page-header a[href$='/add/']").first.evaluate(
+        "el => { el.lastChild.textContent = ' Add purchase order line approval request'; }"
+    )
+
+    title = phone.locator(".page-header .page-title")
+    overflow = title.evaluate("el => el.scrollWidth - el.clientWidth")
+    title_box = title.bounding_box()
+    add_box = phone.locator(".page-header a[href$='/add/']").first.bounding_box()
+    context.close()
+
+    assert overflow <= 0, f"title text overflows its column by {overflow}px"
+    assert add_box["y"] >= title_box["y"] + title_box["height"], (
+        f"Add button {add_box} overlaps title {title_box}"
+    )
+
+
 def test_submit_buttons_match_theme_button_family(page, demo_server):
     """Submit-row buttons and the changelist Add button must be one family."""
     page.goto(f"{demo_server.base_url}/admin/blog/post/1/change/", wait_until="networkidle")
