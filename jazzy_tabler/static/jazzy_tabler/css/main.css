@@ -927,6 +927,18 @@ a.button:hover {
     max-width: var(--jazzy-longfield-w);
 }
 
+/* Table widgets (e.g. a permissions grid) take the full field column; below xl the label stacks above. */
+.change-form .form-group .col-sm-9 > .related-widget-wrapper:has(table) {
+    max-width: none;
+}
+
+@media (max-width: 1199.98px) {
+    .change-form .form-group .row:has(> .col-sm-9 > .related-widget-wrapper table) > * {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
 .change-form .form-group .col-sm-9 > input[type="checkbox"] {
     margin-top: .6875rem;
 }
