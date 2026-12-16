@@ -109,12 +109,12 @@ def get_app_admin_urls(app: str, admin_site: str = "admin") -> List[Dict[str, An
     return models
 
 
-def set_fields(value: Any) -> Any:
+def non_default_fields(value: Any) -> Any:
     """A dataclass instance (jazzmin 4 `Settings` or menu entry) as a dict of the fields set away from their defaults.
 
     Any other value is returned as it is.
     """
-    if not dataclasses.is_dataclass(value) or isinstance(value, type):
+    if not dataclasses.is_dataclass(value):
         return value
     fields = {}
     for field in dataclasses.fields(value):
@@ -142,7 +142,7 @@ def visible_links(user: AbstractUser, links: Any, request: Optional[HttpRequest]
         links = links(request) if request is not None else []
     return [
         link
-        for link in map(set_fields, links)
+        for link in map(non_default_fields, links)
         if all(user.has_perm(perm) for perm in link.get("permissions", []))
         and (not link.get("is_visible") or (request is not None and link["is_visible"](request)))
     ]
