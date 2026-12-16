@@ -56,7 +56,7 @@ def test_color_scheme_meta_follows_mode_and_toggle(demo_server, browser, mode):
     meta = "document.querySelector('meta[name=color-scheme]').getAttribute('content')"
 
     assert page.evaluate(meta) == mode
-    page.click("#jazzy-mode-toggle")
+    page.click(".jazzy-mode-toggle:visible")
     assert page.evaluate(meta) == ("light" if mode == "dark" else "dark")
     context.close()
 

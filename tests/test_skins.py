@@ -75,7 +75,7 @@ def test_chooser_lists_stock_and_every_skin(admin_client, settings):
     settings.JAZZY_UI_TWEAKS = {"skin_chooser": True}
     content = admin_client.get("/admin/").content.decode()
 
-    assert 'id="jazzy-skin-chooser"' in content
+    assert "jazzy-skin-chooser" in content
     assert 'data-jazzy-skin-choice=""' in content
     for name in SKINS:
         assert f'data-jazzy-skin-choice="{name}"' in content
@@ -104,8 +104,8 @@ def test_chooser_switches_and_remembers_the_skin(demo_server, browser):
     skin = "document.documentElement.getAttribute('data-jazzy-skin')"
     href = "document.getElementById('jazzy-skin-css').getAttribute('href')"
 
-    page.click("#jazzy-skin-chooser > a")
-    page.click('[data-jazzy-skin-choice="sus4"]')
+    page.click(".jazzy-skin-chooser > a:visible")
+    page.click('[data-jazzy-skin-choice="sus4"]:visible')
     assert page.evaluate(skin) == "sus4"
     assert page.evaluate(href).endswith("skins/sus4.css")
     # The swapped stylesheet loads asynchronously; its font stack proves it applied.
@@ -115,8 +115,8 @@ def test_chooser_switches_and_remembers_the_skin(demo_server, browser):
     assert page.evaluate(skin) == "sus4"
     assert page.get_attribute('[data-jazzy-skin-choice="sus4"]', "aria-pressed") == "true"
 
-    page.click("#jazzy-skin-chooser > a")
-    page.click('[data-jazzy-skin-choice=""]')
+    page.click(".jazzy-skin-chooser > a:visible")
+    page.click('[data-jazzy-skin-choice=""]:visible')
     assert page.evaluate(skin) is None
     assert page.evaluate(href) is None
 

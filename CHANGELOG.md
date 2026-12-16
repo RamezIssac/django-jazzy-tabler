@@ -58,6 +58,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   single-page change forms open inline sections with a heading.
 - Table widgets in a change form (a permissions grid, for example) take the
   full field column; below the `xl` breakpoint the label stacks above them.
+- The dark-mode toggle and the skin chooser render from
+  `jazzy_tabler/includes/theme_controls.html` in both headers. Their DOM hooks
+  are classes: `#jazzy-mode-toggle`, `#jazzy-mode-icon-dark` and
+  `#jazzy-mode-icon-light` become `.jazzy-mode-toggle`, `.jazzy-mode-icon-dark`
+  and `.jazzy-mode-icon-light`.
 
 ### Fixed
 
@@ -94,6 +99,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `form="changelist-search"`. A filter that renders its own `<form>`
   (django-admin-rangefilter) no longer nests inside it and stops the search bar
   from submitting (jazzmin #740).
+- Phones and tablets (below the `lg` breakpoint) get the skin menu and the
+  dark-mode toggle in the mobile header, next to the user menu.
 
 ## [0.3.0] - 2026-11-19
 
