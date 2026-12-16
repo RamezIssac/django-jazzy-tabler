@@ -5,6 +5,78 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
+### Added
+
+- Skins: ten CSS-only skins (`major`, `minor`, `tritone`, `sus4`, `dominant`,
+  `harmonic-minor`, `lydian`, `blue-note`, `altered`, `dorian`) chosen with
+  `JAZZY_UI_TWEAKS["skin"]`. The skin sets `data-jazzy-skin` on `<html>` and
+  loads one stylesheet after the theme's on the admin, login and error pages.
+  An unknown name logs a warning and falls back to stock. Bundled OFL fonts
+  (Inter, Geist, IBM Plex Sans, Plus Jakarta Sans, Source Serif 4).
+- Skin chooser: `JAZZY_UI_TWEAKS["skin_chooser"] = True` adds a palette menu
+  next to the dark-mode toggle. The pick is kept in `localStorage` like the
+  theme mode; the configured `skin` stays the default.
+- `{% block login_extra %}` in `admin/login.html` for login hints or a captcha.
+- Demo: `seed_demo --reset`, real migrations for the `blog` app, and a
+  `demo.settings_hosted` deployment (read-only demo account, periodic data
+  reset, Turnstile and django-axes on the login).
+- DOM hooks for an htmx companion package (django-admin-htmx). Pages render
+  the same without it.
+  - `admin/base.html`: `<div id="admin-htmx-messages">` wraps the `messages`
+    block.
+  - Field error slots: the element that prints a field's errors has
+    `id="errors-<html_name>"` (`errors-title`, `errors-comments-0-text`) in
+    `admin/includes/fieldset.html` (also used by stacked inlines) and
+    `admin/edit_inline/tabular.html`.
+  - Non-field error slots: `errors-__all__` in `admin/change_form.html`,
+    `errors-<prefix>-__all__` for an inline formset and
+    `errors-<prefix>-<n>-__all__` for an inline row.
+  - `jazzy_tabler/js/change_list.js`: the changelist widget setup also runs on
+    `htmx:load` when the event target is `#content-main`.
+  - The inline trash button fires a bubbling `change` event on the row's
+    `DELETE` checkbox and marks the row with the `jazzy-deleted` class.
+
+### Changed
+
+- `admin/change_list.html`: `<div id="content-main" class="col-12">` is the
+  root of the `content` block and holds the search form, filters and the
+  changelist form. The `#content-main` inside `#changelist-form` is removed.
+- Change form redesign: one sheet with a fixed label gutter, fields sized by
+  data type, underline tabs, a sticky action bar with one primary Save and
+  Delete at the far end, quieter stacked inlines, a compact date/time row.
+- The account menu shows a cog icon when no `user_avatar` image is set.
+- Top search icon centred on the small search input; pagination spacing below
+  the changelist table; the select2 clear button sits before the arrow;
+  single-page change forms open inline sections with a heading.
+- Table widgets in a change form (a permissions grid, for example) take the
+  full field column; below the `xl` breakpoint the label stacks above them.
+
+### Fixed
+
+- Keyboard focus is visible: a 2px `:focus-visible` outline in the link colour
+  on buttons, links, nav items and form fields. Tabler drew only a translucent
+  box-shadow ring, below 3:1 contrast and lost in forced-colours mode.
+- Forced-colours (Windows High Contrast) mode outlines the active sidebar link
+  (its state was a background tint only) and pins card and action-bar borders.
+- Native checkboxes, radios and range inputs use the theme link colour
+  (`accent-color`) in light and dark mode, including inside the dark sidebar.
+- `<meta name="color-scheme">` on the admin, login and error pages, kept in sync
+  with the stored theme mode and the dark-mode toggle.
+- The page heading (`{% block content_title %}`) now defaults to Django's `title` on every
+  admin page, with `subtitle` (the object name on the change form) under it. The change form,
+  index, app index, changelist and history headings show "Change post", "Site administration",
+  "Blog administration", "Select post to change" and "Change history: ..." respectively.
+- Login and logged-out cards show `title` as their heading; the login welcome sign sits under it.
+- The password change pages' `<title>` keeps the " | site title" suffix.
+- The `title` block loads `jazzy_settings` itself, so rendering it alone (an htmx partial
+  response) keeps the " | site title" suffix.
+- `tests/test_page_titles.py` checks `<title>`, `<meta charset>`, `<meta name="viewport">`
+  and the visible heading on every stock admin page.
+- Page actions wrap below the title on narrow screens: a long button such as
+  "Add <verbose_name>" no longer squeezes the title column (#17).
+
 ## [0.3.0] - 2026-11-19
 
 ### Added

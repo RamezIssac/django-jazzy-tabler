@@ -1,0 +1,8 @@
+{
+  "QA601": {
+    "demo/admin_inventory.py::_changelist_extras": 20,
+    "jazzy_tabler/templatetags/jazzy_tabler.py::action_message_to_list": 22,
+    "jazzy_tabler/templatetags/jazzy_tabler.py::jazzy_list_filter": 19,
+    "jazzy_tabler/utils.py::make_menu": 20
+  }
+}

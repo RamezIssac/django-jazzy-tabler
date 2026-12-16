@@ -5,7 +5,8 @@
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 
 {% block content %}
-    <h2 class="h2 text-center mb-4">{{ jazzy_settings.welcome_sign }}</h2>
+    <h2 class="page-title justify-content-center mb-1">{{ title }}</h2>
+    <p class="text-center text-secondary mb-4">{{ jazzy_settings.welcome_sign }}</p>
 
     <form action="{{ app_path }}" method="post">
         {% csrf_token %}
@@ -67,6 +68,9 @@
                 <input type="password" name="password" id="id_password" class="form-control" placeholder="{{ form.password.label }}" autocomplete="current-password" required>
             </div>
         </div>
+
+        {# Extension point: hints or a captcha widget above the submit button. #}
+        {% block login_extra %}{% endblock login_extra %}
 
         <div class="form-footer">
             <button type="submit" class="btn {{ jazzy_ui.button_classes.primary }} w-100">
