@@ -133,32 +133,37 @@ def get_view_permissions(user: AbstractUser) -> Set[str]:
     return {x.replace("view_", "") for x in lower_perms if "view" in x or "change" in x}
 
 
+def visible_links(user: AbstractUser, links: Any, request: Optional[HttpRequest]) -> List[Dict[str, Any]]:
+    """`links` (dicts or jazzmin 4 entries, or a function of the request returning them) as dicts the user may see.
+
+    A link shows when the user has all its `permissions` and its `is_visible(request)`, if set, is true.
+    """
+    if callable(links):
+        links = links(request) if request is not None else []
+    return [
+        link
+        for link in map(set_fields, links)
+        if all(user.has_perm(perm) for perm in link.get("permissions", []))
+        and (not link.get("is_visible") or (request is not None and link["is_visible"](request)))
+    ]
+
+
 def make_menu(
     user: AbstractUser,
     links: List[Dict[str, Any]],
     options: Dict[str, Any],
+    *,
     allow_appmenus: bool = True,
     admin_site: str = "admin",
     request: Optional[HttpRequest] = None,
 ) -> List[Dict[str, Any]]:
-    """The menu items for `links`: dicts or jazzmin 4 entries, or a function of the request returning them.
-
-    A link shows when the user has all its `permissions` and its `is_visible(request)`, if set, is true.
-    """
+    """The menu items for the `links` the user may see, see `visible_links`."""
     if not user:
         return []
-    if callable(links):
-        links = links(request) if request is not None else []
 
     model_permissions = get_view_permissions(user)
     menu = []
-    for link in map(set_fields, links):
-        if not all(user.has_perm(perm) for perm in link.get("permissions", [])):
-            continue
-        is_visible = link.get("is_visible")
-        if is_visible and (request is None or not is_visible(request)):
-            continue
-
+    for link in visible_links(user, links, request):
         if "url" in link:
             menu.append(
                 {
