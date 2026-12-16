@@ -68,6 +68,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   response) keeps the " | site title" suffix.
 - `tests/test_page_titles.py` checks `<title>`, `<meta charset>`, `<meta name="viewport">`
   and the visible heading on every stock admin page.
+- Branding (`site_title`, `site_header`, `site_brand` defaults) comes from the AdminSite
+  serving the request, not the site named `admin`. A second site shows its own header and
+  title, as in stock Django (jazzmin #719).
+- The language chooser's `next` URL drops only a leading `/<lang>/`:
+  `/en/admin/library/garden/1/change/` no longer becomes `/admin/library/gard1/change/`
+  (jazzmin #529).
+- `ModelAdmin.save_on_top` adds a submit row above the change form, in a
+  `{% block submit_buttons_top %}` as in stock Django (jazzmin #753).
+- List filters sit beside the changelist search form and join it with
+  `form="changelist-search"`. A filter that renders its own `<form>`
+  (django-admin-rangefilter) no longer nests inside it and stops the search bar
+  from submitting (jazzmin #740).
 
 ## [0.3.0] - 2026-11-19
 

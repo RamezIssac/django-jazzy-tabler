@@ -1,4 +1,5 @@
 import pytest
+from django.contrib import admin
 from django.test import override_settings
 
 from demo.blog.models import Category, Post
@@ -118,3 +119,16 @@ def test_changeform_renders_tabular_inline_formset(admin_client):
     assert 'name="posts-TOTAL_FORMS"' in content
     assert 'name="posts-0-title"' in content
     assert 'value="Hello world"' in content
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("buttons_below", [True, False])
+@pytest.mark.parametrize(("save_on_top", "save_buttons"), [(True, 2), (False, 1)])
+def test_changeform_honours_save_on_top(admin_client, settings, monkeypatch, buttons_below, save_on_top, save_buttons):
+    """`ModelAdmin.save_on_top` adds a second submit row above the form, as in stock Django."""
+    settings.JAZZY_SETTINGS = {"changeform_show_buttons_below": buttons_below}
+    monkeypatch.setattr(admin.site._registry[Post], "save_on_top", save_on_top)
+
+    content = admin_client.get("/admin/blog/post/add/").content.decode()
+
+    assert content.count('name="_save"') == save_buttons

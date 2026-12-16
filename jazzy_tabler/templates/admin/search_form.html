@@ -1,14 +1,15 @@
 {% load i18n static admin_list jazzy_tabler %}
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 
-<div class="col-12 pb-4" id="change-list-filters">
-    <form id="changelist-search" class="d-flex flex-wrap gap-2 align-items-center" method="GET">
-        {% block filters %}
-            {% if cl.has_filters %}
-                {% for spec in cl.filter_specs %}{% jazzy_list_filter cl spec %}{% endfor %}
-            {% endif %}
-        {% endblock %}
+{# Filters sit beside the form, not in it: an app filter may bring its own <form>. Ours join via form=. #}
+<div class="col-12 pb-4 d-flex flex-wrap gap-2 align-items-center" id="change-list-filters">
+    {% block filters %}
+        {% if cl.has_filters %}
+            {% for spec in cl.filter_specs %}{% jazzy_list_filter cl spec %}{% endfor %}
+        {% endif %}
+    {% endblock %}
 
+    <form id="changelist-search" class="d-flex flex-wrap gap-2 align-items-center" method="GET">
         {% if cl.search_fields %}
             <input class="form-control" style="width: auto; min-width: 250px;" type="text" name="{{ search_var }}" value="{{ cl.query }}" id="searchbar"
                 {% if cl.search_help_text %} placeholder="{{ cl.search_help_text }}{% endif %}">
