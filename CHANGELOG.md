@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- django-jazzmin 4 settings in the `JAZZMIN_SETTINGS` fallback: a `Settings`
+  instance, `Link` / `Model` / `App` menu entries, menus given as a function of
+  the request, and `is_visible` on menu links. These used to raise on every
+  admin page (HTTP 500), and `is_visible` links showed to everyone. `side_menu`,
+  `Group` entries, `dashboard_counts` and `JAZZMIN_UI_TWEAKS` are ignored (see
+  `docs/settings.md`).
 - Skins: ten CSS-only skins (`major`, `minor`, `tritone`, `sus4`, `dominant`,
   `harmonic-minor`, `lydian`, `blue-note`, `altered`, `dorian`) chosen with
   `JAZZY_UI_TWEAKS["skin"]`. The skin sets `data-jazzy-skin` on `<html>` and

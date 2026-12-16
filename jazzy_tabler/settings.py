@@ -5,7 +5,7 @@ from typing import Any, Dict
 from django.conf import settings
 from django.templatetags.static import static
 
-from .utils import get_admin_url, get_model_meta
+from .utils import get_admin_url, get_model_meta, non_default_fields
 
 logger = logging.getLogger(__name__)
 
@@ -146,6 +146,7 @@ def get_search_model_string(search_model: str) -> str:
 def get_settings() -> Dict[str, Any]:
     jazzy_settings = copy.deepcopy(DEFAULT_SETTINGS)
     user_jazzy_settings = getattr(settings, "JAZZY_SETTINGS", getattr(settings, "JAZZMIN_SETTINGS", {}))
+    user_jazzy_settings = non_default_fields(user_jazzy_settings)
     user_settings = {x: y for x, y in user_jazzy_settings.items() if y is not None}
     jazzy_settings.update(user_settings)
 
