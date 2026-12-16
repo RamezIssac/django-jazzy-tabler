@@ -210,7 +210,7 @@ def test_non_default_fields_keeps_only_fields_set_away_from_their_defaults():
 @pytest.mark.django_db
 def test_make_menu_checks_permissions_and_needs_a_request_for_callables():
     """A link shows only with all its permissions; a callable menu without a request is empty."""
-    from django.contrib.auth.models import User
+    from django.contrib.auth.models import Permission, User
 
     from jazzy_tabler.settings import get_settings
     from jazzy_tabler.utils import make_menu
@@ -219,4 +219,7 @@ def test_make_menu_checks_permissions_and_needs_a_request_for_callables():
     links = [Link("Open", "/open/"), Link("Locked", "/locked/", permissions=["auth.add_user"])]
 
     assert [x["name"] for x in make_menu(staff, links, get_settings())] == ["Open"]
+    staff.user_permissions.add(Permission.objects.get(codename="add_user"))
+    staff = User.objects.get(pk=staff.pk)
+    assert [x["name"] for x in make_menu(staff, links, get_settings())] == ["Open", "Locked"]
     assert make_menu(staff, lambda request: links, get_settings()) == []
