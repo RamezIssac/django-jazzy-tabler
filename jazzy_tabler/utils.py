@@ -1,5 +1,6 @@
+import dataclasses
 import logging
-from typing import Any, Callable, Dict, List, Set, TypeVar, Union
+from typing import Any, Callable, Dict, List, Optional, Set, TypeVar, Union
 from urllib.parse import urlencode
 
 from django.apps import apps
@@ -8,6 +9,7 @@ from django.contrib.admin.helpers import AdminForm
 from django.contrib.auth.models import AbstractUser
 from django.db.models.base import Model, ModelBase
 from django.db.models.options import Options
+from django.http import HttpRequest
 from django.utils.translation import gettext
 
 from jazzy_tabler.compat import NoReverseMatch, reverse
@@ -107,6 +109,21 @@ def get_app_admin_urls(app: str, admin_site: str = "admin") -> List[Dict[str, An
     return models
 
 
+def set_fields(value: Any) -> Any:
+    """A dataclass instance (jazzmin 4 `Settings` or menu entry) as a dict of the fields set away from their defaults.
+
+    Any other value is returned as it is.
+    """
+    if not dataclasses.is_dataclass(value) or isinstance(value, type):
+        return value
+    fields = {}
+    for field in dataclasses.fields(value):
+        default = field.default if field.default_factory is dataclasses.MISSING else field.default_factory()
+        if getattr(value, field.name) != default:
+            fields[field.name] = getattr(value, field.name)
+    return fields
+
+
 def get_view_permissions(user: AbstractUser) -> Set[str]:
     perms = user.get_all_permissions()
     lower_perms = []
@@ -122,17 +139,24 @@ def make_menu(
     options: Dict[str, Any],
     allow_appmenus: bool = True,
     admin_site: str = "admin",
+    request: Optional[HttpRequest] = None,
 ) -> List[Dict[str, Any]]:
+    """The menu items for `links`: dicts or jazzmin 4 entries, or a function of the request returning them.
+
+    A link shows when the user has all its `permissions` and its `is_visible(request)`, if set, is true.
+    """
     if not user:
         return []
+    if callable(links):
+        links = links(request) if request is not None else []
 
     model_permissions = get_view_permissions(user)
     menu = []
-    for link in links:
-        perm_matches = []
-        for perm in link.get("permissions", []):
-            perm_matches.append(user.has_perm(perm))
-        if not all(perm_matches):
+    for link in map(set_fields, links):
+        if not all(user.has_perm(perm) for perm in link.get("permissions", [])):
+            continue
+        is_visible = link.get("is_visible")
+        if is_visible and (request is None or not is_visible(request)):
             continue
 
         if "url" in link:

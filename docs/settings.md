@@ -11,10 +11,22 @@ Everything is optional; every key has a default. `jazzy_tabler` must be listed *
 
 The settings surface is intentionally [django-jazzmin](https://github.com/farridav/django-jazzmin)-compatible:
 
-- If `JAZZY_SETTINGS` is **not defined at all**, the theme reads **`JAZZMIN_SETTINGS`** as a fallback — so you can flip between jazzmin and jazzy-tabler by swapping `INSTALLED_APPS` entries.
+- If `JAZZY_SETTINGS` is **not defined at all**, the theme reads **`JAZZMIN_SETTINGS`** as a fallback: you can flip between jazzmin and jazzy-tabler by swapping `INSTALLED_APPS` entries. Settings written with jazzmin 4's `jazzmin.settings` / `jazzmin.menu` classes import that package, so keep django-jazzmin installed (outside `INSTALLED_APPS`) until they are plain dicts.
 - If `JAZZY_SETTINGS` **is** defined (even empty), it wins and `JAZZMIN_SETTINGS` is ignored.
 - Keys set to `None` are dropped and the defaults apply. Unknown keys are harmless (ignored).
 - Only the keys documented below are honored — jazzmin keys that make no sense for Tabler (e.g. AdminLTE skin classes) are silently ignored.
+
+### jazzmin 4 typed settings
+
+django-jazzmin 4 settings work in the fallback without jazzmin in `INSTALLED_APPS`:
+
+- `JAZZMIN_SETTINGS = Settings(...)` is read like the dict form. Fields left at jazzmin's default take jazzy-tabler's default, e.g. `site_logo_classes="rounded-circle"` and `default_icon_children="far fa-circle"`.
+- `Link`, `Model` and `App` entries work in `topmenu_links`, `usermenu_links` and `custom_links`, next to link dicts.
+- `topmenu_links` and `usermenu_links` may be a function of the request returning a list of entries.
+- `is_visible` (a function of the request) on an entry or a link dict hides the link when it returns `False`.
+
+These jazzmin 4 settings are accepted and ignored: `side_menu`, `Group` entries, `dashboard_counts`, `show_theme_chooser`, `use_google_fonts_cdn` and all of `JAZZMIN_UI_TWEAKS` (a dict or a `UITweaks` instance).
+Note: set the look in `JAZZY_UI_TWEAKS`, not `JAZZMIN_UI_TWEAKS`, because jazzy-tabler reads only its own tweaks.
 
 ## `JAZZY_SETTINGS` reference
 
@@ -89,6 +101,8 @@ Default `icons`:
 - `url` may be an absolute/relative URL **or a named URL** (reversed for you).
 - `permissions` (list): the link renders only if the user has **all** of them.
 - `icon` and `new_window` are optional.
+- `is_visible` (optional): a function of the request; the link renders only when it returns `True`.
+- `topmenu_links` and `usermenu_links` may also be a function of the request returning the list.
 
 ### Change form
 

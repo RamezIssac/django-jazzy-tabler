@@ -91,7 +91,7 @@ def get_side_menu(context: Context, using: str = "available_apps") -> List[Dict[
             )
 
     custom_links = {
-        app_name: make_menu(user, links, options, allow_appmenus=False)
+        app_name: make_menu(user, links, options, allow_appmenus=False, request=context.get("request"))
         for app_name, links in options.get("custom_links", {}).items()
     }
 
@@ -114,14 +114,23 @@ def get_side_menu(context: Context, using: str = "available_apps") -> List[Dict[
     return menu
 
 
-@register.simple_tag
-def get_top_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+@register.simple_tag(takes_context=True)
+def get_top_menu(context: Context, user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+    """The top menu items from `topmenu_links`."""
     options = get_settings()
-    return make_menu(user, options.get("topmenu_links", []), options, allow_appmenus=True, admin_site=admin_site)
+    return make_menu(
+        user,
+        options.get("topmenu_links", []),
+        options,
+        allow_appmenus=True,
+        admin_site=admin_site,
+        request=context.get("request"),
+    )
 
 
-@register.simple_tag
-def get_user_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+@register.simple_tag(takes_context=True)
+def get_user_menu(context: Context, user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+    """The user menu items from `usermenu_links`."""
     options = get_settings()
     return make_menu(
         user,
@@ -129,6 +138,7 @@ def get_user_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[st
         options,
         allow_appmenus=False,
         admin_site=admin_site,
+        request=context.get("request"),
     )
 
 
