@@ -11,7 +11,8 @@ Everything is optional; every key has a default. `jazzy_tabler` must be listed *
 
 The settings surface is intentionally [django-jazzmin](https://github.com/farridav/django-jazzmin)-compatible:
 
-- If `JAZZY_SETTINGS` is **not defined at all**, the theme reads **`JAZZMIN_SETTINGS`** as a fallback: you can flip between jazzmin and jazzy-tabler by swapping `INSTALLED_APPS` entries. Settings written with jazzmin 4's `jazzmin.settings` / `jazzmin.menu` classes import that package, so keep django-jazzmin installed (outside `INSTALLED_APPS`) until they are plain dicts.
+- If `JAZZY_SETTINGS` is **not defined at all**, the theme reads **`JAZZMIN_SETTINGS`** as a fallback: you can flip between jazzmin and jazzy-tabler by swapping `INSTALLED_APPS` entries.
+  Note: keep django-jazzmin installed (outside `INSTALLED_APPS`) while your settings import `jazzmin.settings` or `jazzmin.menu`, and not uninstalled, because those imports run when settings load.
 - If `JAZZY_SETTINGS` **is** defined (even empty), it wins and `JAZZMIN_SETTINGS` is ignored.
 - Keys set to `None` are dropped and the defaults apply. Unknown keys are harmless (ignored).
 - Only the keys documented below are honored — jazzmin keys that make no sense for Tabler (e.g. AdminLTE skin classes) are silently ignored.
