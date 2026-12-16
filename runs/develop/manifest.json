@@ -71,7 +71,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-auth.png",
-    "bytes": 52508
+    "bytes": 52506
   },
   {
     "mode": "light",
@@ -111,7 +111,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-add.png",
-    "bytes": 82515
+    "bytes": 82517
   },
   {
     "mode": "light",
@@ -141,7 +141,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-changelist.png",
-    "bytes": 64348
+    "bytes": 64346
   },
   {
     "mode": "light",
@@ -241,7 +241,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 65450
+    "bytes": 65714
   },
   {
     "mode": "light",
@@ -281,7 +281,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 111238
+    "bytes": 111235
   },
   {
     "mode": "light",
