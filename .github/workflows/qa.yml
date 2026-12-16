@@ -1,0 +1,13 @@
+# qa-gates hooks and PR report in advisory mode: findings are reported, the check never fails.
+name: qa
+
+on: [pull_request]
+
+jobs:
+  qa:
+    uses: RamezIssac/qa-gates/.github/workflows/qa.yml@v1
+    secrets: inherit
+    permissions: {contents: read, pull-requests: write}
+    with:
+      advisory: true
+      install: python -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -e . --group dev

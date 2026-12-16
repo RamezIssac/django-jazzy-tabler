@@ -34,9 +34,6 @@
     {% endblock %}
 {% endif %}
 
-{% block content_title %}
-    {% if add %}{% blocktrans with name=opts.verbose_name %}Add {{ name }}{% endblocktrans %}{% else %}{{ original|truncatewords:"18" }}{% endif %}
-{% endblock %}
 
 {% block page_actions %}
     {% if change %}
@@ -53,6 +50,11 @@
               id="{{ opts.model_name }}_form" novalidate>
             {% csrf_token %}
             {% block form_top %}{% endblock %}
+            {% if save_on_top %}
+                <div class="card mb-3 jazzy-actions-top">
+                    <div class="card-body">{% block submit_buttons_top %}{% submit_row %}{% endblock %}</div>
+                </div>
+            {% endif %}
 
             {% if errors %}
                 <div class="alert alert-danger">
@@ -62,13 +64,15 @@
                         {% trans "Please correct the errors below." %}
                     {% endif %}
                 </div>
+            {% endif %}
+            <div id="errors-__all__">
                 {% for error in adminform.form.non_field_errors %}
                     <div class="alert alert-danger alert-dismissible">
                         <a class="btn-close" data-bs-dismiss="alert" aria-label="Close"></a>
                         <i class="fas fa-exclamation-circle me-1"></i>{{ error|capfirst }}
                     </div>
                 {% endfor %}
-            {% endif %}
+            </div>
 
             <div class="card">
                 <div class="row">

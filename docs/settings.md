@@ -11,10 +11,23 @@ Everything is optional; every key has a default. `jazzy_tabler` must be listed *
 
 The settings surface is intentionally [django-jazzmin](https://github.com/farridav/django-jazzmin)-compatible:
 
-- If `JAZZY_SETTINGS` is **not defined at all**, the theme reads **`JAZZMIN_SETTINGS`** as a fallback — so you can flip between jazzmin and jazzy-tabler by swapping `INSTALLED_APPS` entries.
+- If `JAZZY_SETTINGS` is **not defined at all**, the theme reads **`JAZZMIN_SETTINGS`** as a fallback: you can flip between jazzmin and jazzy-tabler by swapping `INSTALLED_APPS` entries.
+  Note: keep django-jazzmin installed (outside `INSTALLED_APPS`) while your settings import `jazzmin.settings` or `jazzmin.menu`, and not uninstalled, because those imports run when settings load.
 - If `JAZZY_SETTINGS` **is** defined (even empty), it wins and `JAZZMIN_SETTINGS` is ignored.
 - Keys set to `None` are dropped and the defaults apply. Unknown keys are harmless (ignored).
 - Only the keys documented below are honored — jazzmin keys that make no sense for Tabler (e.g. AdminLTE skin classes) are silently ignored.
+
+### jazzmin 4 typed settings
+
+django-jazzmin 4 settings work in the fallback without jazzmin in `INSTALLED_APPS`:
+
+- `JAZZMIN_SETTINGS = Settings(...)` is read like the dict form. Fields left at jazzmin's default take jazzy-tabler's default, e.g. `site_logo_classes="rounded-circle"` and `default_icon_children="far fa-circle"`.
+- `Link`, `Model` and `App` entries work in `topmenu_links`, `usermenu_links` and `custom_links`, next to link dicts.
+- `topmenu_links` and `usermenu_links` may be a function of the request returning a list of entries.
+- `is_visible` (a function of the request) on an entry or a link dict hides the link when it returns `False`.
+
+These jazzmin 4 settings are accepted and ignored: `side_menu`, `Group` entries, `dashboard_counts`, `show_theme_chooser`, `use_google_fonts_cdn` and all of `JAZZMIN_UI_TWEAKS` (a dict or a `UITweaks` instance).
+Note: set the look in `JAZZY_UI_TWEAKS`, not `JAZZMIN_UI_TWEAKS`, because jazzy-tabler reads only its own tweaks.
 
 ## `JAZZY_SETTINGS` reference
 
@@ -89,6 +102,8 @@ Default `icons`:
 - `url` may be an absolute/relative URL **or a named URL** (reversed for you).
 - `permissions` (list): the link renders only if the user has **all** of them.
 - `icon` and `new_window` are optional.
+- `is_visible` (optional): a function of the request; the link renders only when it returns `True`.
+- `topmenu_links` and `usermenu_links` may also be a function of the request returning the list.
 
 ### Change form
 
@@ -121,6 +136,8 @@ Default `icons`:
 | `footer_fixed` | `False` | bool — sticky footer. |
 | `default_theme_mode` | `"light"` | `"light"` / `"dark"` / `"auto"` (follows `prefers-color-scheme`). Users can always toggle; their choice is remembered in `localStorage`. |
 | `accent_color` | `"primary"` | Any Tabler color name: `"primary"`, `"azure"`, `"blue"`, `"indigo"`, `"purple"`, `"pink"`, `"red"`, `"orange"`, `"yellow"`, `"lime"`, `"green"`, `"teal"`, `"cyan"`. Colors the sidebar's active item. |
+| `skin` | `None` | One of the [skin names](#skins), or `None` for stock Tabler. An unknown name logs a warning and falls back to stock. A skin sets its own sidebar, navbar and accent colours, so `navbar`, `sidebar` and `accent_color` have no visible effect while it is active. |
+| `skin_chooser` | `False` | bool: a palette menu next to the dark-mode toggle lists "Stock" and every skin. The visitor's pick is kept in `localStorage` (`jazzy-skin`) and applied before first paint; until they pick, `skin` is the default. |
 | `button_classes` | see below | Maps semantic actions to button CSS classes. |
 
 Default `button_classes`:
@@ -133,6 +150,33 @@ Default `button_classes`:
     "warning": "btn-warning",
     "danger": "btn-danger",
     "success": "btn-success",
+}
+```
+
+### Skins
+
+Each skin is one CSS file in `jazzy_tabler/static/jazzy_tabler/css/skins/<name>.css`, scoped to
+`html[data-jazzy-skin="<name>"]` and loaded after the theme stylesheet and before `custom_css`. Skins only
+override Tabler CSS custom properties and a few component rules, so they work in light and dark mode. Fonts
+are bundled (OFL, in `jazzy_tabler/static/vendor/fonts/`) and only the active skin's faces are downloaded.
+
+| Skin | Character |
+|---|---|
+| `major` | Bright and resolved: blurple accent, soft navy ink, airy cards with gentle shadows, white sidebar. Inter. |
+| `minor` | Muted and introspective: warm paper greys, ink-black primary buttons, quiet borders. Inter. |
+| `tritone` | Maximum tension: pure black and white, hairline borders, monospace labels, underlined links, no shadows, black sidebar. Geist. |
+| `sus4` | Suspended calm: 13px type, dense rows, cool greys, hairline borders, one violet accent, light sidebar and a header flush with the page. Inter. |
+| `dominant` | The pull home: black chrome, electric green actions, pill buttons, extra-bold headings. Plus Jakarta Sans. |
+| `harmonic-minor` | Editorial warmth: cream paper, serif headlines, burgundy ink, small-caps table headers, dark plum sidebar. Inter and Source Serif 4. |
+| `lydian` | Dreamy: 12px radii, bright blue, a spectrum stripe over the header, pill-shaped sidebar items. Inter. |
+| `blue-note` | Enterprise: square corners, cobalt accent, charcoal sidebar and header, grey grid table headers. IBM Plex Sans. |
+| `altered` | Developer tool: midnight-violet chrome, magenta gradient buttons, glowing card edges in dark mode, tabular numerals. Geist. |
+| `dorian` | Earthy: green accent, stone greys, tactile buttons with an inset bottom edge, light warm sidebar. Inter. |
+
+```python
+JAZZY_UI_TWEAKS = {
+    "skin": "sus4",          # the default for everyone
+    "skin_chooser": True,    # let each user pick another one
 }
 ```
 

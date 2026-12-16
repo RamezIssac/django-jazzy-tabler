@@ -91,7 +91,7 @@ def get_side_menu(context: Context, using: str = "available_apps") -> List[Dict[
             )
 
     custom_links = {
-        app_name: make_menu(user, links, options, allow_appmenus=False)
+        app_name: make_menu(user, links, options, allow_appmenus=False, request=context.get("request"))
         for app_name, links in options.get("custom_links", {}).items()
     }
 
@@ -114,14 +114,23 @@ def get_side_menu(context: Context, using: str = "available_apps") -> List[Dict[
     return menu
 
 
-@register.simple_tag
-def get_top_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+@register.simple_tag(takes_context=True)
+def get_top_menu(context: Context, user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+    """The top menu items from `topmenu_links`."""
     options = get_settings()
-    return make_menu(user, options.get("topmenu_links", []), options, allow_appmenus=True, admin_site=admin_site)
+    return make_menu(
+        user,
+        options.get("topmenu_links", []),
+        options,
+        allow_appmenus=True,
+        admin_site=admin_site,
+        request=context.get("request"),
+    )
 
 
-@register.simple_tag
-def get_user_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+@register.simple_tag(takes_context=True)
+def get_user_menu(context: Context, user: AbstractUser, admin_site: str = "admin") -> List[Dict[str, Any]]:
+    """The user menu items from `usermenu_links`."""
     options = get_settings()
     return make_menu(
         user,
@@ -129,13 +138,17 @@ def get_user_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[st
         options,
         allow_appmenus=False,
         admin_site=admin_site,
+        request=context.get("request"),
     )
 
 
 @register.simple_tag
 def get_jazzy_settings(request: WSGIRequest) -> Dict[str, Any]:
+    """Return the jazzy settings, branding defaults taken from the AdminSite serving `request`."""
     settings = get_settings()
-    admin_site = {x.name: x for x in all_sites}.get("admin", {})
+    # Admin views set current_app to the serving site's name; other pages fall back to the default site.
+    sites = {x.name: x for x in all_sites}
+    admin_site = sites.get(getattr(request, "current_app", None)) or sites.get("admin")
     if not settings["site_title"]:
         settings["site_title"] = getattr(admin_site, "site_title", None)
     if not settings["site_header"]:
@@ -305,7 +318,9 @@ def get_sections(
 
 @register.filter
 def remove_lang(url: str, language_code: str) -> str:
-    return url.replace(language_code + "/", "")
+    """Strip a leading `/<language_code>/` from `url`, keeping the rest of the path intact."""
+    prefix = f"/{language_code}/"
+    return url[len(prefix) - 1 :] if url.startswith(prefix) else url
 
 
 @register.filter

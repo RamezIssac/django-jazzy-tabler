@@ -54,9 +54,9 @@
     }
 
     function initDarkModeToggle() {
-        var $toggle = $('#jazzy-mode-toggle');
-        var $iconDark = $('#jazzy-mode-icon-dark');
-        var $iconLight = $('#jazzy-mode-icon-light');
+        var $toggle = $('.jazzy-mode-toggle');
+        var $iconDark = $('.jazzy-mode-icon-dark');
+        var $iconLight = $('.jazzy-mode-icon-light');
 
         function updateIcons() {
             var current = document.documentElement.getAttribute('data-bs-theme');
@@ -76,8 +76,30 @@
             var current = document.documentElement.getAttribute('data-bs-theme');
             var next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', next);
+            var schemeMeta = document.querySelector('meta[name=color-scheme]');
+            if (schemeMeta) schemeMeta.setAttribute('content', next);
             localStorage.setItem('jazzy-theme-mode', next);
             updateIcons();
+        });
+    }
+
+    // Same mechanism as the mode toggle: an attribute on <html> that the head script stores and restores.
+    function initSkinChooser() {
+        var $choices = $('[data-jazzy-skin-choice]');
+        if (!$choices.length || !window.jazzyChooseSkin) return;
+
+        function markActive() {
+            var current = document.documentElement.getAttribute('data-jazzy-skin') || '';
+            $choices.each(function() {
+                var active = $(this).attr('data-jazzy-skin-choice') === current;
+                $(this).toggleClass('active', active).attr('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        markActive();
+
+        $choices.on('click', function() {
+            if (window.jazzyChooseSkin($(this).attr('data-jazzy-skin-choice'))) markActive();
         });
     }
 
@@ -85,6 +107,7 @@
         setActiveLinks();
         handleSidebarToggle();
         initDarkModeToggle();
+        initSkinChooser();
 
         // Add table styling to changelist tables that weren't styled
         var $changeListTable = $('#changelist .results table');

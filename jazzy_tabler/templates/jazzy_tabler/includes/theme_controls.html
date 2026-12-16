@@ -1,0 +1,12 @@
+{% load i18n %}
+{# Skin menu and light/dark toggle, rendered in the desktop header and in the mobile header. #}
+{% if jazzy_ui.skin_chooser %}
+    {% include "jazzy_tabler/includes/skin_chooser.html" %}
+{% endif %}
+<div class="nav-item d-flex me-3">
+    <a class="btn btn-ghost-secondary btn-icon jazzy-mode-toggle" href="#" title="{% trans 'Toggle dark mode' %}"
+       aria-label="{% trans 'Toggle dark mode' %}">
+        <i class="fas fa-moon jazzy-mode-icon-dark"></i>
+        <i class="fas fa-sun jazzy-mode-icon-light" style="display:none"></i>
+    </a>
+</div>
