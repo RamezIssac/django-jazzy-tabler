@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- django-jazzmin 4 settings in the `JAZZMIN_SETTINGS` fallback: a `Settings`
+  instance, `Link` / `Model` / `App` menu entries, menus given as a function of
+  the request, and `is_visible` on menu links. These used to raise on every
+  admin page (HTTP 500), and `is_visible` links showed to everyone. `side_menu`,
+  `Group` entries, `dashboard_counts` and `JAZZMIN_UI_TWEAKS` are ignored (see
+  `docs/settings.md`).
 - Skins: ten CSS-only skins (`major`, `minor`, `tritone`, `sus4`, `dominant`,
   `harmonic-minor`, `lydian`, `blue-note`, `altered`, `dorian`) chosen with
   `JAZZY_UI_TWEAKS["skin"]`. The skin sets `data-jazzy-skin` on `<html>` and
@@ -76,6 +82,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   and the visible heading on every stock admin page.
 - Page actions wrap below the title on narrow screens: a long button such as
   "Add <verbose_name>" no longer squeezes the title column (#17).
+- Branding (`site_title`, `site_header`, `site_brand` defaults) comes from the AdminSite
+  serving the request, not the site named `admin`. A second site shows its own header and
+  title, as in stock Django (jazzmin #719).
+- The language chooser's `next` URL drops only a leading `/<lang>/`:
+  `/en/admin/library/garden/1/change/` no longer becomes `/admin/library/gard1/change/`
+  (jazzmin #529).
+- `ModelAdmin.save_on_top` adds a submit row above the change form, in a
+  `{% block submit_buttons_top %}` as in stock Django (jazzmin #753).
+- List filters sit beside the changelist search form and join it with
+  `form="changelist-search"`. A filter that renders its own `<form>`
+  (django-admin-rangefilter) no longer nests inside it and stops the search bar
+  from submitting (jazzmin #740).
 
 ## [0.3.0] - 2026-11-19
 

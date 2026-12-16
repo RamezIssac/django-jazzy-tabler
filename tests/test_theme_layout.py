@@ -197,7 +197,7 @@ def test_changelist_search_row_items_aligned(page, demo_server):
     page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
 
     items = {
-        "filter": page.locator("#changelist-search .form-group .select2-container").first,
+        "filter": page.locator("#change-list-filters .form-group .select2-container").first,
         "input": page.locator("#changelist-search #searchbar"),
         "button": page.locator("#changelist-search button[type=submit]"),
     }
