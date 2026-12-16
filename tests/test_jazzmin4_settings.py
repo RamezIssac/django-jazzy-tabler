@@ -194,3 +194,29 @@ def test_unsupported_jazzmin4_keys_are_ignored(admin_client, admin_user, jazzmin
         content = response.content.decode()
         for text in ("Staff corner", "Top group", "Nested link", "text-bg-primary"):
             assert text not in content, (url, text)
+
+
+def test_non_default_fields_keeps_only_fields_set_away_from_their_defaults():
+    """Defaults, including default_factory ones, are left out; other values pass through."""
+    from jazzy_tabler.utils import non_default_fields
+
+    assert non_default_fields(Settings(site_title="Typed", topmenu_links=[Link("Home", "/")])) == {
+        "site_title": "Typed",
+        "topmenu_links": [Link("Home", "/")],
+    }
+    assert non_default_fields({"site_title": None}) == {"site_title": None}
+
+
+@pytest.mark.django_db
+def test_make_menu_checks_permissions_and_needs_a_request_for_callables():
+    """A link shows only with all its permissions; a callable menu without a request is empty."""
+    from django.contrib.auth.models import User
+
+    from jazzy_tabler.settings import get_settings
+    from jazzy_tabler.utils import make_menu
+
+    staff = User.objects.create_user("staff", is_staff=True)
+    links = [Link("Open", "/open/"), Link("Locked", "/locked/", permissions=["auth.add_user"])]
+
+    assert [x["name"] for x in make_menu(staff, links, get_settings())] == ["Open"]
+    assert make_menu(staff, lambda request: links, get_settings()) == []
