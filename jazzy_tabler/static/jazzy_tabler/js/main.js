@@ -54,9 +54,9 @@
     }
 
     function initDarkModeToggle() {
-        var $toggle = $('#jazzy-mode-toggle');
-        var $iconDark = $('#jazzy-mode-icon-dark');
-        var $iconLight = $('#jazzy-mode-icon-light');
+        var $toggle = $('.jazzy-mode-toggle');
+        var $iconDark = $('.jazzy-mode-icon-dark');
+        var $iconLight = $('.jazzy-mode-icon-light');
 
         function updateIcons() {
             var current = document.documentElement.getAttribute('data-bs-theme');
