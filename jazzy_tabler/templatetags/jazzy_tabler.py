@@ -134,8 +134,11 @@ def get_user_menu(user: AbstractUser, admin_site: str = "admin") -> List[Dict[st
 
 @register.simple_tag
 def get_jazzy_settings(request: WSGIRequest) -> Dict[str, Any]:
+    """Return the jazzy settings, branding defaults taken from the AdminSite serving `request`."""
     settings = get_settings()
-    admin_site = {x.name: x for x in all_sites}.get("admin", {})
+    # Admin views set current_app to the serving site's name; other pages fall back to the default site.
+    sites = {x.name: x for x in all_sites}
+    admin_site = sites.get(getattr(request, "current_app", None)) or sites.get("admin")
     if not settings["site_title"]:
         settings["site_title"] = getattr(admin_site, "site_title", None)
     if not settings["site_header"]:
@@ -305,7 +308,9 @@ def get_sections(
 
 @register.filter
 def remove_lang(url: str, language_code: str) -> str:
-    return url.replace(language_code + "/", "")
+    """Strip a leading `/<language_code>/` from `url`, keeping the rest of the path intact."""
+    prefix = f"/{language_code}/"
+    return url[len(prefix) - 1 :] if url.startswith(prefix) else url
 
 
 @register.filter

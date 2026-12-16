@@ -50,6 +50,11 @@
               id="{{ opts.model_name }}_form" novalidate>
             {% csrf_token %}
             {% block form_top %}{% endblock %}
+            {% block submit_buttons_top %}
+                {% if save_on_top %}
+                    <div class="card mb-3 jazzy-actions-top"><div class="card-body">{% submit_row %}</div></div>
+                {% endif %}
+            {% endblock %}
 
             {% if errors %}
                 <div class="alert alert-danger">
