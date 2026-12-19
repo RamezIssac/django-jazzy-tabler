@@ -7,6 +7,8 @@ dropdown colors in light and dark) — never by looking at screenshots.
 Run with JAZZY_SCREENSHOTS=1 (see tests/test_screenshots.py).
 """
 
+from contextlib import contextmanager
+
 import pytest
 
 from .conftest import fresh_context, login, requires_screenshots
@@ -269,3 +271,105 @@ def test_password_readonly_field_is_styled(page, demo_server):
 
     summary = page.locator(".field-password div[disabled] p").first
     assert summary.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), "hash summary overflows"
+
+
+# Foreign key selects in tabular inline rows, on the single-page change form.
+LAPTOP = {"width": 1366, "height": 768}
+PHONE = {"width": 390, "height": 844}
+MIN_SELECT_WIDTH = 224  # 14rem
+
+# (change form, foreign key cell): the select2 "default" theme and the "admin-autocomplete" theme.
+FK_CELLS = [
+    pytest.param("/admin/blog/category/1/change/", "td.field-author", id="select2"),
+    pytest.param("/admin/blog/author/1/change/", "td.field-category", id="autocomplete"),
+]
+LAYOUTS = [
+    pytest.param(lang, viewport, id=f"{lang}-{name}")
+    for lang in ("en", "ar")
+    for name, viewport in (("laptop", LAPTOP), ("phone", PHONE))
+]
+
+
+@contextmanager
+def change_form(browser, server, path, lang="en", viewport=LAPTOP, javascript=True):
+    """A logged-in page on a single-page change form, in the given language and viewport."""
+    context = browser.new_context(viewport=viewport, locale=lang, java_script_enabled=javascript)
+    page = context.new_page()
+    login(page, server.base_url)
+    page.goto(f"{server.base_url}{path}", wait_until="networkidle")
+    try:
+        yield page
+    finally:
+        context.close()
+
+
+def test_inline_heading_sits_above_the_table(stacked_server, browser):
+    """The inline section heading ends above its table."""
+    with change_form(browser, stacked_server, "/admin/blog/category/1/change/") as page:
+        gap = page.evaluate(
+            """() => {
+                const heading = document.querySelector('.card-body > .hr-text');
+                const text = document.createRange();
+                text.selectNodeContents(heading);
+                const table = heading.nextElementSibling.querySelector('table');
+                return table.getBoundingClientRect().top - text.getBoundingClientRect().bottom;
+            }"""
+        )
+    assert gap >= 0, f"heading text overlaps the table by {-gap}px"
+
+
+@pytest.mark.parametrize("path, cell", FK_CELLS)
+@pytest.mark.parametrize("lang, viewport", LAYOUTS)
+def test_select2_in_a_row_shows_its_value(stacked_server, browser, path, cell, lang, viewport):
+    """A select2 in a tabular row is at least 14rem wide and shows its selected value in full."""
+    with change_form(browser, stacked_server, path, lang, viewport) as page:
+        direction = page.evaluate("getComputedStyle(document.documentElement).direction")
+        assert direction == ("rtl" if lang == "ar" else "ltr")
+        row = page.locator(f".tabular tr.form-row.has_original {cell}").first
+        width = row.locator(".select2-container").bounding_box()["width"]
+        clipped = row.locator(".select2-selection__rendered").evaluate("el => el.scrollWidth > el.clientWidth")
+    assert width >= MIN_SELECT_WIDTH, f"select2 is {width}px wide"
+    assert not clipped, "the selected value is cut off"
+
+
+@pytest.mark.parametrize("lang, viewport", LAYOUTS)
+def test_plain_select_in_a_row_keeps_its_width(stacked_server, browser, lang, viewport):
+    """Without select2 (JavaScript off) the select in a tabular row is at least 14rem wide."""
+    path = "/admin/blog/category/1/change/"
+    with change_form(browser, stacked_server, path, lang, viewport, javascript=False) as page:
+        select = page.locator(".tabular tr.form-row.has_original td.field-author select").first
+        width = select.bounding_box()["width"]
+    assert width >= MIN_SELECT_WIDTH, f"select is {width}px wide"
+
+
+@pytest.mark.parametrize("path, cell", FK_CELLS)
+def test_row_shows_only_a_compact_add_link(stacked_server, browser, path, cell):
+    """Of the related links a tabular row shows "add" only, 1.5rem wide and narrower than the select."""
+    with change_form(browser, stacked_server, path, viewport=PHONE) as page:
+        row = page.locator(f".tabular tr.form-row.has_original {cell}").first
+        links = row.locator(".related-widget-wrapper-link").evaluate_all(
+            """els => els.filter(el => getComputedStyle(el).display !== 'none')
+                         .map(el => [el.classList[1], el.getBoundingClientRect().width])"""
+        )
+        select_width = row.locator(".select2-container").bounding_box()["width"]
+    assert links == [["add-related", 24]]
+    assert select_width > 24
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_phone_page_is_no_wider_than_the_screen(stacked_server, browser, lang):
+    """A tabular inline wider than a phone scrolls inside its table, the page keeps the screen width."""
+    with change_form(browser, stacked_server, "/admin/blog/category/1/change/", lang, PHONE) as page:
+        page_width, screen_width = page.evaluate(
+            "[document.documentElement.scrollWidth, document.documentElement.clientWidth]"
+        )
+    assert page_width <= screen_width
+
+
+def test_change_form_field_keeps_every_related_link(stacked_server, browser):
+    """Outside tabular rows a foreign key field keeps its change, add, delete and view links."""
+    with change_form(browser, stacked_server, "/admin/blog/post/1/change/") as page:
+        links = page.locator(".field-author .related-widget-wrapper-link").evaluate_all(
+            "els => els.filter(el => getComputedStyle(el).display !== 'none').map(el => el.classList[1])"
+        )
+    assert links == ["change-related", "add-related", "delete-related", "view-related"]

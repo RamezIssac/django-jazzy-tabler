@@ -61,6 +61,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   are classes: `#jazzy-mode-toggle`, `#jazzy-mode-icon-dark` and
   `#jazzy-mode-icon-light` become `.jazzy-mode-toggle`, `.jazzy-mode-icon-dark`
   and `.jazzy-mode-icon-light`.
+- Tabular inline rows show one related link beside a foreign key select: "add",
+  1.5rem wide. The change, delete and view links are hidden there; change-form
+  fields and stacked inlines keep all four. The four links took 96 to 128px
+  beside each select. To show them in rows again, load this through
+  `custom_css`:
+  `.tabular td .related-widget-wrapper > :is(.change-related, .delete-related, .view-related) { display: inline-flex; }`
 
 ### Fixed
 
@@ -97,6 +103,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   from submitting (jazzmin #740).
 - Phones and tablets (below the `lg` breakpoint) get the skin menu and the
   dark-mode toggle in the mobile header, next to the user menu.
+- Tabular inline rows: a foreign key select (plain, select2 or autocomplete)
+  shows its selected value in full and is at least 14rem wide. In a table wider
+  than its container it shrank to 50px with the value cut off.
+- Single-page change form: an inline section heading sits above its table.
+  It kept Tabler's 1px `.hr-text` height and overlapped the table header row.
+- Phones: a tabular inline wider than the screen scrolls inside its table.
+  The `<select>` that select2 hides used to widen the whole page.
 
 ## [0.3.0] - 2026-11-19
 
