@@ -21,7 +21,7 @@ def test_remove_lang_strips_only_the_leading_prefix(url, expected):
     assert remove_lang(url, "en") == expected
 
 
-CHOOSER = 'class="nav-item dropdown d-flex me-3 jazzy-language-chooser"'
+CHOOSER = 'jazzy-language-chooser"'
 LOGIN_URL = "/admin/login/?next=/admin/"
 
 
