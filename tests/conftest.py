@@ -143,5 +143,5 @@ def login(page, base_url: str):
     page.goto(f"{base_url}/admin/login/")
     page.fill("#id_username", ADMIN_USERNAME)
     page.fill("#id_password", ADMIN_PASSWORD)
-    page.click("button[type=submit]")
+    page.click(".form-footer button[type=submit]")
     page.wait_for_url("**/admin/")

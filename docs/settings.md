@@ -122,7 +122,8 @@ Default `icons`:
 |---|---|---|
 | `custom_css` | `None` | Static-file path of an extra stylesheet loaded after the theme's. |
 | `custom_js` | `None` | Static-file path of an extra script loaded at the end of `<body>`. |
-| `language_chooser` | `False` | Show a language dropdown in the navbar (needs `set_language` in your URLconf and `LANGUAGES` configured). |
+| `language_chooser` | `False` | Show a language dropdown in the navbar at every width and on the login page (needs `set_language` in your URLconf and two or more `LANGUAGES`; with fewer it stays hidden). |
+| `login_language_chooser` | `True` | Show the language dropdown on the login page; set `False` to keep it in the navbar only. Has no effect while `language_chooser` is off. |
 | `show_ui_builder` | `False` | Reserved (jazzmin compat; no live UI builder is shipped). |
 
 ## `JAZZY_UI_TWEAKS` reference

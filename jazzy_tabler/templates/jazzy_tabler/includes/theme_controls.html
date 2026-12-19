@@ -1,5 +1,8 @@
 {% load i18n %}
-{# Skin menu and light/dark toggle, rendered in the desktop header and in the mobile header. #}
+{# Language, skin menu and light/dark toggle, rendered in the desktop header and in the mobile header. #}
+{% if jazzy_settings.language_chooser %}
+    {% include "jazzy_tabler/includes/language_chooser.html" %}
+{% endif %}
 {% if jazzy_ui.skin_chooser %}
     {% include "jazzy_tabler/includes/skin_chooser.html" %}
 {% endif %}

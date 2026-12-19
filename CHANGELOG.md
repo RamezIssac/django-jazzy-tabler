@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Language chooser on phones and on the login page: the dropdown renders from
+  `jazzy_tabler/includes/language_chooser.html` in both headers and on
+  `admin/login.html`. The new `login_language_chooser` setting (default `True`)
+  hides it on the login page. With fewer than two `LANGUAGES` it is hidden.
 - django-jazzmin 4 settings in the `JAZZMIN_SETTINGS` fallback: a `Settings`
   instance, `Link` / `Model` / `App` menu entries, menus given as a function of
   the request, and `is_visible` on menu links. These used to raise on every
