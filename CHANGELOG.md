@@ -61,12 +61,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   are classes: `#jazzy-mode-toggle`, `#jazzy-mode-icon-dark` and
   `#jazzy-mode-icon-light` become `.jazzy-mode-toggle`, `.jazzy-mode-icon-dark`
   and `.jazzy-mode-icon-light`.
-- Tabular inline rows show one related link beside a foreign key select: "add",
-  1.5rem wide. The change, delete and view links are hidden there; change-form
-  fields and stacked inlines keep all four. The four links took 96 to 128px
-  beside each select. To show them in rows again, load this through
-  `custom_css`:
-  `.tabular td .related-widget-wrapper > :is(.change-related, .delete-related, .view-related) { display: inline-flex; }`
+- Tabular inline rows show two related links beside a foreign key select:
+  "change" and "add", each 1.5rem wide. The delete and view links are hidden
+  there; change-form fields and stacked inlines keep all four. The four links
+  took 96 to 128px beside each select. To show them in rows again, load this
+  through `custom_css`:
+  `.tabular td .related-widget-wrapper > :is(.delete-related, .view-related) { display: inline-flex; }`
 
 ### Fixed
 

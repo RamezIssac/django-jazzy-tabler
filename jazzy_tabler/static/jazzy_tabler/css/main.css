@@ -239,13 +239,13 @@ select:not(.form-select):not([multiple]):focus {
     line-height: 1;
 }
 
-/* Tabular inline rows: the select is as wide as its value; of the related links only "add" shows. */
+/* Tabular inline rows: the select is as wide as its value; of the related links "change" and "add" show. */
 .tabular td .related-widget-wrapper > :is(select:not(.select2-hidden-accessible), .select2-container) {
     flex: 1 0 max-content;
     min-width: 14rem;
 }
 
-.tabular td .related-widget-wrapper > :is(.change-related, .delete-related, .view-related) {
+.tabular td .related-widget-wrapper > :is(.delete-related, .view-related) {
     display: none;
 }
 

@@ -351,11 +351,11 @@ def visible_related_links(field):
 
 
 @pytest.mark.parametrize("path, cell", FK_CELLS)
-def test_row_shows_only_a_compact_add_link(stacked_server, browser, path, cell):
-    """Of the related links a tabular row shows "add" only, 1.5rem wide."""
+def test_row_shows_compact_change_and_add_links(stacked_server, browser, path, cell):
+    """Of the related links a tabular row shows "change" and "add" only, each 1.5rem wide."""
     with change_form(browser, stacked_server, path, viewport=PHONE) as page:
         links = visible_related_links(page.locator(f".tabular tr.form-row.has_original {cell}").first)
-    assert links == [["add-related", 24]]
+    assert links == [["change-related", 24], ["add-related", 24]]
 
 
 @pytest.mark.parametrize("lang", ["en", "ar"])
