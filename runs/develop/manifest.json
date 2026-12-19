@@ -7,7 +7,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/login.png",
-    "bytes": 20787
+    "bytes": 21382
   },
   {
     "mode": "light",
@@ -17,7 +17,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/index.png",
-    "bytes": 57228
+    "bytes": 57709
   },
   {
     "mode": "light",
@@ -27,7 +27,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change.png",
-    "bytes": 60886
+    "bytes": 61398
   },
   {
     "mode": "light",
@@ -37,7 +37,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change-done.png",
-    "bytes": 40397
+    "bytes": 40860
   },
   {
     "mode": "light",
@@ -71,7 +71,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-auth.png",
-    "bytes": 52506
+    "bytes": 52939
   },
   {
     "mode": "light",
@@ -81,7 +81,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-add.png",
-    "bytes": 119434
+    "bytes": 119905
   },
   {
     "mode": "light",
@@ -91,7 +91,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-change.png",
-    "bytes": 151493
+    "bytes": 151974
   },
   {
     "mode": "light",
@@ -101,7 +101,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-changelist.png",
-    "bytes": 65495
+    "bytes": 66017
   },
   {
     "mode": "light",
@@ -111,7 +111,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-add.png",
-    "bytes": 82517
+    "bytes": 82997
   },
   {
     "mode": "light",
@@ -121,7 +121,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-change.png",
-    "bytes": 70612
+    "bytes": 71094
   },
   {
     "mode": "light",
@@ -131,7 +131,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-blog.png",
-    "bytes": 49325
+    "bytes": 49799
   },
   {
     "mode": "light",
@@ -141,7 +141,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-changelist.png",
-    "bytes": 64348
+    "bytes": 64853
   },
   {
     "mode": "light",
@@ -151,7 +151,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-add.png",
-    "bytes": 50305
+    "bytes": 50729
   },
   {
     "mode": "light",
@@ -161,7 +161,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-change.png",
-    "bytes": 54924
+    "bytes": 55447
   },
   {
     "mode": "light",
@@ -171,7 +171,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist.png",
-    "bytes": 157753
+    "bytes": 158225
   },
   {
     "mode": "light",
@@ -181,7 +181,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-search.png",
-    "bytes": 158229
+    "bytes": 158727
   },
   {
     "mode": "light",
@@ -191,7 +191,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-page2.png",
-    "bytes": 155228
+    "bytes": 155686
   },
   {
     "mode": "light",
@@ -201,7 +201,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-date-hierarchy.png",
-    "bytes": 168356
+    "bytes": 168856
   },
   {
     "mode": "light",
@@ -211,7 +211,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add.png",
-    "bytes": 69472
+    "bytes": 69969
   },
   {
     "mode": "light",
@@ -221,7 +221,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-change.png",
-    "bytes": 89761
+    "bytes": 90229
   },
   {
     "mode": "light",
@@ -231,7 +231,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-delete.png",
-    "bytes": 79981
+    "bytes": 80452
   },
   {
     "mode": "light",
@@ -241,7 +241,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 65073
+    "bytes": 67104
   },
   {
     "mode": "light",
@@ -251,7 +251,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 64575
+    "bytes": 65058
   },
   {
     "mode": "light",
@@ -261,7 +261,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-author-open.png",
-    "bytes": 70250
+    "bytes": 70751
   },
   {
     "mode": "light",
@@ -281,7 +281,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 111238
+    "bytes": 111780
   },
   {
     "mode": "light",
@@ -291,7 +291,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-change-stacked.png",
-    "bytes": 169442
+    "bytes": 169897
   },
   {
     "mode": "dark",
@@ -301,7 +301,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/dark/index.png",
-    "bytes": 58026
+    "bytes": 58459
   },
   {
     "mode": "dark",
@@ -311,7 +311,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/dark/blog-post-changelist.png",
-    "bytes": 158816
+    "bytes": 159329
   },
   {
     "mode": "dark",
@@ -321,6 +321,6 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/dark/blog-post-change.png",
-    "bytes": 90514
+    "bytes": 90992
   }
 ]
