@@ -16,11 +16,11 @@ RESET_CHECK_SECONDS = 60
 
 
 def read_only_demo(get_response):
-    """The shared demo account may browse and log out; every other write and the password change are refused."""
+    """The shared demo account may browse, switch language and log out; other writes and the password change are refused."""
 
     def middleware(request):
         if request.user.is_authenticated and request.user.get_username() == settings.DEMO_USERNAME:
-            is_write = request.method not in SAFE_METHODS and request.path != reverse("admin:logout")
+            is_write = request.method not in SAFE_METHODS and request.path not in (reverse("admin:logout"), reverse("set_language"))
             if is_write or request.path == reverse("admin:password_change"):
                 return HttpResponseForbidden("The demo account is read-only.")
         return get_response(request)
