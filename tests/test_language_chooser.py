@@ -1,4 +1,4 @@
-"""Language dropdown: navbar and login page, its settings, and its `next` URL."""
+"""Language dropdown: where it renders (navbar, login page), its override path, and its `next` URL."""
 
 import pytest
 
@@ -25,47 +25,52 @@ CHOOSER = 'jazzy-language-chooser"'
 LOGIN_URL = "/admin/login/?next=/admin/"
 
 
-@pytest.mark.django_db
-def test_navbar_shows_the_chooser_in_the_desktop_and_mobile_headers(admin_client):
-    """With two languages the dropdown renders once per header (desktop and phone)."""
-    assert admin_client.get("/admin/").content.decode().count(CHOOSER) == 2
+ONE_LANGUAGE = [("en", "English")]
+TWO_LANGUAGES = [("en", "English"), ("ar", "Arabic")]
+WITH_SET_LANGUAGE = "demo.urls"
+WITHOUT_SET_LANGUAGE = "tests.urls_ops_site"
 
 
 @pytest.mark.django_db
-def test_chooser_is_hidden_with_one_language(admin_client, client, settings):
-    """A single configured language hides the dropdown in the navbar and on the login page."""
-    settings.LANGUAGES = [("en", "English")]
+@pytest.mark.parametrize("navbar_setting", [True, False], ids=["navbar-on", "navbar-off"])
+@pytest.mark.parametrize(
+    ("languages", "urlconf", "switchable"),
+    [
+        pytest.param(TWO_LANGUAGES, WITH_SET_LANGUAGE, True, id="two-languages"),
+        pytest.param(ONE_LANGUAGE, WITH_SET_LANGUAGE, False, id="one-language"),
+        pytest.param(TWO_LANGUAGES, WITHOUT_SET_LANGUAGE, False, id="no-set_language-url"),
+    ],
+)
+def test_chooser_placement(admin_client, client, settings, languages, urlconf, switchable, navbar_setting):
+    """A switchable site always has the login dropdown; `language_chooser` adds one per admin header."""
+    settings.LANGUAGES = languages
+    settings.ROOT_URLCONF = urlconf
+    settings.JAZZY_SETTINGS = {**settings.JAZZY_SETTINGS, "language_chooser": navbar_setting}
 
-    assert CHOOSER not in admin_client.get("/admin/").content.decode()
-    assert CHOOSER not in client.get(LOGIN_URL).content.decode()
+    assert client.get(LOGIN_URL).content.decode().count(CHOOSER) == int(switchable)
+    headers = 2 if switchable and navbar_setting else 0
+    assert admin_client.get("/admin/").content.decode().count(CHOOSER) == headers
 
 
 @pytest.mark.django_db
-def test_language_chooser_off_hides_it_everywhere(admin_client, client, settings):
-    """`language_chooser` off is the master switch: no dropdown in the navbar or on the login page."""
-    settings.JAZZY_SETTINGS = {**settings.JAZZY_SETTINGS, "language_chooser": False}
-
-    assert CHOOSER not in admin_client.get("/admin/").content.decode()
-    assert CHOOSER not in client.get(LOGIN_URL).content.decode()
-
-
-@pytest.mark.django_db
-def test_login_page_shows_the_chooser_logged_out(client):
-    """Logged out, the login page carries the dropdown and posts back to itself with `next` kept."""
+def test_login_page_chooser_posts_back_to_the_login_page(client):
+    """Logged out, the dropdown posts to `set_language` with the login URL and its `next` kept."""
     content = client.get(LOGIN_URL).content.decode()
 
-    assert CHOOSER in content
     assert 'action="/i18n/setlang/"' in content
     assert '<input name="next" type="hidden" value="/admin/login/?next=/admin/"/>' in content
 
 
 @pytest.mark.django_db
-def test_login_language_chooser_off_hides_it_on_the_login_page_only(admin_client, client, settings):
-    """`login_language_chooser` off drops the login dropdown and keeps the navbar one."""
-    settings.JAZZY_SETTINGS = {**settings.JAZZY_SETTINGS, "login_language_chooser": False}
+def test_overriding_the_include_replaces_the_chooser_everywhere(admin_client, client, settings):
+    """A project template at the include's path replaces the dropdown and can tell the login page apart."""
+    override = {"jazzy_tabler/includes/language_chooser.html": "chooser-on-{{ request.resolver_match.url_name }}"}
+    loaders = [("django.template.loaders.locmem.Loader", override), "django.template.loaders.app_directories.Loader"]
+    engine = settings.TEMPLATES[0]
+    settings.TEMPLATES = [{**engine, "APP_DIRS": False, "OPTIONS": {**engine["OPTIONS"], "loaders": loaders}}]
 
-    assert CHOOSER not in client.get(LOGIN_URL).content.decode()
-    assert admin_client.get("/admin/").content.decode().count(CHOOSER) == 2
+    assert client.get(LOGIN_URL).content.decode().count("chooser-on-login") == 1
+    assert admin_client.get("/admin/").content.decode().count("chooser-on-index") == 2
 
 
 @pytest.mark.django_db

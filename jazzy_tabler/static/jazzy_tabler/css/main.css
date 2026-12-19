@@ -16,6 +16,14 @@ html[data-bs-theme="dark"] .login-logo .logo-light { display: none; }
 html[data-bs-theme="dark"] .login-logo .logo-dark { display: inline; }
 
 /* ============================================================================
+   LANGUAGE CHOOSER - a long LANGUAGES list scrolls inside the menu
+   ========================================================================== */
+.jazzy-language-chooser .dropdown-menu {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* ============================================================================
    DJANGO FORM INLINES - Hide empty extra form rows
    ========================================================================== */
 .empty-form {

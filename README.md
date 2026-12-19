@@ -94,6 +94,17 @@ spacing utilities like `me-3` are RTL-safe. See the comments in
 `admin/login.html` has an empty `{% block login_extra %}` above the submit button, for hints or a captcha
 widget. Extend `admin/login.html` and point `admin.site.login_template` at your template.
 
+## Customizing the language chooser
+
+The language dropdown renders from `jazzy_tabler/includes/language_chooser.html` on the login page and, with
+`language_chooser` on, in both admin headers. It shows on a site with `set_language` in its URLconf and two or
+more `LANGUAGES`.
+
+- **Restyle it**: target the `.jazzy-language-chooser` class from your `custom_css` stylesheet.
+- **Replace or remove it**: ship your own `jazzy_tabler/includes/language_chooser.html` in a `TEMPLATES`
+  `DIRS` folder or in an app listed before `"jazzy_tabler"` in `INSTALLED_APPS`. An empty file removes it.
+  `request.resolver_match.url_name` is `"login"` on the login page, for markup that differs there.
+
 ## Compatibility
 
 - Python 3.10+, Django 4.2+ (developed against the latest Django).
