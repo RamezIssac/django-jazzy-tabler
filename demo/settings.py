@@ -20,6 +20,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
 ]
@@ -55,6 +56,8 @@ STATIC_URL = "/static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "UTC"
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("ar", "Arabic")]
 
 JAZZY_SETTINGS = {
     "site_title": "Demo Admin",
@@ -62,6 +65,7 @@ JAZZY_SETTINGS = {
     "site_brand": "Jazzy Demo",
     "search_model": "blog.post",
     "changeform_show_buttons_below": True,
+    "language_chooser": True,
     "icons": {
         "blog": "fas fa-newspaper",
         "blog.post": "fas fa-file-alt",

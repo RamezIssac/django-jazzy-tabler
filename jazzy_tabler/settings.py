@@ -78,6 +78,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "changeform_show_buttons_below": True,
     # Add a language dropdown into the admin
     "language_chooser": False,
+    # Also show it on the login page (only when language_chooser is on)
+    "login_language_chooser": True,
     # Hide browser up/down spinner arrows on number inputs
     "hide_number_spinners": True,
     # Route the FK "view" icon to the entity view page instead of the change form
