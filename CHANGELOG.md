@@ -9,8 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Language chooser on phones and on the login page: the dropdown renders from
   `jazzy_tabler/includes/language_chooser.html` in both headers and on
-  `admin/login.html`. The new `login_language_chooser` setting (default `True`)
-  hides it on the login page. With fewer than two `LANGUAGES` it is hidden.
+  `admin/login.html`. The login page shows it on every site with `set_language`
+  in its URLconf and two or more `LANGUAGES`; `language_chooser` switches the
+  navbar one only. Override the include to replace or remove it, or style
+  `.jazzy-language-chooser` from `custom_css` (see the README).
 - django-jazzmin 4 settings in the `JAZZMIN_SETTINGS` fallback: a `Settings`
   instance, `Link` / `Model` / `App` menu entries, menus given as a function of
   the request, and `is_visible` on menu links. These used to raise on every
@@ -64,6 +66,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `language_chooser` on without `set_language` in the URLconf hides the
+  dropdown. It used to raise `NoReverseMatch` on every admin page.
+- The language menu scrolls inside 60% of the viewport height. A long
+  `LANGUAGES` list ran past the bottom of the page.
 - Keyboard focus is visible: a 2px `:focus-visible` outline in the link colour
   on buttons, links, nav items and form fields. Tabler drew only a translucent
   box-shadow ring, below 3:1 contrast and lost in forced-colours mode.

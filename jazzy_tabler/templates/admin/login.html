@@ -5,11 +5,9 @@
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 
 {% block content %}
-    {% if jazzy_settings.language_chooser and jazzy_settings.login_language_chooser %}
-        <div class="d-flex justify-content-end">
-            {% include "jazzy_tabler/includes/language_chooser.html" %}
-        </div>
-    {% endif %}
+    <div class="d-flex justify-content-end">
+        {% include "jazzy_tabler/includes/language_chooser.html" %}
+    </div>
     <h2 class="page-title justify-content-center mb-1">{{ title }}</h2>
     <p class="text-center text-secondary mb-4">{{ jazzy_settings.welcome_sign }}</p>
 
