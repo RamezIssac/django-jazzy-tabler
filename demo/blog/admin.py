@@ -14,11 +14,20 @@ class PostInlineForm(forms.ModelForm):
 
 
 class PostInline(admin.TabularInline):
-    """Tabular inline: exercises the tabular inline template + select2 inside inlines."""
+    """Tabular inline: the tabular template, a foreign key select with related links and select2."""
 
     model = Post
     form = PostInlineForm
-    fields = ("title", "status", "is_featured", "published_at")
+    fields = ("title", "author", "status", "is_featured", "published_at")
+    extra = 1
+
+
+class AuthoredPostInline(admin.TabularInline):
+    """Tabular inline whose foreign key is an autocomplete field (select2 "admin-autocomplete" theme)."""
+
+    model = Post
+    fields = ("title", "category", "status", "views", "published_at")
+    autocomplete_fields = ["category"]
     extra = 1
 
 
@@ -47,6 +56,7 @@ class TagAdmin(admin.ModelAdmin):
 class AuthorAdmin(admin.ModelAdmin):
     list_display = ("name", "email")
     search_fields = ("name", "email")
+    inlines = [AuthoredPostInline]
 
 
 @admin.register(Post)
