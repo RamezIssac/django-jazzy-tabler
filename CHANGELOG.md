@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 
 - Language chooser on phones and on the login page: the dropdown renders from
@@ -43,6 +45,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     `errors-<prefix>-<n>-__all__` for an inline row.
   - `jazzy_tabler/js/change_list.js`: the changelist widget setup also runs on
     `htmx:load` when the event target is `#content-main`.
+  - The inline trash button fires a bubbling `change` event on the row's
+    `DELETE` checkbox and marks the row with the `jazzy-deleted` class.
 
 ### Changed
 
@@ -56,6 +60,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Top search icon centred on the small search input; pagination spacing below
   the changelist table; the select2 clear button sits before the arrow;
   single-page change forms open inline sections with a heading.
+- Table widgets in a change form (a permissions grid, for example) take the
+  full field column; below the `xl` breakpoint the label stacks above them.
 - The dark-mode toggle and the skin chooser render from
   `jazzy_tabler/includes/theme_controls.html` in both headers. Their DOM hooks
   are classes: `#jazzy-mode-toggle`, `#jazzy-mode-icon-dark` and
@@ -95,6 +101,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   response) keeps the " | site title" suffix.
 - `tests/test_page_titles.py` checks `<title>`, `<meta charset>`, `<meta name="viewport">`
   and the visible heading on every stock admin page.
+- Page actions wrap below the title on narrow screens: a long button such as
+  "Add <verbose_name>" no longer squeezes the title column (#17).
 - Branding (`site_title`, `site_header`, `site_brand` defaults) comes from the AdminSite
   serving the request, not the site named `admin`. A second site shows its own header and
   title, as in stock Django (jazzmin #719).
