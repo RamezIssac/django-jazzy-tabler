@@ -5,14 +5,47 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-12-16
-
 ### Added
 
 - Language chooser on phones and on the login page: the dropdown renders from
   `jazzy_tabler/includes/language_chooser.html` in both headers and on
   `admin/login.html`. The new `login_language_chooser` setting (default `True`)
   hides it on the login page. With fewer than two `LANGUAGES` it is hidden.
+
+### Changed
+
+- Tabular inline rows show two related links beside a foreign key select:
+  "change" and "add", each 1.5rem wide. The delete and view links are hidden
+  there; change-form fields and stacked inlines keep all four. The four links
+  took 96 to 128px beside each select. To show them in rows again, load this
+  through `custom_css`:
+  `.tabular td .related-widget-wrapper > :is(.delete-related, .view-related) { display: inline-flex; }`
+
+### Fixed
+
+- Tabular inline rows: a foreign key select (plain, select2 or autocomplete)
+  shows its selected value in full and is at least 14rem wide. In a table wider
+  than its container it shrank to 50px with the value cut off.
+- Single-page change form: an inline section heading sits above its table.
+  It kept Tabler's 1px `.hr-text` height and overlapped the table header row.
+- Phones: a tabular inline wider than the screen scrolls inside its table.
+  The `<select>` that select2 hides used to widen the whole page.
+
+## [0.4.1] - 2026-12-20
+
+### Fixed
+
+- `collectstatic` with `ManifestStaticFilesStorage` failed on the bundled Tabler
+  files: their `sourceMappingURL` comments pointed at `.map` files the package
+  does not ship. The comments are removed.
+- Skin fonts moved from `static/vendor/fonts/` to `static/jazzy_tabler/fonts/`.
+  A project that runs `collectstatic` with `ignore_patterns=["vendor"]` kept the
+  skin stylesheets but lost their fonts, and Manifest storage raised `ValueError`.
+
+## [0.4.0] - 2026-12-16
+
+### Added
+
 - django-jazzmin 4 settings in the `JAZZMIN_SETTINGS` fallback: a `Settings`
   instance, `Link` / `Model` / `App` menu entries, menus given as a function of
   the request, and `is_visible` on menu links. These used to raise on every
@@ -67,21 +100,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   are classes: `#jazzy-mode-toggle`, `#jazzy-mode-icon-dark` and
   `#jazzy-mode-icon-light` become `.jazzy-mode-toggle`, `.jazzy-mode-icon-dark`
   and `.jazzy-mode-icon-light`.
-- Tabular inline rows show two related links beside a foreign key select:
-  "change" and "add", each 1.5rem wide. The delete and view links are hidden
-  there; change-form fields and stacked inlines keep all four. The four links
-  took 96 to 128px beside each select. To show them in rows again, load this
-  through `custom_css`:
-  `.tabular td .related-widget-wrapper > :is(.delete-related, .view-related) { display: inline-flex; }`
 
 ### Fixed
 
-- `collectstatic` with `ManifestStaticFilesStorage` failed on the bundled Tabler
-  files: their `sourceMappingURL` comments pointed at `.map` files the package
-  does not ship. The comments are removed.
-- Skin fonts moved from `static/vendor/fonts/` to `static/jazzy_tabler/fonts/`.
-  A project that runs `collectstatic` with `ignore_patterns=["vendor"]` kept the
-  skin stylesheets but lost their fonts, and Manifest storage raised `ValueError`.
 - Keyboard focus is visible: a 2px `:focus-visible` outline in the link colour
   on buttons, links, nav items and form fields. Tabler drew only a translucent
   box-shadow ring, below 3:1 contrast and lost in forced-colours mode.
@@ -117,13 +138,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   from submitting (jazzmin #740).
 - Phones and tablets (below the `lg` breakpoint) get the skin menu and the
   dark-mode toggle in the mobile header, next to the user menu.
-- Tabular inline rows: a foreign key select (plain, select2 or autocomplete)
-  shows its selected value in full and is at least 14rem wide. In a table wider
-  than its container it shrank to 50px with the value cut off.
-- Single-page change form: an inline section heading sits above its table.
-  It kept Tabler's 1px `.hr-text` height and overlapped the table header row.
-- Phones: a tabular inline wider than the screen scrolls inside its table.
-  The `<select>` that select2 hides used to widen the whole page.
 
 ## [0.3.0] - 2026-11-19
 
