@@ -9,8 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Language chooser on phones and on the login page: the dropdown renders from
   `jazzy_tabler/includes/language_chooser.html` in both headers and on
-  `admin/login.html`. The new `login_language_chooser` setting (default `True`)
-  hides it on the login page. With fewer than two `LANGUAGES` it is hidden.
+  `admin/login.html`. The login page shows it on every site with `set_language`
+  in its URLconf and two or more `LANGUAGES`; `language_chooser` switches the
+  navbar one only. Override the include to replace or remove it, or style
+  `.jazzy-language-chooser` from `custom_css` (see the README).
 
 ### Changed
 
@@ -23,6 +25,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `language_chooser` on without `set_language` in the URLconf hides the
+  dropdown. It used to raise `NoReverseMatch` on every admin page.
+- The language menu scrolls inside 60% of the viewport height. A long
+  `LANGUAGES` list ran past the bottom of the page.
 - Tabular inline rows: a foreign key select (plain, select2 or autocomplete)
   shows its selected value in full and is at least 14rem wide. In a table wider
   than its container it shrank to 50px with the value cut off.
