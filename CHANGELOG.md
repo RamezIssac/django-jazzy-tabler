@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-20
+
+### Fixed
+
+- `collectstatic` with `ManifestStaticFilesStorage` failed on the bundled Tabler
+  files: their `sourceMappingURL` comments pointed at `.map` files the package
+  does not ship. The comments are removed.
+- Skin fonts moved from `static/vendor/fonts/` to `static/jazzy_tabler/fonts/`.
+  A project that runs `collectstatic` with `ignore_patterns=["vendor"]` kept the
+  skin stylesheets but lost their fonts, and Manifest storage raised `ValueError`.
+
 ## [0.4.0] - 2026-12-16
 
 ### Added

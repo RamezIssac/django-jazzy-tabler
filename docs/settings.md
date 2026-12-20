@@ -158,7 +158,7 @@ Default `button_classes`:
 Each skin is one CSS file in `jazzy_tabler/static/jazzy_tabler/css/skins/<name>.css`, scoped to
 `html[data-jazzy-skin="<name>"]` and loaded after the theme stylesheet and before `custom_css`. Skins only
 override Tabler CSS custom properties and a few component rules, so they work in light and dark mode. Fonts
-are bundled (OFL, in `jazzy_tabler/static/vendor/fonts/`) and only the active skin's faces are downloaded.
+are bundled (OFL, in `jazzy_tabler/static/jazzy_tabler/fonts/`) and only the active skin's faces are downloaded.
 
 | Skin | Character |
 |---|---|
