@@ -3,4 +3,4 @@
     {% include option.template_name with widget=option %}{% endfor %}{% if group_name %}
 </optgroup>{% endif %}{% endfor %}
 </select>
-<script>(function(){var n='{{ widget.name }}';if(n.indexOf('__prefix__')===-1){django.jQuery('#id_'+n).select2({width:'element'});}})();</script>
+<script>(function(){var n='{{ widget.name }}';if(n.indexOf('__prefix__')===-1&&django.jQuery.fn.select2){django.jQuery('#id_'+n).select2({width:'element'});}})();</script>

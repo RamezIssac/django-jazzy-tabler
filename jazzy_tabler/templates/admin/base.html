@@ -329,7 +329,7 @@
 
     {% endif %}{# not is_popup #}
 
-        {% block page_content %}
+        <div id="content-start">{% block page_content %}
             {% if not is_popup %}
                 <div class="page-header d-print-none">
                     <div class="container-fluid">
@@ -394,7 +394,7 @@
                     </div>
                 </div>
             </div>
-        {% endblock page_content %}
+        {% endblock page_content %}</div>
 
         {% block footer %}
             {% if not is_popup %}

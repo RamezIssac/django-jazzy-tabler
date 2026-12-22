@@ -20,7 +20,7 @@
     {% endif %}
     {% if show_delete_link and original %}
         {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
-        <a href="{% add_preserved_filters delete_url %}" class="btn {{ jazzy_ui.button_classes.danger }}">{% trans "Delete" %}</a>
+        <a href="{% add_preserved_filters delete_url %}" class="deletelink btn {{ jazzy_ui.button_classes.danger }}">{% trans "Delete" %}</a>
     {% endif %}
 
     {% block extra-actions %}{% endblock %}
