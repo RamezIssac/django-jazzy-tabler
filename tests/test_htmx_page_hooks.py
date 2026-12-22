@@ -119,3 +119,13 @@ def test_page_load_with_an_error_in_a_tab_shows_that_tab(page, demo_server):
     page.wait_for_selector("#tab-comments.active.show")
     assert page.is_visible("#errors-comments-0-text li")
     assert page.evaluate(COUNTS) == loaded
+
+
+def test_autocomplete_after_a_page_move_has_one_widget(page, demo_server):
+    base = demo_server.base_url
+    page.goto(f"{base}/admin/blog/author/1/change/", wait_until="networkidle")
+
+    page.evaluate(PAGE_MOVE, f"{base}/admin/blog/post/1/change/")
+    page.evaluate("django.jQuery('#content-main .admin-autocomplete').djangoAdminSelect2()")  # the package's re-init
+
+    assert page.evaluate("document.getElementById('id_category').parentElement.querySelectorAll('.select2-container').length") == 1

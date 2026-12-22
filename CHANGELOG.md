@@ -41,8 +41,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the end of its form, as stock Django does. Both used to print at the end of
   `<body>`. The `admin_change_form_document_ready` block stays in
   `admin/base.html` and is empty.
+  - Note: an override of `admin/change_form.html` that replaces
+    `{% block content %}` prints the `django-admin-form-add-constants` script
+    and `{% prepopulated_fields_js %}` inside its form, as stock Django's
+    template does, and not in `admin_change_form_document_ready`, because
+    that block no longer carries them and slugs stop prepopulating.
+  - Note: an override of `admin/change_list.html` that replaces
+    `{% block content %}` prints the `window.filterInputLength` script inside
+    `#content-main`, not in `extra_js`, because the filters otherwise use a
+    minimum input length of 0.
+  - Note: refresh a full copy of a 0.4.1 template from this release and not
+    keep the old copy, because the copy works on a page load but its scripts
+    outside `#content-start` do not run again after an htmx page move.
 - The theme's select2 skips `.admin-autocomplete` selects; Django's
   `autocomplete.js` owns them.
+- `jazzy_tabler/widgets/select.html` (`JazzySelect`) applies select2 only when
+  `django.jQuery` has it; `change_form.js` covers the field otherwise.
 
 - Tabular inline rows show two related links beside a foreign key select:
   "change" and "add", each 1.5rem wide. The delete and view links are hidden
@@ -56,7 +70,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A change form that loads with an error inside a tab or accordion section
   shows that section. It used to throw `$(...).tab is not a function` (Tabler
   ships Bootstrap without its jQuery plugins) and skip the rest of the form
-  setup, select2 included.
+  setup, select2 included. The vertical tabs layout opens the tab with the
+  first error too.
 - `language_chooser` on without `set_language` in the URLconf hides the
   dropdown. It used to raise `NoReverseMatch` on every admin page.
 - The language menu scrolls inside 60% of the viewport height. A long

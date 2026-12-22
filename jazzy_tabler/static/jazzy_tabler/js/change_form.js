@@ -91,6 +91,7 @@
 
         if ($tabs.length) { handleTabs($tabs); }
         else if ($collapsible.length) { handleCollapsible($collapsible); }
+        else { revealFirstError(); }
 
         applySelect2();
         styleInlineDeleteLinks();
