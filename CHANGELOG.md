@@ -104,6 +104,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   dark mode 4.5:1 (was 2.43:1), the danger button 4.66:1 (was 4.46:1), and the
   history page icons 3:1 (were 1.2:1 in dark mode), on the stock look and
   every skin.
+- `admin/500.html` no longer prints its template comment at the top of the
+  page. The comment spanned two lines inside `{# #}`, which Django reads on
+  one line only.
 
 ## [0.4.1] - 2026-12-20
 
