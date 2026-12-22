@@ -14,14 +14,22 @@
         });
     }
 
+    /** Show the tab or accordion section holding the first form error; returns whether there was one. */
+    function revealFirstError() {
+        var $pane = $('#content-main form .errorlist li').closest('.tab-pane, .accordion-collapse').first();
+        // Tabler bundles Bootstrap without its jQuery plugins: $.fn.tab and $.fn.collapse are undefined.
+        if ($pane.hasClass('tab-pane')) {
+            tabler.Tab.getOrCreateInstance($('[data-bs-target="#' + $pane.attr('id') + '"]')[0]).show();
+        } else if ($pane.length) {
+            tabler.Collapse.getOrCreateInstance($pane[0], { toggle: false }).show();
+        }
+        return $pane.length > 0;
+    }
+
     function handleTabs($tabs) {
-        var errors = $('.change-form .errorlist li');
         var hash = document.location.hash;
 
-        if (errors.length) {
-            var tabId = errors.eq(0).closest('.tab-pane').attr('id');
-            $('[data-bs-target="#' + tabId + '"]').tab('show');
-        } else if (hash) {
+        if (!revealFirstError() && hash) {
             $('[data-bs-target="' + hash + '"]', $tabs).tab('show');
         }
 
@@ -37,13 +45,9 @@
     }
 
     function handleCollapsible($collapsible) {
-        var errors = $('.errorlist li', $collapsible);
         var hash = document.location.hash;
 
-        if (errors.length) {
-            $('.accordion-collapse', $collapsible).collapse('hide');
-            errors.eq(0).closest('.accordion-collapse').collapse('show');
-        } else if (hash) {
+        if (!revealFirstError() && hash) {
             $('.accordion-collapse', $collapsible).collapse('hide');
             $(hash, $collapsible).collapse('show');
         }
@@ -60,7 +64,7 @@
     }
 
     function applySelect2() {
-        var noSelect2 = '.empty-form select, .select2-hidden-accessible, .selectfilter, .selector-available select, .selector-chosen select, select[data-autocomplete-light-function=select2]';
+        var noSelect2 = '.empty-form select, .select2-hidden-accessible, .admin-autocomplete, .selectfilter, .selector-available select, .selector-chosen select, select[data-autocomplete-light-function=select2]';
         $('select').not(noSelect2).select2({ width: '100%' });
     }
 
@@ -76,13 +80,14 @@
         });
     }
 
-    $(document).ready(function () {
-        var $tabs = $('#content-main form .nav-tabs').first();
-        var $collapsible = $('#content-main form #changeform-accordion');
+    window.jazzyInitRegion(function (main) {
+        if (!document.body.classList.contains('change-form')) return;
+        var $tabs = $('form .nav-tabs', main).first();
+        var $collapsible = $('form #changeform-accordion', main);
 
-        $('.related-lookup').append('<i class="fa fa-search"></i>');
-        $('.inline-related fieldset.module .add-row a').addClass('btn btn-sm btn-outline-secondary float-end');
-        $('div.add-row>a').addClass('btn btn-sm btn-outline-secondary float-end');
+        $('.related-lookup', main).append('<i class="fa fa-search"></i>');
+        $('.inline-related fieldset.module .add-row a', main).addClass('btn btn-sm btn-outline-secondary float-end');
+        $('div.add-row>a', main).addClass('btn btn-sm btn-outline-secondary float-end');
 
         if ($tabs.length) { handleTabs($tabs); }
         else if ($collapsible.length) { handleCollapsible($collapsible); }
@@ -90,7 +95,11 @@
         applySelect2();
         styleInlineDeleteLinks();
         applyExistingDeleteState();
+    });
+    // An htmx errors answer places errors into the form without a page load.
+    document.addEventListener('admin-htmx:errors-placed', revealFirstError);
 
+    $(function () {
         $('body').on('change', '.related-widget-wrapper select', function(e) {
             var event = $.Event('django:update-related');
             $(this).trigger(event);

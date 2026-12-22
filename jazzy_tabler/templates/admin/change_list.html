@@ -132,12 +132,6 @@
         </div>
         <br class="clear"/>
     </div>
-</div>
-{% endblock %}
-
-{% block extra_js %}
-    {{ block.super }}
-    <script type="text/javascript" src="{% static 'vendor/select2/js/select2.min.js' %}"></script>
     <script>
         window.filterInputLengthDefault = 0;
         window.filterInputLength = {
@@ -146,5 +140,11 @@
             {% endfor %}
         }
     </script>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    <script type="text/javascript" src="{% static 'vendor/select2/js/select2.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'jazzy_tabler/js/change_list.js' %}"></script>
 {% endblock %}

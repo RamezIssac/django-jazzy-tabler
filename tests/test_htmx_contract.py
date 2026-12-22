@@ -178,3 +178,32 @@ def test_stacked_inline_non_field_error_slots(admin_client, monkeypatch, attribu
     response = admin_client.post("/admin/blog/post/add/", data)
 
     assert message in text_of(find_by_id(parse_html(response.content.decode()), slot))
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("url", ["/admin/", "/admin/blog/post/", "/admin/blog/post/1/change/", "/admin/blog/post/1/history/"])
+def test_content_start_wraps_the_page_region(admin_client, seeded, url):
+    html = admin_client.get(url).content.decode()
+
+    assert html.count('id="content-start"') == 1
+    region = find_by_id(parse_html(html), "content-start")
+    assert find_by_id(region, "admin-htmx-messages") is not None
+    assert "page-title" in str(region)
+    assert find_by_id(region, "jazzy-sidebar") is None
+    assert "jazzy-sidebar-toggle" not in str(region)
+
+
+@pytest.mark.django_db
+def test_changelist_prints_its_filter_lengths_inside_content_main(admin_client, seeded):
+    html = admin_client.get("/admin/blog/post/").content.decode()
+
+    assert html.count("window.filterInputLength =") == 1
+    assert "window.filterInputLength =" in str(find_by_id(parse_html(html), "content-main"))
+
+
+@pytest.mark.django_db
+def test_delete_and_history_links_carry_the_stock_classes(admin_client, seeded):
+    html = admin_client.get("/admin/blog/post/1/change/").content.decode()
+
+    assert 'class="deletelink btn' in html
+    assert 'class="historylink btn' in html
