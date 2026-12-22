@@ -13,8 +13,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   in its URLconf and two or more `LANGUAGES`; `language_chooser` switches the
   navbar one only. Override the include to replace or remove it, or style
   `.jazzy-language-chooser` from `custom_css` (see the README).
+- Hooks for htmx page moves (django-admin-htmx swaps the page region between
+  admin pages; the sidebar and top bar stay in place). Pages without htmx
+  render the same apart from the wrapper, two link classes and two moved
+  scripts listed below.
+  - `admin/base.html`: `<div id="content-start">` wraps the `page_content`
+    block (breadcrumbs, heading, page actions, messages, content).
+  - `jazzy_tabler/js/main.js`: `window.jazzyInitRegion(init)` runs
+    `init(contentMain)` at page load and on `htmx:load` of `#content-start` or
+    `#content-main`, once per element. `change_form.js` (tabs, select2, inline
+    links) and `change_list.js` (filters, actions) initialise through it.
+  - The active sidebar link follows a page move.
+  - On `admin-htmx:errors-placed` the change form shows the tab or accordion
+    section that holds the first error.
+  - `deletelink` on the change form's Delete link, `historylink` on its
+    History link.
+  - Note: an override of `admin/base.html` wraps `{% block page_content %}`
+    in `<div id="content-start">` and keeps the sidebar and the top navbar
+    outside it, not inside, because a page move replaces everything inside
+    the wrapper.
 
 ### Changed
+
+- `admin/change_list.html` prints the `window.filterInputLength` script at the
+  end of `#content-main`, and `admin/change_form.html` prints Django's
+  `admin/js/change_form.js` constants and `{% prepopulated_fields_js %}` at
+  the end of its form, as stock Django does. Both used to print at the end of
+  `<body>`. The `admin_change_form_document_ready` block stays in
+  `admin/base.html` and is empty.
+- The theme's select2 skips `.admin-autocomplete` selects; Django's
+  `autocomplete.js` owns them.
 
 - Tabular inline rows show two related links beside a foreign key select:
   "change" and "add", each 1.5rem wide. The delete and view links are hidden
@@ -25,6 +53,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A change form that loads with an error inside a tab or accordion section
+  shows that section. It used to throw `$(...).tab is not a function` (Tabler
+  ships Bootstrap without its jQuery plugins) and skip the rest of the form
+  setup, select2 included.
 - `language_chooser` on without `set_language` in the URLconf hides the
   dropdown. It used to raise `NoReverseMatch` on every admin page.
 - The language menu scrolls inside 60% of the viewport height. A long

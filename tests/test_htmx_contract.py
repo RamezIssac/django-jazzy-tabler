@@ -207,3 +207,11 @@ def test_delete_and_history_links_carry_the_stock_classes(admin_client, seeded):
 
     assert 'class="deletelink btn' in html
     assert 'class="historylink btn' in html
+
+
+@pytest.mark.django_db
+def test_change_form_prints_its_constants_inside_content_main(admin_client, seeded):
+    html = admin_client.get("/admin/blog/post/add/").content.decode()
+
+    assert html.count('id="django-admin-form-add-constants"') == 1
+    assert 'data-model-name="post"' in str(find_by_id(parse_html(html), "content-main"))

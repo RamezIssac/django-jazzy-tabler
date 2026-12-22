@@ -16,7 +16,7 @@
     };
 
     function getMinimumInputLength(element) {
-        return window.filterInputLength[element.data('name')] ?? window.filterInputLengthDefault;
+        return (window.filterInputLength || {})[element.data('name')] ?? window.filterInputLengthDefault;
     }
 
     function searchFilters(main) {
