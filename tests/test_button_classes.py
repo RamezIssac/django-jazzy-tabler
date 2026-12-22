@@ -31,6 +31,15 @@ def test_one_key_keeps_the_defaults_for_the_others(admin_client, settings, seede
 
 
 @pytest.mark.django_db
+def test_set_keys_are_listed_space_separated(admin_client, settings, seeded):
+    """Each set key is one token of the attribute the CSS matches with ~=."""
+    settings.JAZZY_UI_TWEAKS = {"button_classes": {"success": "btn-dark", "danger": "btn-outline-danger"}}
+    content = admin_client.get("/admin/blog/post/1/change/").content.decode()
+
+    assert 'data-jazzy-button-classes="danger success"' in content
+
+
+@pytest.mark.django_db
 def test_no_key_set_marks_none(admin_client, seeded):
     """Without button_classes the page lists no site-set keys."""
     content = admin_client.get("/admin/blog/post/1/change/").content.decode()
