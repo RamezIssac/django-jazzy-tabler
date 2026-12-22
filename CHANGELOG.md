@@ -35,6 +35,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `navbar_fixed` now works, and its default is `True`: on every site the top
+  bar stays at the top of the screen while the page scrolls, on phones too.
+  Set `"navbar_fixed": False` in `JAZZY_UI_TWEAKS` to let it scroll away.
+  Anchor jumps stop below the bar.
+- A `button_classes` key a site sets now colours the change form's buttons:
+  `success` for Save, `info` for the other save buttons, `danger` for Delete.
+  Sites that list all six classes will see them there.
+- Success, info and azure fills carry dark text; secondary fills carry dark
+  text in dark mode. Hover on success, info, danger and secondary buttons
+  keeps 4.5:1.
 - `admin/change_list.html` prints the `window.filterInputLength` script at the
   end of `#content-main`, and `admin/change_form.html` prints Django's
   `admin/js/change_form.js` constants and `{% prepopulated_fields_js %}` at
@@ -83,6 +93,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   It kept Tabler's 1px `.hr-text` height and overlapped the table header row.
 - Phones: a tabular inline wider than the screen scrolls inside its table.
   The `<select>` that select2 hides used to widen the whole page.
+- `navbar_fixed`, `sidebar_fixed` and `footer_fixed` do what the settings
+  reference says, left to right and right to left. They changed nothing.
+- `button_classes` with only some keys keeps the defaults for the others.
+  It used to drop them, leaving those buttons without a colour class.
+- Password change page: the account menu stays closed. The menu holding the
+  active link opened and the page scrolled 66px sideways; only sidebar menus
+  open for the active link now.
+- Contrast: the Add button reaches 4.5:1 (was 2.63:1), secondary buttons in
+  dark mode 4.5:1 (was 2.43:1), the danger button 4.66:1 (was 4.46:1), and the
+  history page icons 3:1 (were 1.2:1 in dark mode), on the stock look and
+  every skin.
+- `admin/500.html` no longer prints its template comment at the top of the
+  page. The comment spanned two lines inside `{# #}`, which Django reads on
+  one line only.
 
 ## [0.4.1] - 2026-12-20
 

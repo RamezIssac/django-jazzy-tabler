@@ -29,7 +29,7 @@
                                     <div class="d-flex align-items-start">
                                         {% action_message_to_list action as action_message_list %}
                                         {% for action_message in action_message_list %}
-                                            <span class="avatar avatar-sm me-3 {% if action_message.colour == 'success' %}bg-success{% elif action_message.colour == 'danger' %}bg-danger{% else %}bg-azure{% endif %}">
+                                            <span class="avatar avatar-sm me-3 {% if action_message.colour == 'success' %}bg-success text-success-fg{% elif action_message.colour == 'danger' %}bg-danger text-danger-fg{% else %}bg-azure text-azure-fg{% endif %}">
                                                 <i class="fas fa-{{ action_message.icon }} fa-xs"></i>
                                             </span>
                                             <div class="flex-fill">

@@ -122,6 +122,31 @@ def stacked_server(tmp_path_factory):
     server.stop()
 
 
+# Every fixed-chrome tweak flipped from its default, and the three change-form button classes set.
+TWEAKED_UI = {
+    "navbar_fixed": False,
+    "sidebar_fixed": False,
+    "footer_fixed": True,
+    "button_classes": {"success": "btn-danger", "info": "btn-warning", "danger": "btn-dark"},
+}
+
+
+@pytest.fixture(scope="session")
+def tweaked_server(tmp_path_factory):
+    """Same demo server with TWEAKED_UI merged into JAZZY_UI_TWEAKS."""
+    import json
+
+    if not SCREENSHOTS_ENABLED:
+        pytest.skip("browser pass is opt-in: set JAZZY_SCREENSHOTS=1")
+    server = _boot_server(
+        tmp_path_factory.mktemp("jazzy-screenshots-tweaked"),
+        "tweaked",
+        extra_env={"DEMO_UI_TWEAKS": json.dumps(TWEAKED_UI)},
+    )
+    yield server
+    server.stop()
+
+
 @pytest.fixture(scope="session")
 def browser(demo_server):
     from playwright.sync_api import sync_playwright
@@ -132,10 +157,12 @@ def browser(demo_server):
         browser.close()
 
 
-def fresh_context(browser, base_url: str, theme_mode: str):
-    """Browser context pinned to a theme mode (the theme reads localStorage at first paint)."""
-    context = browser.new_context(viewport=VIEWPORT)
+def fresh_context(browser, base_url: str, theme_mode: str, viewport: dict | None = None, skin: str | None = None):
+    """Browser context pinned to a theme mode and optionally a skin (both read from localStorage at first paint)."""
+    context = browser.new_context(viewport=viewport or VIEWPORT)
     context.add_init_script(f"localStorage.setItem('jazzy-theme-mode', '{theme_mode}');")
+    if skin is not None:
+        context.add_init_script(f"localStorage.setItem('jazzy-skin', '{skin}');")
     return context
 
 
