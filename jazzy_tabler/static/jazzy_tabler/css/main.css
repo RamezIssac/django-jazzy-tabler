@@ -287,6 +287,70 @@ select:not(.form-select):not([multiple]):focus {
 }
 
 /* ============================================================================
+   FIXED CHROME - JAZZY_UI_TWEAKS navbar_fixed, sidebar_fixed, footer_fixed
+   The top bar is the header from lg up and the sidebar's bar below lg.
+   ========================================================================== */
+:root {
+    --jazzy-navbar-height: 0px;
+    --jazzy-footer-height: 0px;
+}
+
+.jazzy-navbar-fixed {
+    --jazzy-navbar-height: 3.5rem;
+    scroll-padding-top: calc(var(--jazzy-navbar-height) + .5rem);
+}
+
+.jazzy-navbar-fixed :is(header.navbar, #jazzy-sidebar .navbar-nav.flex-row) .dropdown-menu {
+    max-height: calc(100dvh - var(--jazzy-navbar-height) - 1rem);
+    overflow-y: auto;
+}
+
+@media (min-width: 992px) {
+    .jazzy-navbar-fixed .page-wrapper > header.navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1025;
+    }
+
+    html:not(.jazzy-sidebar-fixed) .page {
+        position: relative;
+    }
+
+    html:not(.jazzy-sidebar-fixed) .navbar-vertical.navbar-expand-lg {
+        position: absolute;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .jazzy-navbar-fixed #jazzy-sidebar {
+        position: sticky;
+        top: 0;
+    }
+
+    .jazzy-navbar-fixed #sidebar-menu {
+        max-height: calc(100dvh - var(--jazzy-navbar-height));
+        overflow-y: auto;
+    }
+}
+
+.jazzy-footer-fixed {
+    --jazzy-footer-height: 2.75rem;
+}
+
+.jazzy-footer-fixed .page-wrapper > .footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1020;
+    padding-block: .75rem;
+    background: var(--tblr-bg-surface);
+    border-top: var(--tblr-border-width) solid var(--tblr-border-color);
+}
+
+.jazzy-footer-fixed .page-wrapper > .footer .mt-3 {
+    margin-top: 0 !important;
+}
+
+/* ============================================================================
    SELECT2 - one layer covering both themes in use:
    "default" (JazzySelect + change_form.js/change_list.js) and
    "admin-autocomplete" (Django autocomplete_fields).
@@ -646,7 +710,7 @@ select:not(.form-select):not([multiple]):focus {
    ========================================================================== */
 #jazzy-actions {
     position: sticky;
-    top: 4rem;
+    top: calc(var(--jazzy-navbar-height) + .5rem);
 }
 
 #jazzy-actions .d-flex {
@@ -1016,7 +1080,7 @@ a.button:hover {
 /* Action bar: docked to the sheet, one primary action, the rest quiet, delete at the far end. */
 .change-form #content-main > form > .card > .jazzy-actions-bottom {
     position: sticky;
-    bottom: 0;
+    bottom: var(--jazzy-footer-height);
     z-index: 20;
     padding: .875rem 1.5rem;
     background: var(--tblr-bg-surface);
@@ -1030,16 +1094,20 @@ a.button:hover {
 }
 
 .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input[name="_save"] {
+    min-width: 6.5rem;
+}
+
+/* A key set in JAZZY_UI_TWEAKS["button_classes"] gives its button that class's colour. */
+html:not([data-jazzy-button-classes~="success"]) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input[name="_save"] {
     --tblr-btn-bg: var(--tblr-primary);
     --tblr-btn-color: var(--tblr-primary-fg);
     --tblr-btn-hover-bg: var(--tblr-primary-darken);
     --tblr-btn-hover-color: var(--tblr-primary-fg);
     --tblr-btn-active-bg: var(--tblr-primary-darken);
     --tblr-btn-border-color: transparent;
-    min-width: 6.5rem;
 }
 
-.change-form :is(.jazzy-actions-bottom, #jazzy-actions) input:is([name="_continue"], [name="_addanother"], [name="_saveasnew"]) {
+html:not([data-jazzy-button-classes~="info"]) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input:is([name="_continue"], [name="_addanother"], [name="_saveasnew"]) {
     --tblr-btn-bg: transparent;
     --tblr-btn-color: var(--tblr-body-color);
     --tblr-btn-border-color: var(--tblr-border-color);
@@ -1051,7 +1119,7 @@ a.button:hover {
     box-shadow: none;
 }
 
-.change-form :is(.jazzy-actions-bottom, #jazzy-actions) a[href*="/delete/"] {
+html:not([data-jazzy-button-classes~="danger"]) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) a[href*="/delete/"] {
     --tblr-btn-bg: transparent;
     --tblr-btn-color: var(--tblr-danger);
     --tblr-btn-border-color: transparent;
@@ -1168,6 +1236,21 @@ a.button:hover {
 :root,
 [data-bs-theme] {
     accent-color: var(--tblr-link-color);
+    --jazzy-ink: #111827;
+    /* Text on fills reaches 4.5:1 at rest and on hover. Tabler's -darken (hover) is a 20% transparent mix. */
+    --tblr-success-fg: var(--jazzy-ink);
+    --tblr-success-darken: color-mix(in oklab, var(--tblr-success), white 15%);
+    --tblr-info-fg: var(--jazzy-ink);
+    --tblr-info-darken: color-mix(in oklab, var(--tblr-info), white 15%);
+    --tblr-azure-fg: var(--jazzy-ink);
+    --tblr-danger-fg: #ffffff;
+    --tblr-danger-darken: color-mix(in oklab, var(--tblr-danger), black 15%);
+    --tblr-secondary-darken: color-mix(in oklab, var(--tblr-secondary), black 15%);
+}
+
+[data-bs-theme="dark"] {
+    --tblr-secondary-fg: var(--jazzy-ink);
+    --tblr-secondary-darken: color-mix(in oklab, var(--tblr-secondary), white 15%);
 }
 
 /* Tabler's focus ring is a translucent box-shadow only, which fails 3:1 and vanishes in forced colours. */

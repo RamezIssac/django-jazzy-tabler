@@ -203,6 +203,7 @@ def get_ui_tweaks() -> Dict[str, Any]:
     skin_chooser = bool(raw_tweaks.get("skin_chooser"))
     skin_stylesheets = {name: static(f"jazzy_tabler/css/skins/{name}.css") for name in SKINS}
 
+    user_button_classes = user_tweaks.get("button_classes", {})
     navbar_data_theme = "dark" if raw_tweaks.get("navbar") == "dark" else ""
     sidebar_data_theme = "dark" if raw_tweaks.get("sidebar", "dark") == "dark" else ""
 
@@ -219,7 +220,9 @@ def get_ui_tweaks() -> Dict[str, Any]:
         "skin_href": skin_stylesheets.get(skin),
         "skin_chooser": skin_chooser,
         "skin_stylesheets": skin_stylesheets if skin_chooser else {},
-        "button_classes": raw_tweaks.get("button_classes", DEFAULT_UI_TWEAKS["button_classes"]),
+        "button_classes": {**DEFAULT_UI_TWEAKS["button_classes"], **user_button_classes},
+        # Space-separated keys the site sets: the change form keeps its own button colours for the others.
+        "custom_button_classes": " ".join(sorted(user_button_classes)),
     }
 
     return ret

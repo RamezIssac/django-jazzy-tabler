@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -90,3 +91,6 @@ JAZZY_UI_TWEAKS = {"skin_chooser": True}
 # Screenshot and review variant: DEMO_SKIN=<name> boots the demo with that skin as the configured default.
 if os.environ.get("DEMO_SKIN"):
     JAZZY_UI_TWEAKS["skin"] = os.environ["DEMO_SKIN"]
+
+# Browser-test variant: DEMO_UI_TWEAKS='{"navbar_fixed": false}' (JSON) is merged into the tweaks.
+JAZZY_UI_TWEAKS.update(json.loads(os.environ.get("DEMO_UI_TWEAKS", "{}")))

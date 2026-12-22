@@ -117,3 +117,81 @@ def test_forced_colors_keep_boundaries(demo_server, browser):
     assert card == "solid"
     assert active.evaluate("el => getComputedStyle(el).outlineStyle") == "solid"
     context.close()
+
+
+@pytest.mark.parametrize("viewport", [{"width": 1440, "height": 900}, {"width": 390, "height": 740}], ids=["desktop", "phone"])
+@pytest.mark.screenshots
+@requires_screenshots
+def test_only_sidebar_menus_open_for_the_active_link(demo_server, browser, viewport):
+    """The account menu holds the password change link: it stays closed there and the page does not scroll sideways."""
+    context = fresh_context(browser, demo_server.base_url, "light", viewport)
+    page = context.new_page()
+    login(page, demo_server.base_url)
+    overflow = "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+
+    page.goto(f"{demo_server.base_url}/admin/password_change/", wait_until="networkidle")
+    assert page.evaluate("document.querySelectorAll('.dropdown-menu.show:not(#jazzy-navigation *)').length") == 0
+    assert page.evaluate(overflow) <= 0
+
+    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    assert page.locator("#jazzy-navigation .dropdown-menu.show .dropdown-item.active").count() == 1
+    if viewport["width"] >= 992:
+        page.click("header.navbar [aria-label=Account]")
+        assert page.locator("header.navbar .dropdown-menu.show").count() == 1
+        assert page.evaluate(overflow) <= 0
+    context.close()
+
+
+SKINS_AND_STOCK = ["", "major", "minor", "tritone", "sus4", "dominant", "harmonic-minor", "lydian", "blue-note", "altered", "dorian"]
+
+# WCAG contrast of each matching element's text against its composited background; hover=true applies .btn hover colours.
+TEXT_CONTRAST_JS = """([selector, hover]) => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', {willReadFrequently: true});
+  const rgba = c => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const blend = (t, b) => [0, 1, 2].map(i => t[i] * t[3] + b[i] * (1 - t[3]));
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  return [...document.querySelectorAll(selector)].slice(0, 3).map(el => {
+    if (hover) { el.style.transition = 'none'; el.style.setProperty('--tblr-btn-bg', 'var(--tblr-btn-hover-bg)');
+      el.style.setProperty('--tblr-btn-color', 'var(--tblr-btn-hover-color)'); }
+    let bg = [255, 255, 255], layers = [];
+    for (let e = el; e; e = e.parentElement) {
+      const c = rgba(getComputedStyle(e).backgroundColor); if (c[3] > 0) layers.push(c); if (c[3] >= 1) break; }
+    for (let i = layers.length - 1; i >= 0; i--) bg = blend(layers[i], bg);
+    const glyph = el.querySelector('i') || el;
+    const [a, b] = [lum(blend(rgba(getComputedStyle(glyph).color), bg)), lum(bg)].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  });
+}"""
+
+# (page, selector, minimum ratio): text needs 4.5:1, the history icons 3:1.
+CONTRAST_TARGETS = [
+    ("/admin/blog/post/", ".page-header a.btn-success", 4.5),
+    ("/admin/blog/post/1/change/", ".page-header .btn-secondary", 4.5),
+    ("/admin/", ".page-body .btn-info", 4.5),
+    ("/admin/", ".page-body .btn-success", 4.5),
+    ("/admin/blog/post/1/delete/", "input.btn-danger", 4.5),
+    ("/admin/blog/post/1/history/", ".list-group-item .avatar", 3),
+]
+
+
+@pytest.mark.parametrize("skin", SKINS_AND_STOCK, ids=lambda s: s or "stock")
+@pytest.mark.parametrize("mode", ["light", "dark"])
+@pytest.mark.screenshots
+@requires_screenshots
+def test_buttons_and_history_icons_meet_contrast(demo_server, browser, mode, skin):
+    """Add, secondary, info and danger buttons (at rest and on hover) reach 4.5:1 and history icons 3:1."""
+    context = fresh_context(browser, demo_server.base_url, mode, skin=skin)
+    page = context.new_page()
+    login(page, demo_server.base_url)
+    failures = []
+    for url, selector, minimum in CONTRAST_TARGETS:
+        for hover in (False, True) if minimum > 3 else (False,):
+            page.goto(f"{demo_server.base_url}{url}", wait_until="networkidle")
+            ratios = page.evaluate(TEXT_CONTRAST_JS, [selector, hover])
+            assert ratios, f"{selector} not found on {url}"
+            failures += [f"{url} {selector}{' :hover' if hover else ''} {r:.2f}" for r in ratios if r < minimum]
+    assert not failures, failures
+    context.close()

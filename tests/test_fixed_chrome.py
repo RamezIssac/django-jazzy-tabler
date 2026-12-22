@@ -1,0 +1,157 @@
+"""navbar_fixed, sidebar_fixed and footer_fixed (JAZZY_UI_TWEAKS).
+
+The markup checks run in the fast suite; the scroll checks are part of the opt-in browser pass.
+"""
+
+import re
+
+import pytest
+
+from .conftest import fresh_context, login, requires_screenshots
+
+DESKTOP = {"width": 1440, "height": 600}
+PHONE = {"width": 390, "height": 600}
+BAR = "innerWidth >= 992 ? document.querySelector('header.navbar') : document.querySelector('#jazzy-sidebar')"
+
+
+def _html_classes(content: str) -> set[str]:
+    """Classes on the <html> element of a rendered page."""
+    return set(re.search(r"<html[^>]*\sclass=\"([^\"]*)\"", content).group(1).split())
+
+
+@pytest.mark.django_db
+def test_defaults_fix_the_top_bar_and_sidebar_but_not_the_footer(admin_client):
+    """The documented defaults: navbar_fixed and sidebar_fixed True, footer_fixed False."""
+    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+
+    assert {"jazzy-navbar-fixed", "jazzy-sidebar-fixed"} <= classes
+    assert "jazzy-footer-fixed" not in classes
+
+
+@pytest.mark.django_db
+def test_each_setting_toggles_its_class(admin_client, settings):
+    """Every fixed-chrome setting, flipped, flips its class on <html>."""
+    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": False, "sidebar_fixed": False, "footer_fixed": True}
+    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+
+    assert "jazzy-navbar-fixed" not in classes
+    assert "jazzy-sidebar-fixed" not in classes
+    assert "jazzy-footer-fixed" in classes
+
+
+def _open(browser, server, viewport, mode="light", lang="en"):
+    """Logged-in page at a viewport, theme mode and language."""
+    context = fresh_context(browser, server.base_url, mode, viewport)
+    host = server.base_url.split("//")[1].split(":")[0]
+    context.add_cookies([{"name": "django_language", "value": lang, "domain": host, "path": "/"}])
+    page = context.new_page()
+    login(page, server.base_url)
+    return context, page
+
+
+def _scroll_to_end(page, url):
+    """Load url and scroll to its bottom; returns how far the page scrolled."""
+    page.goto(url, wait_until="networkidle")
+    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+    page.wait_for_timeout(100)
+    return page.evaluate("scrollY")
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+@pytest.mark.parametrize("mode", ["light", "dark"])
+@pytest.mark.parametrize("lang", ["en", "ar"])
+@pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
+def test_fixed_top_bar_and_sidebar_stay_in_view(demo_server, browser, viewport, lang, mode):
+    """With the defaults the top bar, and from lg up the sidebar, stay at the top while the page scrolls."""
+    context, page = _open(browser, demo_server, viewport, mode, lang)
+
+    assert _scroll_to_end(page, f"{demo_server.base_url}/admin/blog/post/") > 100
+    assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == 0
+    if viewport is DESKTOP:
+        assert page.evaluate("document.querySelector('#jazzy-sidebar').getBoundingClientRect().top") == 0
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+@pytest.mark.parametrize("lang", ["en", "ar"])
+@pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
+def test_unfixed_top_bar_and_sidebar_scroll_away(tweaked_server, browser, viewport, lang):
+    """navbar_fixed and sidebar_fixed False: both scroll with the page, the sidebar still spans it."""
+    context, page = _open(browser, tweaked_server, viewport, lang=lang)
+
+    scrolled = _scroll_to_end(page, f"{tweaked_server.base_url}/admin/blog/post/")
+    assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == -scrolled
+    if viewport is DESKTOP:
+        sidebar = page.evaluate("document.querySelector('#jazzy-sidebar').getBoundingClientRect().toJSON()")
+        assert sidebar["top"] == -scrolled
+        assert sidebar["bottom"] >= DESKTOP["height"] - 1
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+@pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
+def test_fixed_footer_stays_in_view_above_the_action_bar(tweaked_server, demo_server, browser, viewport):
+    """footer_fixed True keeps the footer at the bottom of the screen and the change form's action bar above it."""
+    context, page = _open(browser, tweaked_server, viewport)
+    page.goto(f"{tweaked_server.base_url}/admin/blog/post/1/change/", wait_until="networkidle")
+
+    footer = page.evaluate("document.querySelector('footer.footer').getBoundingClientRect().toJSON()")
+    actions = page.evaluate("document.querySelector('.jazzy-actions-bottom').getBoundingClientRect().toJSON()")
+    assert footer["bottom"] == viewport["height"]
+    assert actions["bottom"] <= footer["top"] + 1
+    assert page.evaluate("getComputedStyle(document.querySelector('footer.footer')).backgroundColor") != "rgba(0, 0, 0, 0)"
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+@pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
+def test_anchor_target_lands_below_the_fixed_bar(demo_server, browser, viewport):
+    """A jump to an anchor stops below the fixed top bar, not under it."""
+    context, page = _open(browser, demo_server, viewport)
+    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    page.evaluate("document.querySelector('#changelist-form').id = 'anchor-target'")
+    page.evaluate("location.hash = 'anchor-target'")
+    page.wait_for_timeout(100)
+
+    bar_bottom = page.evaluate(f"({BAR}).getBoundingClientRect().bottom")
+    assert page.evaluate("scrollY") > 0
+    assert page.evaluate("document.getElementById('anchor-target').getBoundingClientRect().top") >= bar_bottom
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+def test_phone_menu_scrolls_inside_the_fixed_bar(demo_server, browser):
+    """The open phone menu fits under the fixed bar and scrolls on its own."""
+    context, page = _open(browser, demo_server, {"width": 390, "height": 400})
+    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    page.click("#jazzy-sidebar .navbar-toggler")
+    page.wait_for_selector("#sidebar-menu.show")
+    page.wait_for_timeout(400)
+
+    menu = page.evaluate(
+        "(() => { const m = document.querySelector('#sidebar-menu');"
+        " return {bottom: m.getBoundingClientRect().bottom, overflowY: getComputedStyle(m).overflowY}; })()"
+    )
+    assert menu["bottom"] <= 400
+    assert menu["overflowY"] == "auto"
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+def test_changelist_table_still_scrolls_sideways_under_the_fixed_bar(demo_server, browser):
+    """The changelist's own horizontal scroller keeps working on a phone."""
+    context, page = _open(browser, demo_server, PHONE)
+    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+
+    scroller = "document.querySelector('#changelist-form .table-responsive')"
+    assert page.evaluate(f"{scroller}.scrollWidth > {scroller}.clientWidth")
+    page.evaluate(f"{scroller}.scrollLeft = 200")
+    assert page.evaluate(f"{scroller}.scrollLeft") > 0
+    assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+    context.close()

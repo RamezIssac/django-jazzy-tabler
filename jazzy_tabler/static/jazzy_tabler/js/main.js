@@ -50,7 +50,7 @@
         // Open parent dropdown if active link is inside one
         var $activeLink = $('a.nav-link.active, a.dropdown-item.active');
         $activeLink.closest('.dropdown').children('.nav-link.dropdown-toggle').addClass('active');
-        $activeLink.closest('.dropdown-menu').addClass('show');
+        $activeLink.closest('#jazzy-navigation .dropdown-menu').addClass('show');
     }
 
     function initDarkModeToggle() {
