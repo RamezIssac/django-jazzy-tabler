@@ -35,23 +35,40 @@
         }
     }
 
+    var $markedLinks = $();
+
     function setActiveLinks() {
+        // An htmx page move keeps the sidebar: unmark the links the previous page marked.
+        $markedLinks.removeClass('active');
         var url = window.location.pathname;
         var $breadcrumb = $('.breadcrumb a').last();
         var $link = $('a[href="' + url + '"]');
         var $parentLink = $('a[href="' + $breadcrumb.attr('href') + '"]');
 
-        if ($link.length) {
-            $link.addClass('active');
-        } else if ($parentLink.length) {
-            $parentLink.addClass('active');
-        }
+        var $active = ($link.length ? $link : $parentLink).addClass('active');
 
         // Open parent dropdown if active link is inside one
         var $activeLink = $('a.nav-link.active, a.dropdown-item.active');
-        $activeLink.closest('.dropdown').children('.nav-link.dropdown-toggle').addClass('active');
+        var $toggles = $activeLink.closest('.dropdown').children('.nav-link.dropdown-toggle').addClass('active');
         $activeLink.closest('#jazzy-navigation .dropdown-menu').addClass('show');
+        $markedLinks = $active.add($toggles);
     }
+
+    /** Run init(contentMain) at page load and after each htmx swap of #content-start or #content-main, once per element. */
+    window.jazzyInitRegion = function (init) {
+        var done = new WeakSet();
+        function run(region) {
+            var main = region.id === 'content-main' ? region : region.querySelector('#content-main');
+            if (main && !done.has(main)) {
+                done.add(main);
+                init(main);
+            }
+        }
+        $(function () { run(document); });
+        document.addEventListener('htmx:load', function (event) {
+            if (event.target.id === 'content-start' || event.target.id === 'content-main') run(event.target);
+        });
+    };
 
     function initDarkModeToggle() {
         var $toggle = $('.jazzy-mode-toggle');
@@ -108,9 +125,14 @@
         handleSidebarToggle();
         initDarkModeToggle();
         initSkinChooser();
+    });
+    document.addEventListener('htmx:load', function (event) {
+        if (event.target.id === 'content-start') setActiveLinks();
+    });
 
+    window.jazzyInitRegion(function (main) {
         // Add table styling to changelist tables that weren't styled
-        var $changeListTable = $('#changelist .results table');
+        var $changeListTable = $('#changelist .results table', main);
         if ($changeListTable.length && !$changeListTable.hasClass('table')) {
             $changeListTable.addClass('table table-striped table-vcenter');
         }

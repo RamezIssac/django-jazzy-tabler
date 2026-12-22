@@ -761,6 +761,13 @@ select:not(.form-select):not([multiple]):focus {
     margin-top: calc(var(--tblr-page-padding, 1.5rem) / 2);
 }
 
+/* The page region an htmx page move swaps: lays out header and body as .page-wrapper does. */
+#content-start {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
 /* ============================================================================
    TAB CONTENT
    ========================================================================== */
