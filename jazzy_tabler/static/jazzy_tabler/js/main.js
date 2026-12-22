@@ -125,6 +125,10 @@
         handleSidebarToggle();
         initDarkModeToggle();
         initSkinChooser();
+        // An override that replaced {% block content %} skipped the scripts printed there: run the copy at the end of body.
+        $('template[data-jazzy-unless]').each(function () {
+            if (!document.getElementById(this.dataset.jazzyUnless)) document.body.append(document.importNode(this.content, true));
+        });
     });
     document.addEventListener('htmx:load', function (event) {
         if (event.target.id === 'content-start') setActiveLinks();

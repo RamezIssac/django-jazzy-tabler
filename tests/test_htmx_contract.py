@@ -1,5 +1,7 @@
 """DOM ids an htmx companion package swaps into: the content root, the messages slot and the error slots."""
 
+import re
+
 import pytest
 from django import forms
 from django.contrib import admin
@@ -21,6 +23,11 @@ POST_FORM_EMPTY = {
     "comments-0-author_name": "Ann",
     "comments-0-text": "",
 }
+
+
+def live_html(html):
+    """The page without its `<template>` elements, which the browser does not run."""
+    return re.sub(r"<template.*?</template>", "", html, flags=re.S)
 
 
 def find_by_id(node, element_id):
@@ -197,7 +204,7 @@ def test_content_start_wraps_the_page_region(admin_client, seeded, url):
 def test_changelist_prints_its_filter_lengths_inside_content_main(admin_client, seeded):
     html = admin_client.get("/admin/blog/post/").content.decode()
 
-    assert html.count("window.filterInputLength =") == 1
+    assert live_html(html).count("window.filterInputLength =") == 1
     assert "window.filterInputLength =" in str(find_by_id(parse_html(html), "content-main"))
 
 
@@ -213,5 +220,5 @@ def test_delete_and_history_links_carry_the_stock_classes(admin_client, seeded):
 def test_change_form_prints_its_constants_inside_content_main(admin_client, seeded):
     html = admin_client.get("/admin/blog/post/add/").content.decode()
 
-    assert html.count('id="django-admin-form-add-constants"') == 1
+    assert live_html(html).count('id="django-admin-form-add-constants"') == 1
     assert 'data-model-name="post"' in str(find_by_id(parse_html(html), "content-main"))
