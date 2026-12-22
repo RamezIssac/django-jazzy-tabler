@@ -300,7 +300,7 @@ select:not(.form-select):not([multiple]):focus {
     scroll-padding-top: calc(var(--jazzy-navbar-height) + .5rem);
 }
 
-.jazzy-navbar-fixed :is(header.navbar, #jazzy-sidebar .navbar-nav.flex-row) .dropdown-menu {
+:where(.jazzy-navbar-fixed :is(header.navbar, #jazzy-sidebar .navbar-nav.flex-row)) .dropdown-menu {
     max-height: calc(100dvh - var(--jazzy-navbar-height) - 1rem);
     overflow-y: auto;
 }
@@ -312,11 +312,11 @@ select:not(.form-select):not([multiple]):focus {
         z-index: 1025;
     }
 
-    html:not(.jazzy-sidebar-fixed) .page {
+    .jazzy-sidebar-unfixed .page {
         position: relative;
     }
 
-    html:not(.jazzy-sidebar-fixed) .navbar-vertical.navbar-expand-lg {
+    .jazzy-sidebar-unfixed .navbar-vertical.navbar-expand-lg {
         position: absolute;
     }
 }
@@ -340,14 +340,17 @@ select:not(.form-select):not([multiple]):focus {
 .jazzy-footer-fixed .page-wrapper > .footer {
     position: sticky;
     bottom: 0;
-    z-index: 1020;
+    z-index: 30;
     padding-block: .75rem;
     background: var(--tblr-bg-surface);
     border-top: var(--tblr-border-width) solid var(--tblr-border-color);
 }
 
-.jazzy-footer-fixed .page-wrapper > .footer .mt-3 {
+.jazzy-footer-fixed .page-wrapper > .footer [class*="col-"] {
     margin-top: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* ============================================================================
@@ -1098,7 +1101,7 @@ a.button:hover {
 }
 
 /* A key set in JAZZY_UI_TWEAKS["button_classes"] gives its button that class's colour. */
-html:not([data-jazzy-button-classes~="success"]) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input[name="_save"] {
+:where(html:not([data-jazzy-button-classes~="success"])) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input[name="_save"] {
     --tblr-btn-bg: var(--tblr-primary);
     --tblr-btn-color: var(--tblr-primary-fg);
     --tblr-btn-hover-bg: var(--tblr-primary-darken);
@@ -1107,7 +1110,7 @@ html:not([data-jazzy-button-classes~="success"]) .change-form :is(.jazzy-actions
     --tblr-btn-border-color: transparent;
 }
 
-html:not([data-jazzy-button-classes~="info"]) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input:is([name="_continue"], [name="_addanother"], [name="_saveasnew"]) {
+:where(html:not([data-jazzy-button-classes~="info"])) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) input:is([name="_continue"], [name="_addanother"], [name="_saveasnew"]) {
     --tblr-btn-bg: transparent;
     --tblr-btn-color: var(--tblr-body-color);
     --tblr-btn-border-color: var(--tblr-border-color);
@@ -1119,7 +1122,7 @@ html:not([data-jazzy-button-classes~="info"]) .change-form :is(.jazzy-actions-bo
     box-shadow: none;
 }
 
-html:not([data-jazzy-button-classes~="danger"]) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) a[href*="/delete/"] {
+:where(html:not([data-jazzy-button-classes~="danger"])) .change-form :is(.jazzy-actions-bottom, #jazzy-actions) a[href*="/delete/"] {
     --tblr-btn-bg: transparent;
     --tblr-btn-color: var(--tblr-danger);
     --tblr-btn-border-color: transparent;

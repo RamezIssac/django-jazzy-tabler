@@ -24,8 +24,8 @@ def test_defaults_fix_the_top_bar_and_sidebar_but_not_the_footer(admin_client):
     """The documented defaults: navbar_fixed and sidebar_fixed True, footer_fixed False."""
     classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
 
-    assert {"jazzy-navbar-fixed", "jazzy-sidebar-fixed"} <= classes
-    assert "jazzy-footer-fixed" not in classes
+    assert "jazzy-navbar-fixed" in classes
+    assert not {"jazzy-sidebar-unfixed", "jazzy-footer-fixed"} & classes
 
 
 @pytest.mark.django_db
@@ -35,8 +35,7 @@ def test_each_setting_toggles_its_class(admin_client, settings):
     classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
 
     assert "jazzy-navbar-fixed" not in classes
-    assert "jazzy-sidebar-fixed" not in classes
-    assert "jazzy-footer-fixed" in classes
+    assert {"jazzy-sidebar-unfixed", "jazzy-footer-fixed"} <= classes
 
 
 def _open(browser, server, viewport, mode="light", lang="en"):
@@ -92,10 +91,11 @@ def test_unfixed_top_bar_and_sidebar_scroll_away(tweaked_server, browser, viewpo
 
 @pytest.mark.screenshots
 @requires_screenshots
+@pytest.mark.parametrize("lang", ["en", "ar"])
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
-def test_fixed_footer_stays_in_view_above_the_action_bar(tweaked_server, demo_server, browser, viewport):
+def test_fixed_footer_stays_in_view_above_the_action_bar(tweaked_server, browser, viewport, lang):
     """footer_fixed True keeps the footer at the bottom of the screen and the change form's action bar above it."""
-    context, page = _open(browser, tweaked_server, viewport)
+    context, page = _open(browser, tweaked_server, viewport, lang=lang)
     page.goto(f"{tweaked_server.base_url}/admin/blog/post/1/change/", wait_until="networkidle")
 
     footer = page.evaluate("document.querySelector('footer.footer').getBoundingClientRect().toJSON()")
@@ -154,4 +154,36 @@ def test_changelist_table_still_scrolls_sideways_under_the_fixed_bar(demo_server
     page.evaluate(f"{scroller}.scrollLeft = 200")
     assert page.evaluate(f"{scroller}.scrollLeft") > 0
     assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+def test_language_menu_keeps_its_own_height_cap_in_the_fixed_bar(demo_server, browser):
+    """The fixed bar's dropdown cap yields to the language chooser's 60vh rule."""
+    context, page = _open(browser, demo_server, DESKTOP)
+    page.goto(f"{demo_server.base_url}/admin/", wait_until="networkidle")
+    page.evaluate(
+        "document.querySelector('header.navbar .navbar-nav.order-md-last').insertAdjacentHTML('afterbegin',"
+        " '<div class=\"nav-item dropdown jazzy-language-chooser\"><div class=\"dropdown-menu\" id=\"probe\"></div></div>')"
+    )
+
+    assert page.evaluate("getComputedStyle(document.getElementById('probe')).maxHeight") == f"{DESKTOP['height'] * 6 // 10}px"
+    context.close()
+
+
+@pytest.mark.screenshots
+@requires_screenshots
+def test_unfixed_sidebar_scrolls_its_menu_and_collapses(tweaked_server, browser):
+    """sidebar_fixed False: a sidebar taller than the page still reaches its last item, and the toggle hides it."""
+    context, page = _open(browser, tweaked_server, {"width": 1440, "height": 400})
+    page.goto(f"{tweaked_server.base_url}/admin/blog/post/1/history/", wait_until="networkidle")
+    page.evaluate("document.querySelectorAll('#jazzy-navigation .dropdown-menu').forEach(m => m.classList.add('show'))")
+
+    last = page.locator("#jazzy-navigation .dropdown-item").last
+    last.scroll_into_view_if_needed()
+    box = last.bounding_box()
+    assert 0 <= box["y"] and box["y"] + box["height"] <= 400
+    page.click("#jazzy-sidebar-toggle")
+    page.wait_for_function("document.querySelector('#jazzy-sidebar').getBoundingClientRect().width === 0")
     context.close()

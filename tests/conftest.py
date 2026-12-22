@@ -122,12 +122,12 @@ def stacked_server(tmp_path_factory):
     server.stop()
 
 
-# Every fixed-chrome tweak flipped from its default, and one button class set.
+# Every fixed-chrome tweak flipped from its default, and the three change-form button classes set.
 TWEAKED_UI = {
     "navbar_fixed": False,
     "sidebar_fixed": False,
     "footer_fixed": True,
-    "button_classes": {"success": "btn-danger"},
+    "button_classes": {"success": "btn-danger", "info": "btn-warning", "danger": "btn-dark"},
 }
 
 

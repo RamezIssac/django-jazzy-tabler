@@ -9,9 +9,6 @@ import pytest
 
 from .conftest import fresh_context, login, requires_screenshots
 
-SAVE_BG = "getComputedStyle(document.querySelector('.jazzy-actions-bottom input[name=_save]')).backgroundColor"
-
-
 def _button_class(content: str, marker: str) -> str:
     """The class attribute of the first tag carrying marker (a name or href fragment)."""
     tag = re.search(rf"<[^>]*{re.escape(marker)}[^>]*>", content).group(0)
@@ -47,8 +44,11 @@ def test_no_key_set_marks_none(admin_client, seeded):
     assert 'data-jazzy-button-classes=""' in content
 
 
-def _save_background(browser, server, mode):
-    """The Save button's background and the theme's danger and primary colours, as computed rgb strings."""
+BUTTONS = {"save": "input[name=_save]", "continue": "input[name=_continue]", "delete": "a[href*='/delete/']"}
+
+
+def _action_bar_colours(browser, server, mode):
+    """Backgrounds of Save, Save and continue and Delete, and the theme colours they may take, as rgb strings."""
     context = fresh_context(browser, server.base_url, mode)
     page = context.new_page()
     login(page, server.base_url)
@@ -57,11 +57,9 @@ def _save_background(browser, server, mode):
         "(token) => { const e = document.createElement('i'); e.style.color = `var(${token})`;"
         " document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; }"
     )
-    result = {
-        "save": page.evaluate(SAVE_BG),
-        "danger": page.evaluate(probe, "--tblr-danger"),
-        "primary": page.evaluate(probe, "--tblr-primary"),
-    }
+    background = "(sel) => getComputedStyle(document.querySelector(`.jazzy-actions-bottom ${sel}`)).backgroundColor"
+    result = {name: page.evaluate(background, sel) for name, sel in BUTTONS.items()}
+    result.update({token: page.evaluate(probe, f"--tblr-{token}") for token in ("danger", "warning", "dark", "primary")})
     context.close()
     return result
 
@@ -69,18 +67,21 @@ def _save_background(browser, server, mode):
 @pytest.mark.screenshots
 @requires_screenshots
 @pytest.mark.parametrize("mode", ["light", "dark"])
-def test_set_success_class_colours_save(tweaked_server, browser, mode):
-    """button_classes["success"] = "btn-danger" paints Save in the danger colour."""
-    colours = _save_background(browser, tweaked_server, mode)
+def test_set_classes_colour_the_action_bar(tweaked_server, browser, mode):
+    """success, info and danger set to btn-danger, btn-warning and btn-dark paint Save, Save and continue and Delete."""
+    colours = _action_bar_colours(browser, tweaked_server, mode)
 
     assert colours["save"] == colours["danger"]
+    assert colours["continue"] == colours["warning"]
+    assert colours["delete"] == colours["dark"]
 
 
 @pytest.mark.screenshots
 @requires_screenshots
 @pytest.mark.parametrize("mode", ["light", "dark"])
-def test_default_save_keeps_the_primary_colour(demo_server, browser, mode):
-    """Without a site-set class Save keeps the theme's primary colour."""
-    colours = _save_background(browser, demo_server, mode)
+def test_default_action_bar_keeps_the_theme_look(demo_server, browser, mode):
+    """Without site-set classes Save is primary and the other two stay transparent."""
+    colours = _action_bar_colours(browser, demo_server, mode)
 
     assert colours["save"] == colours["primary"]
+    assert colours["continue"] == colours["delete"] == "rgba(0, 0, 0, 0)"

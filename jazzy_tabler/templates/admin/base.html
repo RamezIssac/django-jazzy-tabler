@@ -7,7 +7,7 @@
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:"en-us" }}" {% if LANGUAGE_BIDI %}dir="rtl"{% endif %}{% if jazzy_ui.skin %} data-jazzy-skin="{{ jazzy_ui.skin }}"{% endif %}
       data-bs-navbar-position="vertical" data-jazzy-button-classes="{{ jazzy_ui.custom_button_classes }}"
-      class="{% if jazzy_ui.navbar_fixed %}jazzy-navbar-fixed{% endif %} {% if jazzy_ui.sidebar_fixed %}jazzy-sidebar-fixed{% endif %} {% if jazzy_ui.footer_fixed %}jazzy-footer-fixed{% endif %}">
+      class="{% if jazzy_ui.navbar_fixed %}jazzy-navbar-fixed{% endif %} {% if not jazzy_ui.sidebar_fixed %}jazzy-sidebar-unfixed{% endif %} {% if jazzy_ui.footer_fixed %}jazzy-footer-fixed{% endif %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
