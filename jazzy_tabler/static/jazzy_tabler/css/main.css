@@ -802,6 +802,24 @@ select:not(.form-select):not([multiple]):focus {
     color: var(--tblr-danger);
 }
 
+/* The stock error note, which an htmx companion package places in #errors-__note__ */
+.errornote {
+    padding: .75rem 1rem;
+    margin-bottom: 1rem;
+    color: var(--tblr-danger);
+    background-color: color-mix(in srgb, var(--tblr-danger) 16%, var(--tblr-bg-surface));
+    border: var(--tblr-border-width) solid color-mix(in srgb, var(--tblr-danger) 20%, var(--tblr-bg-surface));
+    border-radius: var(--tblr-border-radius);
+}
+
+/* The warning Django prints in the help text of the user password page's usable choice */
+.form-hint .messagelist {
+    list-style: none;
+    padding: 0;
+    margin: .25rem 0 0;
+    color: var(--tblr-warning-text-emphasis);
+}
+
 .readonly {
     padding: .375rem .75rem;
     background-color: var(--tblr-bg-surface);
@@ -897,6 +915,13 @@ a.button:hover {
     flex-shrink: 0;
     font-size: 1rem;
     color: var(--tblr-secondary);
+}
+
+/* Theme menu: the button shows the icon of the stored choice (theme_head.html marks it on <html>). */
+html:not([data-jazzy-theme-mode="light"]) [data-jazzy-theme-icon="light"],
+html:not([data-jazzy-theme-mode="dark"]) [data-jazzy-theme-icon="dark"],
+html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
+    display: none;
 }
 
 /* Tabler sizes .input-icon-addon for a regular input; follow the -sm input height instead. */

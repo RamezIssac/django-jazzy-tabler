@@ -7,16 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>{% block title %}{% endblock %} | {{ jazzy_settings.site_title }}</title>
-    <script>
-        (function () {
-            var mode = localStorage.getItem('jazzy-theme-mode') || '{{ jazzy_ui.default_theme_mode|default:"light" }}';
-            if (mode === 'auto') {
-                mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-bs-theme', mode);
-            document.querySelector('meta[name=color-scheme]').setAttribute('content', mode);
-        })();
-    </script>
+    {% include "jazzy_tabler/includes/theme_head.html" %}
     <link rel="stylesheet" href="{% static "vendor/fontawesome-free/css/all.min.css" %}">
     {% if LANGUAGE_BIDI %}
     <link rel="stylesheet" href="{% static "vendor/tabler/css/tabler.rtl.min.css" %}">

@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `JAZZY_UI_TWEAKS["theme_chooser"]` (default `False`): a menu with Light,
+  Dark and Follow the system takes the place of the light/dark toggle, in the
+  desktop and the phone header. The pick is stored under the toggle's
+  `localStorage` key `jazzy-theme-mode`, so a light or dark choice a user made
+  stays. Follow the system is applied before first paint and switches with
+  the system while the page is open. Texts in English and Arabic, from the
+  package's new `jazzy_tabler/locale/ar` catalog.
 - `admin/403.html` and `admin/403_csrf.html`: the permission denied page and
   the expired form page (CSRF failure), on the layout of the 404 and 500
   pages.
@@ -21,6 +28,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The theme script in the page head lives in
+  `jazzy_tabler/includes/theme_head.html`, shared by `admin/base.html`,
+  `registration/base.html` and the error pages' layout
+  `jazzy_tabler/error.html`. With `default_theme_mode = "auto"` the page now
+  follows a system switch while it is open, and the error pages honour
+  `default_theme_mode`.
+  - Note: an override of `admin/base.html` includes
+    `jazzy_tabler/includes/theme_head.html` in its `<head>` and not a copy of
+    the old inline script, because the theme menu calls the
+    `window.jazzyChooseThemeMode` function it defines.
 - `admin/404.html` and `admin/500.html` extend one layout,
   `jazzy_tabler/error.html`, with the blocks `title`, `code`, `heading`,
   `message` and `home_url`.
@@ -37,11 +54,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The 404 and 500 pages carry the page's language and direction (`lang`,
   `dir="rtl"`, the RTL stylesheet), the site's name (`site_header`, and
-  `site_title` in the tab), the tab icon (`site_icon`) and
-  `default_theme_mode`. They printed `lang="en"` and left to right in every
-  language. The 500 page no longer promises an error report. The home link
-  falls back to `/` on a project without `admin:index`, which raised
-  `NoReverseMatch`.
+  `site_title` in the tab) and the tab icon (`site_icon`). They printed
+  `lang="en"` and left to right in every language. The 500 page no longer
+  promises an error report. The home link falls back to `/` on a project
+  without `admin:index`, which raised `NoReverseMatch`.
 - Tab reaches the changelist filters: `admin/filter.html` and
   `admin/mptt_filter.html` no longer set `tabindex="-1"` on the filter select,
   which select2 copied to its own box.
@@ -52,6 +68,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `admin/delete_selected_confirmation.html` load the theme's UI tweaks inside
   `{% block content %}`. django-admin-htmx renders that block alone, and the
   Search and "Yes, I'm sure" buttons lost their `button_classes` colour there.
+- The user password page prints the stock choice between a usable and an
+  unusable password (Django 5.1 and later), its warning, and the
+  `set-password` and `unset-password` submits. A user without a password gets
+  "Set password" and "Enable password-based authentication". The page and the
+  user add form load Django's `unusable_password_field.css`, which hides the
+  password rows when "Disabled" is picked.
+- The error note of the user password page and of the own password page reads
+  "Please correct the error below." for one field with errors. It counted
+  `errors`, which those views do not pass, and was always plural.
+- The browser tab reads as on the stock admin. `admin/base.html` and
+  `registration/base.html` print the context `subtitle` first, and the change
+  form's tab becomes "object | Change post | site". The change form, the
+  changelist (list_editable errors), both password pages, the login page and
+  the password reset pages prefix the tab with "Error:" when they print form
+  errors. A template that sets its own `title` block keeps it.
+- The change form and the user password page print their error note in
+  `<div id="errors-__note__">`, right before `#errors-__all__` on the change
+  form (contract C3 of django-admin-htmx). The wrapper is empty without errors.
+  The user password page's note moves inside the form, as on the stock page.
+  Django's `.errornote` gets the look of the theme's danger alert.
 
 ## [0.4.2] - 2026-12-22
 

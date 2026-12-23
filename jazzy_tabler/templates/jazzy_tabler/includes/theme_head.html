@@ -1,0 +1,28 @@
+{# Light, dark or auto from the visitor's stored choice, else the site default; applied before first paint. #}
+{# Auto follows the system while the page is open. #}
+<script>
+    (function () {
+        var media = window.matchMedia('(prefers-color-scheme: dark)');
+        function choice() {
+            return localStorage.getItem('jazzy-theme-mode') || '{{ jazzy_ui.default_theme_mode|default:"light" }}';
+        }
+        function apply() {
+            var mode = choice();
+            document.documentElement.setAttribute('data-jazzy-theme-mode', mode);
+            if (mode === 'auto') {
+                mode = media.matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-bs-theme', mode);
+            document.querySelector('meta[name=color-scheme]').setAttribute('content', mode);
+            document.dispatchEvent(new CustomEvent('jazzy:theme-mode'));
+        }
+        window.jazzyChooseThemeMode = function (mode) {
+            localStorage.setItem('jazzy-theme-mode', mode);
+            apply();
+        };
+        apply();
+        media.addEventListener('change', function () {
+            if (choice() === 'auto') apply();
+        });
+    })();
+</script>
