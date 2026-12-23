@@ -32,6 +32,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   changelist (list_editable errors), both password pages, the login page and
   the password reset pages prefix the tab with "Error:" when they print form
   errors. A template that sets its own `title` block keeps it.
+- The change form and the user password page print their error note in
+  `<div id="errors-__note__">`, right before `#errors-__all__` on the change
+  form (contract C3 of django-admin-htmx). The wrapper is empty without errors.
+  The user password page's note moves inside the form, as on the stock page.
+  Django's `.errornote` gets the look of the theme's danger alert.
 
 ## [0.4.2] - 2026-12-22
 

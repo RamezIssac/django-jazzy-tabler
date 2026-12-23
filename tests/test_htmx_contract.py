@@ -92,6 +92,25 @@ def test_change_form_error_slots_hold_field_errors(admin_client):
     assert "This field is required." in text_of(find_by_id(root, "errors-comments-0-text"))
     assert text_of(find_by_id(root, "errors-body")).strip() == ""
     assert find_by_id(root, "errors-__all__") is not None
+    assert "Please correct the errors below." in text_of(find_by_id(root, "errors-__note__"))
+
+
+@pytest.mark.django_db
+def test_change_form_note_slot_sits_above_the_non_field_errors(admin_client, seeded):
+    """The change form prints an empty ``#errors-__note__`` right before ``#errors-__all__`` (contract C3)."""
+    post = Post.objects.order_by("pk").first()
+    html = admin_client.get(f"/admin/blog/post/{post.pk}/change/").content.decode()
+    assert re.search(r'<div id="errors-__note__">\s*</div>\s*<div id="errors-__all__">', html)
+
+
+@pytest.mark.django_db
+def test_user_password_note_slot_is_in_the_form(admin_client):
+    """The user password page prints its note inside ``#content-main``, in ``#errors-__note__``."""
+    user = admin_client.get("/admin/").wsgi_request.user
+    html = admin_client.post(f"/admin/auth/user/{user.pk}/password/", {"password1": "x"}).content.decode()
+    root = find_by_id(parse_html(live_html(html)), "content-main")
+    assert "Please correct the error" in text_of(find_by_id(root, "errors-__note__"))
+    assert html.count("Please correct the error") == 1
 
 
 CATEGORY_FORM = {
