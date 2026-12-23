@@ -112,17 +112,16 @@
                         </div>
                     {% endif %}
             </div>
+            {# Inside the form as in stock Django: an htmx page move runs these again for the new form. #}
+            {% include "jazzy_tabler/includes/change_form_scripts.html" %}
         </form>
     </div>
 
 {% endblock %}
 
+{# An override that replaces the content block gets these from main.js, as on 0.4.1. #}
 {% block admin_change_form_document_ready %}
-    <script type="text/javascript" id="django-admin-form-add-constants" src="{% static 'admin/js/change_form.js' %}"
-            {% if adminform and add %}data-model-name="{{ opts.model_name }}"{% endif %}>
-
-    </script>
-    {% prepopulated_fields_js %}
+    <template data-jazzy-unless="django-admin-form-add-constants">{% include "jazzy_tabler/includes/change_form_scripts.html" %}</template>
 {% endblock %}
 
 {% block extra_js %}

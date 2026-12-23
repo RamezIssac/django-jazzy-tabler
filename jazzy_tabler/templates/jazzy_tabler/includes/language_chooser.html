@@ -1,0 +1,27 @@
+{% load i18n jazzy_tabler %}
+{# Language dropdown for the admin headers and the login page; needs set_language and two or more LANGUAGES. #}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+{% url 'set_language' as set_language_url %}
+{% if set_language_url and LANGUAGES|length > 1 %}
+    {% get_language_info_list for LANGUAGES as languages %}
+    <div class="nav-item dropdown d-flex me-3 jazzy-language-chooser">
+        <a class="nav-link px-0" data-bs-toggle="dropdown" href="#" title="{% trans 'Language' %}"
+           aria-label="{% trans 'Language' %}">
+            <i class="fas fa-globe"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-end">
+            <form action="{{ set_language_url }}" method="post">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.get_full_path|remove_lang:LANGUAGE_CODE }}"/>
+                {% for language in languages %}
+                    <button type="submit" name="language" value="{{ language.code }}"
+                            class="dropdown-item {% if language.code == LANGUAGE_CODE %}active{% endif %}"
+                            lang="{{ language.code }}">
+                        {{ language.name_local|title }}
+                    </button>
+                {% endfor %}
+            </form>
+        </div>
+    </div>
+{% endif %}

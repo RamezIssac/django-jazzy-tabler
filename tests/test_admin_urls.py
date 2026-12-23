@@ -54,6 +54,13 @@ def test_error_pages_have_no_admin_chrome(seeded, admin_client):
 
 
 @pytest.mark.django_db
+def test_standalone_pages_print_no_template_comment(seeded, client):
+    """The 404, 500 and login pages render no ``{#`` from a template comment."""
+    for url in ("/preview/404/", "/preview/500/", "/admin/login/"):
+        assert "{#" not in client.get(url).content.decode(), url
+
+
+@pytest.mark.django_db
 def test_admin_logout_via_post(seeded, admin_client):
     """Logout is POST-only in modern Django; the logged-out screen must render."""
     response = admin_client.post("/admin/logout/")

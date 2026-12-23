@@ -5,6 +5,110 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-22
+
+### Added
+
+- Language chooser on phones and on the login page: the dropdown renders from
+  `jazzy_tabler/includes/language_chooser.html` in both headers and on
+  `admin/login.html`. The login page shows it on every site with `set_language`
+  in its URLconf and two or more `LANGUAGES`; `language_chooser` switches the
+  navbar one only. Override the include to replace or remove it, or style
+  `.jazzy-language-chooser` from `custom_css` (see the README).
+- Hooks for htmx page moves (django-admin-htmx swaps the page region between
+  admin pages; the sidebar and top bar stay in place). Pages without htmx
+  render the same apart from the wrapper, two link classes and two moved
+  scripts listed below.
+  - `admin/base.html`: `<div id="content-start">` wraps the `page_content`
+    block (breadcrumbs, heading, page actions, messages, content).
+  - `jazzy_tabler/js/main.js`: `window.jazzyInitRegion(init)` runs
+    `init(contentMain)` at page load and on `htmx:load` of `#content-start` or
+    `#content-main`, once per element. `change_form.js` (tabs, select2, inline
+    links) and `change_list.js` (filters, actions) initialise through it.
+  - The active sidebar link follows a page move.
+  - On `admin-htmx:errors-placed` the change form shows the tab or accordion
+    section that holds the first error.
+  - `deletelink` on the change form's Delete link, `historylink` on its
+    History link.
+  - Note: an override of `admin/base.html` wraps `{% block page_content %}`
+    in `<div id="content-start">` and keeps the sidebar and the top navbar
+    outside it, not inside, because a page move replaces everything inside
+    the wrapper.
+
+### Changed
+
+- `navbar_fixed` now works, and its default is `True`: on every site the top
+  bar stays at the top of the screen while the page scrolls, on phones too.
+  Set `"navbar_fixed": False` in `JAZZY_UI_TWEAKS` to let it scroll away.
+  Anchor jumps stop below the bar.
+- A `button_classes` key a site sets now colours the change form's buttons:
+  `success` for Save, `info` for the other save buttons, `danger` for Delete.
+  Sites that list all six classes will see them there.
+- Success, info and azure fills carry dark text; secondary fills carry dark
+  text in dark mode. Hover on success, info, danger and secondary buttons
+  keeps 4.5:1.
+- `admin/change_list.html` prints the `window.filterInputLength` script at the
+  end of `#content-main`, and `admin/change_form.html` prints Django's
+  `admin/js/change_form.js` constants and `{% prepopulated_fields_js %}` at
+  the end of its form, as stock Django does. Both used to print at the end of
+  `<body>`. They render from `jazzy_tabler/includes/filter_input_length.html`
+  and `jazzy_tabler/includes/change_form_scripts.html`.
+  - An override that replaces `{% block content %}` without these scripts
+    keeps working as on 0.4.1: each page also carries a copy in a `<template>`
+    at the end of `<body>`, and `main.js` runs it only when the page lacks the
+    script. Slugs prepopulate and filter lengths apply; theme pages run each
+    script once.
+  - Note: an override that replaces `{% block content %}` includes the
+    matching file above inside its form or `#content-main`, and not only the
+    end-of-body copy, because that copy runs on a full page load and not after
+    an htmx page move.
+  - Note: refresh a full copy of a 0.4.1 template from this release and not
+    keep the old copy, because the copy works on a page load but its scripts
+    outside `#content-start` do not run again after an htmx page move.
+- The theme's select2 skips `.admin-autocomplete` selects; Django's
+  `autocomplete.js` owns them.
+- `jazzy_tabler/widgets/select.html` (`JazzySelect`) applies select2 only when
+  `django.jQuery` has it; `change_form.js` covers the field otherwise.
+- Tabular inline rows show two related links beside a foreign key select:
+  "change" and "add", each 1.5rem wide. The delete and view links are hidden
+  there; change-form fields and stacked inlines keep all four. The four links
+  took 96 to 128px beside each select. To show them in rows again, load this
+  through `custom_css`:
+  `.tabular td .related-widget-wrapper > :is(.delete-related, .view-related) { display: inline-flex; }`
+
+### Fixed
+
+- A change form that loads with an error inside a tab or accordion section
+  shows that section. It used to throw `$(...).tab is not a function` (Tabler
+  ships Bootstrap without its jQuery plugins) and skip the rest of the form
+  setup, select2 included. The vertical tabs layout opens the tab with the
+  first error too.
+- `language_chooser` on without `set_language` in the URLconf hides the
+  dropdown. It used to raise `NoReverseMatch` on every admin page.
+- The language menu scrolls inside 60% of the viewport height. A long
+  `LANGUAGES` list ran past the bottom of the page.
+- Tabular inline rows: a foreign key select (plain, select2 or autocomplete)
+  shows its selected value in full and is at least 14rem wide. In a table wider
+  than its container it shrank to 50px with the value cut off.
+- Single-page change form: an inline section heading sits above its table.
+  It kept Tabler's 1px `.hr-text` height and overlapped the table header row.
+- Phones: a tabular inline wider than the screen scrolls inside its table.
+  The `<select>` that select2 hides used to widen the whole page.
+- `navbar_fixed`, `sidebar_fixed` and `footer_fixed` do what the settings
+  reference says, left to right and right to left. They changed nothing.
+- `button_classes` with only some keys keeps the defaults for the others.
+  It used to drop them, leaving those buttons without a colour class.
+- Password change page: the account menu stays closed. The menu holding the
+  active link opened and the page scrolled 66px sideways; only sidebar menus
+  open for the active link now.
+- Contrast: the Add button reaches 4.5:1 (was 2.63:1), secondary buttons in
+  dark mode 4.5:1 (was 2.43:1), the danger button 4.66:1 (was 4.46:1), and the
+  history page icons 3:1 (were 1.2:1 in dark mode), on the stock look and
+  every skin.
+- `admin/500.html` no longer prints its template comment at the top of the
+  page. The comment spanned two lines inside `{# #}`, which Django reads on
+  one line only.
+
 ## [0.4.1] - 2026-12-20
 
 ### Fixed

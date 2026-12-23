@@ -1,8 +1,8 @@
 {% load i18n static jazzy_tabler %}
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 <!DOCTYPE html>
-{# Standalone error page: no sidebar/navbar chrome, only navigation back home.
-   Must stay dependency-light: it has to render even when things are broken. #}
+{% comment %}Standalone error page: no sidebar/navbar chrome, only navigation back home.
+   Must stay dependency-light: it has to render even when things are broken.{% endcomment %}
 <html lang="en"{% if jazzy_ui.skin %} data-jazzy-skin="{{ jazzy_ui.skin }}"{% endif %}>
 <head>
     <meta charset="utf-8">

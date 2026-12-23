@@ -1,0 +1,8 @@
+<script id="jazzy-filter-input-length">
+    window.filterInputLengthDefault = 0;
+    window.filterInputLength = {
+        {% for k,v in cl.model_admin.filter_input_length.items %}
+            '{{ k }}': {{ v }},
+        {% endfor %}
+    }
+</script>

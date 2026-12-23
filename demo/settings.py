@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -20,6 +21,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
 ]
@@ -55,6 +57,8 @@ STATIC_URL = "/static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "UTC"
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("ar", "Arabic")]
 
 JAZZY_SETTINGS = {
     "site_title": "Demo Admin",
@@ -62,6 +66,7 @@ JAZZY_SETTINGS = {
     "site_brand": "Jazzy Demo",
     "search_model": "blog.post",
     "changeform_show_buttons_below": True,
+    "language_chooser": True,
     "icons": {
         "blog": "fas fa-newspaper",
         "blog.post": "fas fa-file-alt",
@@ -86,3 +91,6 @@ JAZZY_UI_TWEAKS = {"skin_chooser": True}
 # Screenshot and review variant: DEMO_SKIN=<name> boots the demo with that skin as the configured default.
 if os.environ.get("DEMO_SKIN"):
     JAZZY_UI_TWEAKS["skin"] = os.environ["DEMO_SKIN"]
+
+# Browser-test variant: DEMO_UI_TWEAKS='{"navbar_fixed": false}' (JSON) is merged into the tweaks.
+JAZZY_UI_TWEAKS.update(json.loads(os.environ.get("DEMO_UI_TWEAKS", "{}")))

@@ -40,6 +40,7 @@ def test_demo_account_is_view_only_staff(seeded):
         ("get", "/admin/password_change/", 403),
         ("post", "/admin/password_change/", 403),
         ("post", "/admin/logout/", 200),
+        ("post", "/i18n/setlang/", 200),
     ],
 )
 def test_demo_account_can_only_browse_and_log_out(seeded, guarded, method, path, status):

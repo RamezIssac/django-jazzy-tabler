@@ -6,7 +6,8 @@
 
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:"en-us" }}" {% if LANGUAGE_BIDI %}dir="rtl"{% endif %}{% if jazzy_ui.skin %} data-jazzy-skin="{{ jazzy_ui.skin }}"{% endif %}
-      data-bs-navbar-position="vertical">
+      data-bs-navbar-position="vertical" data-jazzy-button-classes="{{ jazzy_ui.custom_button_classes }}"
+      class="{% if jazzy_ui.navbar_fixed %}jazzy-navbar-fixed{% endif %} {% if not jazzy_ui.sidebar_fixed %}jazzy-sidebar-unfixed{% endif %} {% if jazzy_ui.footer_fixed %}jazzy-footer-fixed{% endif %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,30 +278,6 @@
                     {# Rendered again in the mobile (d-lg-none) navbar inside the sidebar header. #}
                     {% block navbar_extra %}{% include 'jazzy_tabler/includes/navbar_extra.html' %}{% endblock navbar_extra %}
 
-                    {% if jazzy_settings.language_chooser %}
-                        {% get_available_languages as LANGUAGES %}
-                        {% get_language_info_list for LANGUAGES as languages %}
-                        <div class="nav-item dropdown d-none d-md-flex me-3">
-                            <a class="nav-link px-0" data-bs-toggle="dropdown" href="#" title="{% trans 'Language' %}">
-                                <i class="fas fa-globe"></i>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <form action="{% url 'set_language' %}" method="post">
-                                    {% csrf_token %}
-                                    <input name="next" type="hidden"
-                                           value="{{ request.get_full_path|remove_lang:LANGUAGE_CODE }}"/>
-                                    {% for language in languages %}
-                                        <button type="submit" name="language" value="{{ language.code }}"
-                                                class="dropdown-item {% if language.code == LANGUAGE_CODE %}active{% endif %}"
-                                                lang="{{ language.code }}">
-                                            {{ language.name_local|title }}
-                                        </button>
-                                    {% endfor %}
-                                </form>
-                            </div>
-                        </div>
-                    {% endif %}
-
                     {% include "jazzy_tabler/includes/theme_controls.html" %}
 
                     <!-- User menu -->
@@ -353,7 +330,7 @@
 
     {% endif %}{# not is_popup #}
 
-        {% block page_content %}
+        <div id="content-start">{% block page_content %}
             {% if not is_popup %}
                 <div class="page-header d-print-none">
                     <div class="container-fluid">
@@ -418,7 +395,7 @@
                     </div>
                 </div>
             </div>
-        {% endblock page_content %}
+        {% endblock page_content %}</div>
 
         {% block footer %}
             {% if not is_popup %}

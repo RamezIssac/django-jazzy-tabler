@@ -122,7 +122,7 @@ Default `icons`:
 |---|---|---|
 | `custom_css` | `None` | Static-file path of an extra stylesheet loaded after the theme's. |
 | `custom_js` | `None` | Static-file path of an extra script loaded at the end of `<body>`. |
-| `language_chooser` | `False` | Show a language dropdown in the navbar (needs `set_language` in your URLconf and `LANGUAGES` configured). |
+| `language_chooser` | `False` | Show the language dropdown in the navbar at every width. The login page shows it whatever this is set to. Both need `set_language` in your URLconf and two or more `LANGUAGES`. See [Customizing the language chooser](../README.md#customizing-the-language-chooser). |
 | `show_ui_builder` | `False` | Reserved (jazzmin compat; no live UI builder is shipped). |
 
 ## `JAZZY_UI_TWEAKS` reference
@@ -130,15 +130,15 @@ Default `icons`:
 | Key | Default | Allowed values |
 |---|---|---|
 | `navbar` | `"light"` | `"light"` / `"dark"` — top navbar style. |
-| `navbar_fixed` | `True` | bool — top navbar stays sticky. |
+| `navbar_fixed` | `True` | bool: the top bar stays at the top of the screen while the page scrolls. On phones that is the bar with the menu button. |
 | `sidebar` | `"dark"` | `"light"` / `"dark"` — sidebar style. |
-| `sidebar_fixed` | `True` | bool — sidebar stays sticky. |
-| `footer_fixed` | `False` | bool — sticky footer. |
+| `sidebar_fixed` | `True` | bool: from 992px wide the sidebar stays in place while the page scrolls; `False` scrolls it with the page. Narrower screens show the sidebar as a menu under the top bar. |
+| `footer_fixed` | `False` | bool: the footer stays at the bottom of the screen, and the change form's action bar sits above it. |
 | `default_theme_mode` | `"light"` | `"light"` / `"dark"` / `"auto"` (follows `prefers-color-scheme`). Users can always toggle; their choice is remembered in `localStorage`. |
 | `accent_color` | `"primary"` | Any Tabler color name: `"primary"`, `"azure"`, `"blue"`, `"indigo"`, `"purple"`, `"pink"`, `"red"`, `"orange"`, `"yellow"`, `"lime"`, `"green"`, `"teal"`, `"cyan"`. Colors the sidebar's active item. |
 | `skin` | `None` | One of the [skin names](#skins), or `None` for stock Tabler. An unknown name logs a warning and falls back to stock. A skin sets its own sidebar, navbar and accent colours, so `navbar`, `sidebar` and `accent_color` have no visible effect while it is active. |
 | `skin_chooser` | `False` | bool: a palette menu next to the dark-mode toggle lists "Stock" and every skin. The visitor's pick is kept in `localStorage` (`jazzy-skin`) and applied before first paint; until they pick, `skin` is the default. |
-| `button_classes` | see below | Maps semantic actions to button CSS classes. |
+| `button_classes` | see below | Maps semantic actions to button CSS classes. Keys you leave out keep their default. The change form's Save, other save buttons and Delete keep the theme's look until you set `success`, `info` or `danger`. |
 
 Default `button_classes`:
 
