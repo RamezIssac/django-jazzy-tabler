@@ -1,0 +1,5 @@
+{% load static admin_modify %}<script type="text/javascript" id="django-admin-form-add-constants" src="{% static 'admin/js/change_form.js' %}"
+        {% if adminform and add %}data-model-name="{{ opts.model_name }}"{% endif %}>
+
+</script>
+{% prepopulated_fields_js %}

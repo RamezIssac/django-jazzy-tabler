@@ -132,19 +132,13 @@
         </div>
         <br class="clear"/>
     </div>
-    <script>
-        window.filterInputLengthDefault = 0;
-        window.filterInputLength = {
-            {% for k,v in cl.model_admin.filter_input_length.items %}
-                '{{ k }}': {{ v }},
-            {% endfor %}
-        }
-    </script>
+    {% include "jazzy_tabler/includes/filter_input_length.html" %}
 </div>
 {% endblock %}
 
 {% block extra_js %}
     {{ block.super }}
+    <template data-jazzy-unless="jazzy-filter-input-length">{% include "jazzy_tabler/includes/filter_input_length.html" %}</template>
     <script type="text/javascript" src="{% static 'vendor/select2/js/select2.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'jazzy_tabler/js/change_list.js' %}"></script>
 {% endblock %}

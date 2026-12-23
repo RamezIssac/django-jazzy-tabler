@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-22
+
 ### Added
 
 - Language chooser on phones and on the login page: the dropdown renders from
@@ -49,17 +51,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   end of `#content-main`, and `admin/change_form.html` prints Django's
   `admin/js/change_form.js` constants and `{% prepopulated_fields_js %}` at
   the end of its form, as stock Django does. Both used to print at the end of
-  `<body>`. The `admin_change_form_document_ready` block stays in
-  `admin/base.html` and is empty.
-  - Note: an override of `admin/change_form.html` that replaces
-    `{% block content %}` prints the `django-admin-form-add-constants` script
-    and `{% prepopulated_fields_js %}` inside its form, as stock Django's
-    template does, and not in `admin_change_form_document_ready`, because
-    that block no longer carries them and slugs stop prepopulating.
-  - Note: an override of `admin/change_list.html` that replaces
-    `{% block content %}` prints the `window.filterInputLength` script inside
-    `#content-main`, not in `extra_js`, because the filters otherwise use a
-    minimum input length of 0.
+  `<body>`. They render from `jazzy_tabler/includes/filter_input_length.html`
+  and `jazzy_tabler/includes/change_form_scripts.html`.
+  - An override that replaces `{% block content %}` without these scripts
+    keeps working as on 0.4.1: each page also carries a copy in a `<template>`
+    at the end of `<body>`, and `main.js` runs it only when the page lacks the
+    script. Slugs prepopulate and filter lengths apply; theme pages run each
+    script once.
+  - Note: an override that replaces `{% block content %}` includes the
+    matching file above inside its form or `#content-main`, and not only the
+    end-of-body copy, because that copy runs on a full page load and not after
+    an htmx page move.
   - Note: refresh a full copy of a 0.4.1 template from this release and not
     keep the old copy, because the copy works on a page load but its scripts
     outside `#content-start` do not run again after an htmx page move.
@@ -67,7 +69,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `autocomplete.js` owns them.
 - `jazzy_tabler/widgets/select.html` (`JazzySelect`) applies select2 only when
   `django.jQuery` has it; `change_form.js` covers the field otherwise.
-
 - Tabular inline rows show two related links beside a foreign key select:
   "change" and "add", each 1.5rem wide. The delete and view links are hidden
   there; change-form fields and stacked inlines keep all four. The four links
