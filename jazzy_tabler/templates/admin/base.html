@@ -159,7 +159,8 @@
                                 </li>
 
                                 {% for app in side_menu_list %}
-                                    <li class="nav-item dropdown">
+                                    {% if app.section %}<li class="nav-item jazzy-sidebar-heading">{{ app.section }}</li>{% endif %}
+                                    <li class="nav-item dropdown{% if app.after_sections %} jazzy-sidebar-after-sections{% endif %}">
                                         <a class="nav-link dropdown-toggle" href="#navbar-app-{{ forloop.counter }}"
                                            data-bs-toggle="dropdown" data-bs-auto-close="false" role="button"
                                            aria-expanded="false">
