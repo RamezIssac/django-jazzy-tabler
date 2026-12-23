@@ -2,6 +2,8 @@
 {% load i18n admin_urls static admin_modify jazzy_tabler %}
 {% get_jazzy_settings request as jazzy_settings %}
 
+{% block title %}{% if errors %}{% trans "Error:" %} {% endif %}{{ block.super }}{% endblock %}
+
 {% block extrastyle %}
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'vendor/select2/css/select2.min.css' %}">

@@ -26,6 +26,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The error note of the user password page and of the own password page reads
   "Please correct the error below." for one field with errors. It counted
   `errors`, which those views do not pass, and was always plural.
+- The browser tab reads as on the stock admin. `admin/base.html` and
+  `registration/base.html` print the context `subtitle` first, and the change
+  form's tab becomes "object | Change post | site". The change form, the
+  changelist (list_editable errors), both password pages, the login page and
+  the password reset pages prefix the tab with "Error:" when they print form
+  errors. A template that sets its own `title` block keeps it.
 
 ## [0.4.2] - 2026-12-22
 
