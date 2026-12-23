@@ -87,6 +87,7 @@
         }
 
         updateIcons();
+        document.addEventListener('jazzy:theme-mode', updateIcons);
 
         $toggle.on('click', function(e) {
             e.preventDefault();
@@ -97,6 +98,26 @@
             if (schemeMeta) schemeMeta.setAttribute('content', next);
             localStorage.setItem('jazzy-theme-mode', next);
             updateIcons();
+        });
+    }
+
+    // Light, dark or auto: theme_head.html stores the choice and marks it on <html>.
+    function initThemeChooser() {
+        var $choices = $('[data-jazzy-theme-choice]');
+        if (!$choices.length) return;
+
+        function markActive() {
+            var current = document.documentElement.getAttribute('data-jazzy-theme-mode');
+            $choices.each(function() {
+                var active = this.getAttribute('data-jazzy-theme-choice') === current;
+                $(this).toggleClass('active', active).attr('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        markActive();
+        document.addEventListener('jazzy:theme-mode', markActive);
+        $choices.on('click', function() {
+            window.jazzyChooseThemeMode(this.getAttribute('data-jazzy-theme-choice'));
         });
     }
 
@@ -132,6 +153,7 @@
         setActiveLinks();
         handleSidebarToggle();
         initDarkModeToggle();
+        initThemeChooser();
         initSkinChooser();
         // An override that replaced {% block content %} skipped the scripts printed there: run the copy at the end of body.
         $('template[data-jazzy-unless]').each(function () {

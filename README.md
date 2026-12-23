@@ -63,6 +63,7 @@ JAZZY_UI_TWEAKS = {
     "navbar": "light",
     "sidebar": "dark",
     "default_theme_mode": "light",   # light | dark | auto
+    "theme_chooser": False,          # menu: light, dark or follow the system
     "accent_color": "primary",       # any Tabler color name
     "skin": None,                    # or a skin name such as "sus4"
     "skin_chooser": False,           # palette menu to switch skins per user
