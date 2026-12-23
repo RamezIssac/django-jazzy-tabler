@@ -17,6 +17,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `admin/delete_selected_confirmation.html` load the theme's UI tweaks inside
   `{% block content %}`. django-admin-htmx renders that block alone, and the
   Search and "Yes, I'm sure" buttons lost their `button_classes` colour there.
+- The user password page prints the stock choice between a usable and an
+  unusable password (Django 5.1 and later), its warning, and the
+  `set-password` and `unset-password` submits. A user without a password gets
+  "Set password" and "Enable password-based authentication". The page and the
+  user add form load Django's `unusable_password_field.css`, which hides the
+  password rows when "Disabled" is picked.
 
 ## [0.4.2] - 2026-12-22
 

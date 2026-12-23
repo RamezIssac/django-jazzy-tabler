@@ -802,6 +802,14 @@ select:not(.form-select):not([multiple]):focus {
     color: var(--tblr-danger);
 }
 
+/* The warning Django prints in the help text of the user password page's usable choice */
+.form-hint .messagelist {
+    list-style: none;
+    padding: 0;
+    margin: .25rem 0 0;
+    color: var(--tblr-warning-text-emphasis);
+}
+
 .readonly {
     padding: .375rem .75rem;
     background-color: var(--tblr-bg-surface);
