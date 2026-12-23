@@ -1,4 +1,4 @@
-"""The user password page and the user add form print the stock admin's usable or unusable choice (Django 5.1+)."""
+"""The user password page, the own password page and the user add form print what the stock admin prints."""
 
 import django
 import pytest
@@ -6,9 +6,12 @@ from django.contrib.auth.models import User
 
 from .conftest import fresh_context, login, requires_screenshots
 
-pytestmark = pytest.mark.skipif(django.VERSION < (5, 1), reason="the usable choice arrived in Django 5.1")
-
+CHOICE = pytest.mark.skipif(django.VERSION < (5, 1), reason="the usable choice arrived in Django 5.1")
 CHOICE_CSS = "admin/css/unusable_password_field.css"
+ONE = "Please correct the error below."
+MANY = "Please correct the errors below."
+MISMATCH = {"password1": "Long-Secret-591", "password2": "Long-Secret-592"}
+WRONG_OLD = {"old_password": "wrong", "new_password1": "Long-Secret-591", "new_password2": "Long-Secret-591"}
 
 
 @pytest.fixture
@@ -31,6 +34,7 @@ def page(admin_client, user):
     return admin_client.get(f"/admin/auth/user/{user.pk}/password/").content.decode()
 
 
+@CHOICE
 def test_usable_user_gets_the_choice_and_both_buttons(admin_client, usable):
     """The choice, the rows the stock CSS hides, its stylesheet and the two named submits."""
     html = page(admin_client, usable)
@@ -42,6 +46,7 @@ def test_usable_user_gets_the_choice_and_both_buttons(admin_client, usable):
     assert "If disabled, the current password for this user will be lost." in html
 
 
+@CHOICE
 def test_unusable_user_gets_one_button_to_enable(admin_client, unusable):
     """No choice, no stylesheet; one submit that enables the password, the stock note and breadcrumb."""
     html = page(admin_client, unusable)
@@ -54,6 +59,21 @@ def test_unusable_user_gets_one_button_to_enable(admin_client, unusable):
     assert "Set password" in breadcrumb and "Change password" not in breadcrumb
 
 
+@pytest.mark.parametrize(("data", "note"), [(MISMATCH, ONE), ({"password1": "", "password2": ""}, MANY)])
+def test_user_page_note_counts_the_fields_with_errors(admin_client, usable, data, note):
+    """One field with errors gets the singular note, two get the plural."""
+    html = admin_client.post(f"/admin/auth/user/{usable.pk}/password/", data).content.decode()
+    assert note in html and (MANY if note == ONE else ONE) not in html
+
+
+@pytest.mark.parametrize(("data", "note"), [(WRONG_OLD, ONE), ({}, MANY)])
+def test_own_page_note_counts_the_fields_with_errors(admin_client, data, note):
+    """The own password page counts the same way: one wrong old password, or three empty fields."""
+    html = admin_client.post("/admin/password_change/", data).content.decode()
+    assert note in html and (MANY if note == ONE else ONE) not in html
+
+
+@CHOICE
 def test_add_form_loads_the_choice_stylesheet(admin_client, db):
     """The user add form prints the usable choice through the fieldset; the stock CSS hides the rows."""
     html = admin_client.get("/admin/auth/user/add/").content.decode()
@@ -61,6 +81,7 @@ def test_add_form_loads_the_choice_stylesheet(admin_client, db):
     assert CHOICE_CSS in html
 
 
+@CHOICE
 @requires_screenshots
 @pytest.mark.screenshots
 @pytest.mark.parametrize("path", ["password/", "add/"])

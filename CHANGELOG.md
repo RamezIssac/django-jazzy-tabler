@@ -23,6 +23,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   "Set password" and "Enable password-based authentication". The page and the
   user add form load Django's `unusable_password_field.css`, which hides the
   password rows when "Disabled" is picked.
+- The error note of the user password page and of the own password page reads
+  "Please correct the error below." for one field with errors. It counted
+  `errors`, which those views do not pass, and was always plural.
 
 ## [0.4.2] - 2026-12-22
 
