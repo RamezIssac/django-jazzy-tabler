@@ -120,6 +120,14 @@
         });
     }
 
+    // A link that acts as a button opens on Space as a button does; the browser only gives links Enter.
+    $(document).on('keydown', 'a[role="button"], a[data-bs-toggle]', function (e) {
+        if (e.key === ' ') {
+            e.preventDefault();
+            this.click();
+        }
+    });
+
     $(document).ready(function() {
         setActiveLinks();
         handleSidebarToggle();
