@@ -39,6 +39,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `admin/delete_selected_confirmation.html` load the theme's UI tweaks inside
   `{% block content %}`. django-admin-htmx renders that block alone, and the
   Search and "Yes, I'm sure" buttons lost their `button_classes` colour there.
+- The user password page prints the stock choice between a usable and an
+  unusable password (Django 5.1 and later), its warning, and the
+  `set-password` and `unset-password` submits. A user without a password gets
+  "Set password" and "Enable password-based authentication". The page and the
+  user add form load Django's `unusable_password_field.css`, which hides the
+  password rows when "Disabled" is picked.
+- The error note of the user password page and of the own password page reads
+  "Please correct the error below." for one field with errors. It counted
+  `errors`, which those views do not pass, and was always plural.
+- The browser tab reads as on the stock admin. `admin/base.html` and
+  `registration/base.html` print the context `subtitle` first, and the change
+  form's tab becomes "object | Change post | site". The change form, the
+  changelist (list_editable errors), both password pages, the login page and
+  the password reset pages prefix the tab with "Error:" when they print form
+  errors. A template that sets its own `title` block keeps it.
+- The change form and the user password page print their error note in
+  `<div id="errors-__note__">`, right before `#errors-__all__` on the change
+  form (contract C3 of django-admin-htmx). The wrapper is empty without errors.
+  The user password page's note moves inside the form, as on the stock page.
+  Django's `.errornote` gets the look of the theme's danger alert.
 
 ## [0.4.2] - 2026-12-22
 

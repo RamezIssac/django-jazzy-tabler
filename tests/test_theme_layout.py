@@ -101,6 +101,12 @@ def test_changeform_tabs_render(page, demo_server):
     assert page.locator("#content-main .tab-pane.active").count() >= 1
 
 
+def test_empty_error_note_slot_takes_no_space(page, demo_server):
+    """Without errors the change form's ``#errors-__note__`` prints nothing visible."""
+    page.goto(f"{demo_server.base_url}/admin/blog/post/add/", wait_until="networkidle")
+    assert page.eval_on_selector("#errors-__note__", "note => note.getBoundingClientRect().height") == 0
+
+
 def test_changelist_table_and_filters(page, demo_server):
     page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
     rows = page.locator("#result_list tbody tr")

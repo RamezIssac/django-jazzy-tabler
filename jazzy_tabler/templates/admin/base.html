@@ -16,7 +16,7 @@
     <meta name="robots" content="none, noarchive">
     {% include "jazzy_tabler/includes/theme_head.html" %}
 
-    <title>{% block title %}{% get_jazzy_settings request as jazzy_settings %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
+    <title>{% block title %}{% get_jazzy_settings request as jazzy_settings %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="{% static "vendor/fontawesome-free/css/all.min.css" %}">
