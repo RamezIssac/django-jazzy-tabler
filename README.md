@@ -105,6 +105,62 @@ more `LANGUAGES`.
   `DIRS` folder or in an app listed before `"jazzy_tabler"` in `INSTALLED_APPS`. An empty file removes it.
   `request.resolver_match.url_name` is `"login"` on the login page, for markup that differs there.
 
+## Error pages
+
+The theme ships four pages without sidebar or navbar: the site's name, the code, a heading and a link home.
+
+| Template | Django shows it when | Heading | Sentence |
+|---|---|---|---|
+| `admin/403.html` | a view raises `PermissionDenied` | Forbidden | none |
+| `admin/403_csrf.html` | a form arrives without a valid CSRF token (an expired form) | Forbidden | CSRF verification failed. Request aborted. |
+| `admin/404.html` | no page answers the address | Page not found | We’re sorry, but the requested page could not be found. |
+| `admin/500.html` | a view fails with an unhandled error | Server error | none |
+
+The texts are messages of Django's own catalogs, in every language Django ships; Arabic and Hebrew pages read
+right to left. The site's name is `site_header`, the tab reads `site_title` and its icon is `site_icon`.
+
+Django reads `403.html`, `403_csrf.html`, `404.html` and `500.html` at the root of the templates. The theme puts
+nothing there: a site that uses the theme for its admin only keeps its own public error pages. Switch a page on
+with a one-line file of that name in a `TEMPLATES` `DIRS` folder:
+
+| File | Its one line |
+|---|---|
+| `403.html` | `{% extends "admin/403.html" %}` |
+| `403_csrf.html` | `{% extends "admin/403_csrf.html" %}` |
+| `404.html` | `{% extends "admin/404.html" %}` |
+| `500.html` | `{% extends "admin/500.html" %}` |
+
+The home link goes to `admin:index`, or to `/` on a project without that name. Point it elsewhere through the
+`home_url` block:
+
+```django
+{% extends "admin/404.html" %}
+{% block home_url %}{% url "shop:index" %}{% endblock %}
+```
+
+The other blocks are `title`, `code`, `heading` and `message`; the layout is `jazzy_tabler/error.html`. With
+`DEBUG = True` Django shows its own technical 404 and 500 pages.
+
+- Note: keep an override of `500.html` to static text and the theme's settings, not the request or a query,
+  because Django renders it with no request and no context.
+
+## Link preview
+
+A link to the admin pasted into a chat app shows the site's title and logo. `admin/base.html` and
+`registration/base.html` (login, password reset) print the Open Graph tags from
+`jazzy_tabler/includes/link_preview.html`; the app's crawler has no session and reads the login page.
+
+| Tag | Value |
+|---|---|
+| `og:type` | `website` |
+| `og:title` | `site_title` |
+| `og:url` | the page's address, without its query string |
+| `og:image` | the absolute address of the first of `login_logo`, `site_logo` and `site_icon` that is set; no tag without one |
+
+Ship your own `jazzy_tabler/includes/link_preview.html` to change the tags; an empty file removes them.
+
+- Note: point the logo setting at a PNG or JPEG, not an SVG, because most chat apps do not draw an SVG preview.
+
 ## Compatibility
 
 - Python 3.10+, Django 4.2+ (developed against the latest Django).

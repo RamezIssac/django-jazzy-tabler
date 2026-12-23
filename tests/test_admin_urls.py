@@ -40,23 +40,36 @@ def test_history_pages_have_entries(seeded, admin_client):
         assert "list-group-item" in content, f"history page has no entries: {page.slug}"
 
 
+ERROR_PAGES = ("/preview/403/", "/preview/403-csrf/", "/preview/404/", "/preview/500/")
+
+
 @pytest.mark.django_db
 def test_error_pages_have_no_admin_chrome(seeded, admin_client):
-    """404/500 are standalone pages: no sidebar/navbar, only go-back + main page."""
-    for url, status in (("/preview/404/", 404), ("/preview/500/", 500)):
-        response = admin_client.get(url)
-        assert response.status_code == status
-        content = response.content.decode()
+    """The error pages stand alone: no sidebar, no navbar, one link home."""
+    for url in ERROR_PAGES:
+        content = admin_client.get(url).content.decode()
         assert "navbar-vertical" not in content, url
         assert "jazzy-sidebar" not in content, url
-        assert "Go back" in content, url
-        assert "Main page" in content, url
+        assert content.count("<a ") == 1, url
+
+
+@pytest.mark.django_db
+def test_inventory_lists_the_error_pages(seeded):
+    """The screenshot matrix names and groups the four previews by these slugs and names."""
+    previews = [(p.slug, p.url, p.name, p.expected_status) for p in build_inventory() if "preview" in p.slug.lower()]
+
+    assert previews == [
+        ("preview-403", "/preview/403/", "403 template", 403),
+        ("preview-403-csrf", "/preview/403-csrf/", "403 CSRF template", 403),
+        ("preview-404", "/preview/404/", "404 template", 404),
+        ("preview-500", "/preview/500/", "500 template", 500),
+    ]
 
 
 @pytest.mark.django_db
 def test_standalone_pages_print_no_template_comment(seeded, client):
-    """The 404, 500 and login pages render no ``{#`` from a template comment."""
-    for url in ("/preview/404/", "/preview/500/", "/admin/login/"):
+    """The error pages and the login page render no ``{#`` from a template comment."""
+    for url in (*ERROR_PAGES, "/admin/login/"):
         assert "{#" not in client.get(url).content.decode(), url
 
 

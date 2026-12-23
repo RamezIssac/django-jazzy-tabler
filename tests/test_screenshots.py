@@ -203,7 +203,7 @@ _GROUPS = [
     ("app-index", "App index"),
     ("interactions", "Select2 interactions"),
     ("auth-pages", "Login / password / logout"),
-    ("errors", "Error pages (404 / 500 templates)"),
+    ("errors", "Error pages (403 / 404 / 500 templates)"),
     ("dark", "Dark mode — main pages"),
 ]
 

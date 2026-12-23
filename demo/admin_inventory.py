@@ -94,6 +94,8 @@ def build_inventory() -> list[Page]:
         Page("index", reverse("admin:index"), "Dashboard"),
         Page("password-change", reverse("admin:password_change"), "Password change"),
         Page("password-change-done", reverse("admin:password_change_done"), "Password change done"),
+        Page("preview-403", "/preview/403/", "403 template", expected_status=403),
+        Page("preview-403-csrf", "/preview/403-csrf/", "403 CSRF template", expected_status=403),
         Page("preview-404", "/preview/404/", "404 template", expected_status=404),
         Page("preview-500", "/preview/500/", "500 template", expected_status=500),
     ]

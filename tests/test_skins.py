@@ -12,7 +12,7 @@ from .conftest import fresh_context, login, requires_screenshots
 
 STATIC = Path(__file__).resolve().parent.parent / "jazzy_tabler" / "static"
 SKIN_DIR = STATIC / "jazzy_tabler" / "css" / "skins"
-PAGES = ["/admin/", "/admin/blog/post/", "/preview/404/", "/preview/500/"]
+PAGES = ["/admin/", "/admin/blog/post/", "/preview/403/", "/preview/403-csrf/", "/preview/404/", "/preview/500/"]
 
 
 def test_skin_list_matches_the_stylesheets_on_disk():

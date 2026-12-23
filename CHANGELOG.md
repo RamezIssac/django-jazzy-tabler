@@ -5,8 +5,43 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `admin/403.html` and `admin/403_csrf.html`: the permission denied page and
+  the expired form page (CSRF failure), on the layout of the 404 and 500
+  pages.
+- Link preview: `admin/base.html` and `registration/base.html` include
+  `jazzy_tabler/includes/link_preview.html`, which prints `og:type`,
+  `og:title` (`site_title`), `og:url` (the page's address without its query
+  string) and `og:image` (the first of `login_logo`, `site_logo` and
+  `site_icon` that is set; no tag without one).
+- README: how a project switches the error pages on, one line per page
+  (`{% extends "admin/404.html" %}` in its own `404.html`), and the
+  `home_url` block.
+
+### Changed
+
+- `admin/404.html` and `admin/500.html` extend one layout,
+  `jazzy_tabler/error.html`, with the blocks `title`, `code`, `heading`,
+  `message` and `home_url`.
+- Every text of the error pages is a message of Django's own catalogs. The
+  404 sentence reads "We’re sorry, but the requested page could not be
+  found.", the 500 page has a heading and no sentence, the home link reads
+  "Home". The "Go back" button is removed: Django has no translated label for
+  it.
+- The demo's `/preview/403/`, `/preview/403-csrf/`, `/preview/404/` and
+  `/preview/500/` run Django's own error views on the one-line templates in
+  `demo/templates/`.
+
 ### Fixed
 
+- The 404 and 500 pages carry the page's language and direction (`lang`,
+  `dir="rtl"`, the RTL stylesheet), the site's name (`site_header`, and
+  `site_title` in the tab), the tab icon (`site_icon`) and
+  `default_theme_mode`. They printed `lang="en"` and left to right in every
+  language. The 500 page no longer promises an error report. The home link
+  falls back to `/` on a project without `admin:index`, which raised
+  `NoReverseMatch`.
 - Tab reaches the changelist filters: `admin/filter.html` and
   `admin/mptt_filter.html` no longer set `tabindex="-1"` on the filter select,
   which select2 copied to its own box.

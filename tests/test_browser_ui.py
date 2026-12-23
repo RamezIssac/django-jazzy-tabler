@@ -30,7 +30,7 @@ OUTLINE_CONTRAST_JS = """el => {
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("url", ["/admin/", "/admin/blog/post/", "/preview/404/", "/preview/500/"])
+@pytest.mark.parametrize("url", ["/admin/", "/admin/blog/post/", "/preview/403/", "/preview/403-csrf/", "/preview/404/", "/preview/500/"])
 def test_color_scheme_meta_on_admin_pages(admin_client, url):
     content = admin_client.get(url).content.decode()
 
