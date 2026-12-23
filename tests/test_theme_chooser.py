@@ -51,6 +51,15 @@ def test_every_page_follows_the_system_while_open(admin_client, url):
     assert content.count("localStorage.getItem('jazzy-theme-mode')") == 1
 
 
+@pytest.mark.django_db
+@pytest.mark.parametrize("url", ["/preview/404/", "/preview/500/"])
+def test_error_pages_fall_back_to_the_default_theme_mode(admin_client, settings, url):
+    settings.JAZZY_UI_TWEAKS = {"default_theme_mode": "dark"}
+    content = admin_client.get(url).content.decode()
+
+    assert "return localStorage.getItem('jazzy-theme-mode') || 'dark';" in content
+
+
 def test_login_page_follows_the_system_while_open(client):
     assert "if (choice() === 'auto') apply();" in client.get("/admin/login/").content.decode()
 
