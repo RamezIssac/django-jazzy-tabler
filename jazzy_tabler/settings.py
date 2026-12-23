@@ -51,6 +51,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "hide_models": [],
     "order_with_respect_to": [],
     "custom_links": {},
+    # A plus beside each sidebar model the user may add to, linking to its add form
+    "sidebar_add_links": False,
     # Custom icons for side menu apps/models
     # Uses Tabler Icons (ti ti-*) or FontAwesome (fas fa-*)
     "icons": {

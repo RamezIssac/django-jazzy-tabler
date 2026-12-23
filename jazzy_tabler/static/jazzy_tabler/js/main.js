@@ -42,7 +42,7 @@
         $markedLinks.removeClass('active');
         var url = window.location.pathname;
         var $breadcrumb = $('.breadcrumb a').last();
-        var $link = $('a[href="' + url + '"]');
+        var $link = $('a[href="' + url + '"]').not('.jazzy-sidebar-add');
         var $parentLink = $('a[href="' + $breadcrumb.attr('href') + '"]');
 
         var $active = ($link.length ? $link : $parentLink).addClass('active');

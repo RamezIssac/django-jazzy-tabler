@@ -168,11 +168,17 @@
                                             </span>
                                             <span class="nav-link-title">{{ app.name }}</span>
                                         </a>
-                                        <div class="dropdown-menu">
+                                        <div class="dropdown-menu{% if jazzy_settings.sidebar_add_links %} jazzy-sidebar-add-links{% endif %}">
                                             {% for model in app.models %}
                                                 <a class="dropdown-item" href="{% if model.url %}{{ model.url }}{% else %}#{% endif %}">
                                                     <i class="{{ model.icon }} me-2"></i> {{ model.name }}
                                                 </a>
+                                                {% if jazzy_settings.sidebar_add_links and model.add_url %}
+                                                    {% blocktrans with name=model.verbose_name asvar add_label %}Add {{ name }}{% endblocktrans %}
+                                                    <a class="jazzy-sidebar-add" href="{{ model.add_url }}" title="{{ add_label }}" aria-label="{{ add_label }}">
+                                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                                    </a>
+                                                {% endif %}
                                             {% endfor %}
                                         </div>
                                     </li>

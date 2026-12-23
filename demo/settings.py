@@ -87,6 +87,9 @@ _changeform_format = os.environ.get("DEMO_CHANGEFORM_FORMAT")
 if _changeform_format:
     JAZZY_SETTINGS["changeform_format"] = _changeform_format
 
+# Browser-test variant: DEMO_SETTINGS='{"sidebar_add_links": true}' (JSON) is merged into the settings.
+JAZZY_SETTINGS.update(json.loads(os.environ.get("DEMO_SETTINGS", "{}")))
+
 JAZZY_UI_TWEAKS = {"skin_chooser": True}
 
 # Screenshot and review variant: DEMO_SKIN=<name> boots the demo with that skin as the configured default.

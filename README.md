@@ -57,6 +57,7 @@ JAZZY_SETTINGS = {
         "blog.post": "fas fa-newspaper",
     },
     "changeform_format": "horizontal_tabs",
+    "sidebar_add_links": False,      # a plus beside each sidebar model opens its add form
 }
 
 JAZZY_UI_TWEAKS = {
