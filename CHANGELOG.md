@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `JAZZY_UI_TWEAKS["theme_chooser"]` (default `False`): a menu with Light,
+  Dark and Follow the system takes the place of the light/dark toggle, in the
+  desktop and the phone header. The pick is stored under the toggle's
+  `localStorage` key `jazzy-theme-mode`, so a light or dark choice a user made
+  stays. Follow the system is applied before first paint and switches with
+  the system while the page is open. Texts in English and Arabic, from the
+  package's new `jazzy_tabler/locale/ar` catalog.
+
+### Changed
+
+- The theme script in the page head lives in
+  `jazzy_tabler/includes/theme_head.html`, shared by `admin/base.html`,
+  `registration/base.html`, `admin/404.html` and `admin/500.html`. With
+  `default_theme_mode = "auto"` the page now follows a system switch while it
+  is open, and the error pages honour `default_theme_mode`.
+  - Note: an override of `admin/base.html` includes
+    `jazzy_tabler/includes/theme_head.html` in its `<head>` and not a copy of
+    the old inline script, because the theme menu calls the
+    `window.jazzyChooseThemeMode` function it defines.
+
 ### Fixed
 
 - Tab reaches the changelist filters: `admin/filter.html` and

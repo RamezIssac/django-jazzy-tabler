@@ -11,16 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <script>
-        (function() {
-            var mode = localStorage.getItem('jazzy-theme-mode') || '{{ jazzy_ui.default_theme_mode|default:"light" }}';
-            if (mode === 'auto') {
-                mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-bs-theme', mode);
-            document.querySelector('meta[name=color-scheme]').setAttribute('content', mode);
-        })();
-    </script>
+    {% include "jazzy_tabler/includes/theme_head.html" %}
 
     <title>{% block title %}{% get_jazzy_settings request as jazzy_settings %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
 

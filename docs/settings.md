@@ -134,7 +134,8 @@ Default `icons`:
 | `sidebar` | `"dark"` | `"light"` / `"dark"` — sidebar style. |
 | `sidebar_fixed` | `True` | bool: from 992px wide the sidebar stays in place while the page scrolls; `False` scrolls it with the page. Narrower screens show the sidebar as a menu under the top bar. |
 | `footer_fixed` | `False` | bool: the footer stays at the bottom of the screen, and the change form's action bar sits above it. |
-| `default_theme_mode` | `"light"` | `"light"` / `"dark"` / `"auto"` (follows `prefers-color-scheme`). Users can always toggle; their choice is remembered in `localStorage`. |
+| `default_theme_mode` | `"light"` | `"light"` / `"dark"` / `"auto"` (follows `prefers-color-scheme`, also when the system switches while the page is open). Users can always toggle; their choice is remembered in `localStorage`. |
+| `theme_chooser` | `False` | bool: a menu with Light, Dark and Follow the system takes the place of the light/dark toggle. The visitor's pick is kept in `localStorage` (`jazzy-theme-mode`, the toggle's key) and applied before first paint; a light or dark pick made with the toggle stays. Until they pick, `default_theme_mode` applies. |
 | `accent_color` | `"primary"` | Any Tabler color name: `"primary"`, `"azure"`, `"blue"`, `"indigo"`, `"purple"`, `"pink"`, `"red"`, `"orange"`, `"yellow"`, `"lime"`, `"green"`, `"teal"`, `"cyan"`. Colors the sidebar's active item. |
 | `skin` | `None` | One of the [skin names](#skins), or `None` for stock Tabler. An unknown name logs a warning and falls back to stock. A skin sets its own sidebar, navbar and accent colours, so `navbar`, `sidebar` and `accent_color` have no visible effect while it is active. |
 | `skin_chooser` | `False` | bool: a palette menu next to the dark-mode toggle lists "Stock" and every skin. The visitor's pick is kept in `localStorage` (`jazzy-skin`) and applied before first paint; until they pick, `skin` is the default. |
@@ -227,6 +228,7 @@ JAZZY_UI_TWEAKS = {
     "navbar_fixed": True,
     "sidebar_fixed": True,
     "default_theme_mode": "auto",
+    "theme_chooser": True,
     "accent_color": "azure",
 }
 ```
