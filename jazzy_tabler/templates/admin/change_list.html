@@ -36,7 +36,7 @@
 
 {% block page_actions %}{% change_list_object_tools %}{% endblock %}
 
-{% block content %}
+{% block content %}{% get_jazzy_ui_tweaks as jazzy_ui %}
 <div id="content-main" class="col-12">
 
     {% block date_hierarchy %}{% if cl.date_hierarchy %}{% date_hierarchy cl %}{% endif %}{% endblock %}

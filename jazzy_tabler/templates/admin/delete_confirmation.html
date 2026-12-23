@@ -1,6 +1,5 @@
 {% extends "admin/base_site.html" %}
 {% load i18n admin_urls static jazzy_tabler %}
-{% get_jazzy_ui_tweaks as jazzy_ui %}
 
 {% block extrahead %}
 {{ block.super }}
@@ -21,7 +20,7 @@
 {% endblock %}
 
 
-{% block content %}
+{% block content %}{% get_jazzy_ui_tweaks as jazzy_ui %}
 
 <div class="col-12">
     <div class="card border-danger">

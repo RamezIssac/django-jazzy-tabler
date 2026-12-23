@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Tab reaches the changelist filters: `admin/filter.html` and
+  `admin/mptt_filter.html` no longer set `tabindex="-1"` on the filter select,
+  which select2 copied to its own box.
+- Space opens a sidebar menu entry, as Enter does: `main.js` gives Space to
+  every link with `role="button"` or `data-bs-toggle` (sidebar app entries,
+  the account and top menu dropdowns, the sidebar toggle).
+- `admin/change_list.html`, `admin/delete_confirmation.html` and
+  `admin/delete_selected_confirmation.html` load the theme's UI tweaks inside
+  `{% block content %}`. django-admin-htmx renders that block alone, and the
+  Search and "Yes, I'm sure" buttons lost their `button_classes` colour there.
+
 ## [0.4.2] - 2026-12-22
 
 ### Added
