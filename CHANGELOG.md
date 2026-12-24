@@ -5,26 +5,65 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
+### Changed
+
+What a site sees after the upgrade with no setting changed.
+
+- The browser tab reads as on the stock admin. `admin/base.html` and
+  `registration/base.html` print the context `subtitle` first, and the change
+  form's tab becomes "object | Change post | site". The change form, the
+  changelist (list_editable errors), both password pages, the login page and
+  the password reset pages prefix the tab with "Error:" when they print form
+  errors. A template that sets its own `title` block keeps it.
+- Link preview: `admin/base.html` and `registration/base.html` include
+  `jazzy_tabler/includes/link_preview.html`, which prints `og:type`,
+  `og:title` (`site_title`), `og:url` (the page's address without its query
+  string) and `og:image` (the absolute address of the first of `login_logo`,
+  `site_logo` and `site_icon` that is set; no tag without one). A link to the
+  admin pasted into a chat app shows the site's title and logo.
+- The theme script in the page head lives in
+  `jazzy_tabler/includes/theme_head.html`, shared by `admin/base.html`,
+  `registration/base.html` and the error pages' layout
+  `jazzy_tabler/error.html`. With `default_theme_mode = "auto"` the page now
+  follows a system switch while it is open, and the error pages honour
+  `default_theme_mode`.
+  - Note: refresh an override of `admin/base.html` from this release and not
+    keep a 0.4.2 copy, because the new settings live in it: the copy prints
+    the theme menu without the `jazzyChooseThemeMode` function of
+    `jazzy_tabler/includes/theme_head.html` (a pick does nothing), no sidebar
+    headings and no plus links.
+- The user password page prints the stock choice between a usable and an
+  unusable password (Django 5.1 and later), its warning, and the
+  `set-password` and `unset-password` submits. A user without a password gets
+  "Set password" and "Enable password-based authentication". The page and the
+  user add form load Django's `unusable_password_field.css`, which hides the
+  password rows when "Disabled" is picked.
+- Django's `.errornote` (the "Please correct the errors below." note) gets
+  the look of the theme's danger alert.
+- Error pages, on a site whose own `404.html` or `500.html` extends the
+  theme's page:
+  - `admin/404.html` and `admin/500.html` extend one layout,
+    `jazzy_tabler/error.html`, with the blocks `title`, `code`, `heading`,
+    `message` and `home_url`.
+  - Every text is a message of Django's own catalogs. The 404 sentence reads
+    "We’re sorry, but the requested page could not be found.", the 500 page
+    has a heading and no sentence and no longer promises an error report, the
+    home link reads "Home". The "Go back" button is removed: Django has no
+    translated label for it.
+
 ### Added
+
+New settings and templates. Each is off until a site turns it on.
 
 - `JAZZY_UI_TWEAKS["theme_chooser"]` (default `False`): a menu with Light,
   Dark and Follow the system takes the place of the light/dark toggle, in the
   desktop and the phone header. The pick is stored under the toggle's
-  `localStorage` key `jazzy-theme-mode`, so a light or dark choice a user made
-  stays. Follow the system is applied before first paint and switches with
-  the system while the page is open. Texts in English and Arabic, from the
-  package's new `jazzy_tabler/locale/ar` catalog.
-- `admin/403.html` and `admin/403_csrf.html`: the permission denied page and
-  the expired form page (CSRF failure), on the layout of the 404 and 500
-  pages.
-- Link preview: `admin/base.html` and `registration/base.html` include
-  `jazzy_tabler/includes/link_preview.html`, which prints `og:type`,
-  `og:title` (`site_title`), `og:url` (the page's address without its query
-  string) and `og:image` (the first of `login_logo`, `site_logo` and
-  `site_icon` that is set; no tag without one).
-- README: how a project switches the error pages on, one line per page
-  (`{% extends "admin/404.html" %}` in its own `404.html`), and the
-  `home_url` block.
+  `localStorage` key `jazzy-theme-mode`: a light or dark choice a user made
+  with the toggle stays. Follow the system is applied before first paint and
+  switches with the system while the page is open. Texts in English and
+  Arabic, from the package's new `jazzy_tabler/locale/ar` catalog.
 - `JAZZY_SETTINGS["sidebar_add_links"]` (default `False`): a plus at the end of
   each sidebar model entry opens the model's add form. It shows only to a user
   with the add permission, is its own link after the entry (Tab reaches it),
@@ -40,39 +79,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   first app after the groups gets the class `jazzy-sidebar-after-sections`.
   `get_side_menu` takes `sections=False` to skip the grouping; the dashboard
   uses it and keeps its order.
-
-### Changed
-
-- The theme script in the page head lives in
-  `jazzy_tabler/includes/theme_head.html`, shared by `admin/base.html`,
-  `registration/base.html` and the error pages' layout
-  `jazzy_tabler/error.html`. With `default_theme_mode = "auto"` the page now
-  follows a system switch while it is open, and the error pages honour
-  `default_theme_mode`.
-  - Note: an override of `admin/base.html` includes
-    `jazzy_tabler/includes/theme_head.html` in its `<head>` and not a copy of
-    the old inline script, because the theme menu calls the
-    `window.jazzyChooseThemeMode` function it defines.
-- `admin/404.html` and `admin/500.html` extend one layout,
-  `jazzy_tabler/error.html`, with the blocks `title`, `code`, `heading`,
-  `message` and `home_url`.
-- Every text of the error pages is a message of Django's own catalogs. The
-  404 sentence reads "We’re sorry, but the requested page could not be
-  found.", the 500 page has a heading and no sentence, the home link reads
-  "Home". The "Go back" button is removed: Django has no translated label for
-  it.
-- The demo's `/preview/403/`, `/preview/403-csrf/`, `/preview/404/` and
-  `/preview/500/` run Django's own error views on the one-line templates in
-  `demo/templates/`.
+- `admin/403.html` and `admin/403_csrf.html`: the permission denied page and
+  the expired form page (CSRF failure), on the layout of the 404 and 500
+  pages. The README shows how a project switches each error page on, one line
+  per page (`{% extends "admin/404.html" %}` in its own `404.html`), and the
+  `home_url` block. The demo's `/preview/403/`, `/preview/403-csrf/`,
+  `/preview/404/` and `/preview/500/` run Django's own error views on the
+  one-line templates in `demo/templates/`.
 
 ### Fixed
 
 - The 404 and 500 pages carry the page's language and direction (`lang`,
   `dir="rtl"`, the RTL stylesheet), the site's name (`site_header`, and
   `site_title` in the tab) and the tab icon (`site_icon`). They printed
-  `lang="en"` and left to right in every language. The 500 page no longer
-  promises an error report. The home link falls back to `/` on a project
-  without `admin:index`, which raised `NoReverseMatch`.
+  `lang="en"` and left to right in every language. The home link falls back
+  to `/` on a project without `admin:index`, which raised `NoReverseMatch`.
 - Tab reaches the changelist filters: `admin/filter.html` and
   `admin/mptt_filter.html` no longer set `tabindex="-1"` on the filter select,
   which select2 copied to its own box.
@@ -83,26 +104,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `admin/delete_selected_confirmation.html` load the theme's UI tweaks inside
   `{% block content %}`. django-admin-htmx renders that block alone, and the
   Search and "Yes, I'm sure" buttons lost their `button_classes` colour there.
-- The user password page prints the stock choice between a usable and an
-  unusable password (Django 5.1 and later), its warning, and the
-  `set-password` and `unset-password` submits. A user without a password gets
-  "Set password" and "Enable password-based authentication". The page and the
-  user add form load Django's `unusable_password_field.css`, which hides the
-  password rows when "Disabled" is picked.
-- The error note of the user password page and of the own password page reads
-  "Please correct the error below." for one field with errors. It counted
-  `errors`, which those views do not pass, and was always plural.
-- The browser tab reads as on the stock admin. `admin/base.html` and
-  `registration/base.html` print the context `subtitle` first, and the change
-  form's tab becomes "object | Change post | site". The change form, the
-  changelist (list_editable errors), both password pages, the login page and
-  the password reset pages prefix the tab with "Error:" when they print form
-  errors. A template that sets its own `title` block keeps it.
-- The change form and the user password page print their error note in
-  `<div id="errors-__note__">`, right before `#errors-__all__` on the change
-  form (contract C3 of django-admin-htmx). The wrapper is empty without errors.
-  The user password page's note moves inside the form, as on the stock page.
-  Django's `.errornote` gets the look of the theme's danger alert.
+- Error note of the change form and the password pages:
+  - The change form and the user password page print it in
+    `<div id="errors-__note__">`, right before `#errors-__all__` on the change
+    form (contract C3 of django-admin-htmx). The wrapper is empty without
+    errors. The user password page's note moves inside the form, as on the
+    stock page.
+  - On the user password page and the own password page it reads "Please
+    correct the error below." for one field with errors. It counted `errors`,
+    which those views do not pass, and was always plural.
 - After an htmx page move (django-admin-htmx) the sidebar ends as a page load
   of the same address shows it: the new page's app menu is the one open, and
   the phone's menu is shut. The earlier app's menu stayed open, and on a phone
