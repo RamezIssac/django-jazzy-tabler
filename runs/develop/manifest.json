@@ -37,7 +37,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change-done.png",
-    "bytes": 40863
+    "bytes": 40860
   },
   {
     "mode": "light",
@@ -95,7 +95,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-auth.png",
-    "bytes": 52898
+    "bytes": 52900
   },
   {
     "mode": "light",
@@ -195,7 +195,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist.png",
-    "bytes": 158129
+    "bytes": 158131
   },
   {
     "mode": "light",
@@ -265,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 66563
+    "bytes": 65978
   },
   {
     "mode": "light",
@@ -275,7 +275,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 65065
+    "bytes": 65104
   },
   {
     "mode": "light",
@@ -305,7 +305,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 113772
+    "bytes": 113776
   },
   {
     "mode": "light",
