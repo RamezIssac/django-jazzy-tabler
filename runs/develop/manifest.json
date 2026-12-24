@@ -41,6 +41,30 @@
   },
   {
     "mode": "light",
+    "slug": "preview-403",
+    "url": "/preview/403/",
+    "name": "403 template",
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "status": 403,
+    "file": "proofs/develop/light/preview-403.png",
+    "bytes": 15564
+  },
+  {
+    "mode": "light",
+    "slug": "preview-403-csrf",
+    "url": "/preview/403-csrf/",
+    "name": "403 CSRF template",
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "status": 403,
+    "file": "proofs/develop/light/preview-403-csrf.png",
+    "bytes": 19929
+  },
+  {
+    "mode": "light",
     "slug": "preview-404",
     "url": "/preview/404/",
     "name": "404 template",
@@ -49,7 +73,7 @@
     ],
     "status": 404,
     "file": "proofs/develop/light/preview-404.png",
-    "bytes": 22196
+    "bytes": 21269
   },
   {
     "mode": "light",
@@ -61,7 +85,7 @@
     ],
     "status": 500,
     "file": "proofs/develop/light/preview-500.png",
-    "bytes": 26230
+    "bytes": 16028
   },
   {
     "mode": "light",
@@ -71,7 +95,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-auth.png",
-    "bytes": 52900
+    "bytes": 52898
   },
   {
     "mode": "light",
@@ -101,7 +125,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-changelist.png",
-    "bytes": 65736
+    "bytes": 65739
   },
   {
     "mode": "light",
@@ -151,7 +175,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-add.png",
-    "bytes": 50729
+    "bytes": 50731
   },
   {
     "mode": "light",
@@ -171,7 +195,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist.png",
-    "bytes": 158131
+    "bytes": 158129
   },
   {
     "mode": "light",
@@ -241,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 67278
+    "bytes": 66563
   },
   {
     "mode": "light",
@@ -251,7 +275,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 65055
+    "bytes": 65065
   },
   {
     "mode": "light",
@@ -281,7 +305,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 113776
+    "bytes": 113772
   },
   {
     "mode": "light",
