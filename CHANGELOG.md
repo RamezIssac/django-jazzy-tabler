@@ -95,6 +95,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   form (contract C3 of django-admin-htmx). The wrapper is empty without errors.
   The user password page's note moves inside the form, as on the stock page.
   Django's `.errornote` gets the look of the theme's danger alert.
+- After an htmx page move (django-admin-htmx) the sidebar ends as a page load
+  of the same address shows it: the new page's app menu is the one open, and
+  the phone's menu is shut. The earlier app's menu stayed open, and on a phone
+  the new page started under the open menu. A menu opened by hand stays open
+  while the page stays.
+- The sidebar marks the page's entry after "Save and continue editing" and
+  "Save as new", and on the signed-in user's own change page. `main.js` looks
+  for the page's link in the sidebar and the top menu only; it took the
+  success message's link or the avatar link before.
 
 ## [0.4.2] - 2026-12-22
 

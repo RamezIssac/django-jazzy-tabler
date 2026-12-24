@@ -45,7 +45,10 @@
         var $link = $('a[href="' + url + '"]').not('.jazzy-sidebar-add');
         var $parentLink = $('a[href="' + $breadcrumb.attr('href') + '"]');
 
-        var $active = ($link.length ? $link : $parentLink).addClass('active');
+        // Mark menu entries only: a success message and the avatar link to the current page too.
+        var $menus = $('#jazzy-navigation, header.navbar .navbar-nav:not(.order-md-last)');
+        var $active = $menus.find($link);
+        $active = ($active.length ? $active : $parentLink).addClass('active');
 
         // Open parent dropdown if active link is inside one
         var $activeLink = $('a.nav-link.active, a.dropdown-item.active');
@@ -161,7 +164,14 @@
         });
     });
     document.addEventListener('htmx:load', function (event) {
-        if (event.target.id === 'content-start') setActiveLinks();
+        if (event.target.id !== 'content-start') return;
+        // A page move ends as a page load: app menus and the phone menu shut, then the page's app menu opens.
+        $('#jazzy-navigation .dropdown-menu.show').prev('.dropdown-toggle').each(function () {
+            tabler.Dropdown.getOrCreateInstance(this).hide();
+        });
+        var phoneMenu = document.getElementById('sidebar-menu');
+        if (phoneMenu) tabler.Collapse.getOrCreateInstance(phoneMenu, { toggle: false }).hide();
+        setActiveLinks();
     });
 
     window.jazzyInitRegion(function (main) {
