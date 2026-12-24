@@ -4,6 +4,8 @@
 {% get_jazzy_settings request as jazzy_settings %}
 {% get_jazzy_ui_tweaks as jazzy_ui %}
 
+{% block title %}{% if form.errors %}{% trans "Error:" %} {% endif %}{{ block.super }}{% endblock %}
+
 {% block content %}
     <div class="d-flex justify-content-end">
         {% include "jazzy_tabler/includes/language_chooser.html" %}

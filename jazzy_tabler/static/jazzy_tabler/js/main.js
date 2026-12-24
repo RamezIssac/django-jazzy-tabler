@@ -42,10 +42,13 @@
         $markedLinks.removeClass('active');
         var url = window.location.pathname;
         var $breadcrumb = $('.breadcrumb a').last();
-        var $link = $('a[href="' + url + '"]');
+        var $link = $('a[href="' + url + '"]').not('.jazzy-sidebar-add');
         var $parentLink = $('a[href="' + $breadcrumb.attr('href') + '"]');
 
-        var $active = ($link.length ? $link : $parentLink).addClass('active');
+        // Mark menu entries only: a success message and the avatar link to the current page too.
+        var $menus = $('#jazzy-navigation, header.navbar .navbar-nav:not(.order-md-last)');
+        var $active = $menus.find($link);
+        $active = ($active.length ? $active : $parentLink).addClass('active');
 
         // Open parent dropdown if active link is inside one
         var $activeLink = $('a.nav-link.active, a.dropdown-item.active');
@@ -87,6 +90,7 @@
         }
 
         updateIcons();
+        document.addEventListener('jazzy:theme-mode', updateIcons);
 
         $toggle.on('click', function(e) {
             e.preventDefault();
@@ -97,6 +101,26 @@
             if (schemeMeta) schemeMeta.setAttribute('content', next);
             localStorage.setItem('jazzy-theme-mode', next);
             updateIcons();
+        });
+    }
+
+    // Light, dark or auto: theme_head.html stores the choice and marks it on <html>.
+    function initThemeChooser() {
+        var $choices = $('[data-jazzy-theme-choice]');
+        if (!$choices.length) return;
+
+        function markActive() {
+            var current = document.documentElement.getAttribute('data-jazzy-theme-mode');
+            $choices.each(function() {
+                var active = this.getAttribute('data-jazzy-theme-choice') === current;
+                $(this).toggleClass('active', active).attr('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        markActive();
+        document.addEventListener('jazzy:theme-mode', markActive);
+        $choices.on('click', function() {
+            window.jazzyChooseThemeMode(this.getAttribute('data-jazzy-theme-choice'));
         });
     }
 
@@ -120,10 +144,19 @@
         });
     }
 
+    // A link that acts as a button opens on Space as a button does; the browser only gives links Enter.
+    $(document).on('keydown', 'a[role="button"], a[data-bs-toggle]', function (e) {
+        if (e.key === ' ') {
+            e.preventDefault();
+            this.click();
+        }
+    });
+
     $(document).ready(function() {
         setActiveLinks();
         handleSidebarToggle();
         initDarkModeToggle();
+        initThemeChooser();
         initSkinChooser();
         // An override that replaced {% block content %} skipped the scripts printed there: run the copy at the end of body.
         $('template[data-jazzy-unless]').each(function () {
@@ -131,7 +164,14 @@
         });
     });
     document.addEventListener('htmx:load', function (event) {
-        if (event.target.id === 'content-start') setActiveLinks();
+        if (event.target.id !== 'content-start') return;
+        // A page move ends as a page load: app menus and the phone menu shut, then the page's app menu opens.
+        $('#jazzy-navigation .dropdown-menu.show').prev('.dropdown-toggle').each(function () {
+            tabler.Dropdown.getOrCreateInstance(this).hide();
+        });
+        var phoneMenu = document.getElementById('sidebar-menu');
+        if (phoneMenu) tabler.Collapse.getOrCreateInstance(phoneMenu, { toggle: false }).hide();
+        setActiveLinks();
     });
 
     window.jazzyInitRegion(function (main) {

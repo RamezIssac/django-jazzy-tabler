@@ -1,0 +1,26 @@
+# Arabic translations of django-jazzy-tabler.
+# This file is distributed under the same license as the django-jazzy-tabler package.
+msgid ""
+msgstr ""
+"Project-Id-Version: django-jazzy-tabler\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: templates/jazzy_tabler/includes/theme_controls.html
+msgid "Theme"
+msgstr "السمة"
+
+#: templates/jazzy_tabler/includes/theme_controls.html
+msgid "Light"
+msgstr "فاتح"
+
+#: templates/jazzy_tabler/includes/theme_controls.html
+msgid "Dark"
+msgstr "داكن"
+
+#: templates/jazzy_tabler/includes/theme_controls.html
+msgid "Follow the system"
+msgstr "حسب النظام"

@@ -6,10 +6,13 @@ import pytest
 from django import forms
 from django.contrib import admin
 from django.forms.models import BaseInlineFormSet
+from django.template import RequestContext
+from django.test import override_settings
 from django.test.html import Element, parse_html
 
 from demo.blog.admin import CommentInline, PostInline, PostInlineForm
 from demo.blog.models import Category, Comment, Post
+from tests.test_page_titles import render_block_alone
 
 POST_FORM_EMPTY = {
     "title": "",
@@ -89,6 +92,25 @@ def test_change_form_error_slots_hold_field_errors(admin_client):
     assert "This field is required." in text_of(find_by_id(root, "errors-comments-0-text"))
     assert text_of(find_by_id(root, "errors-body")).strip() == ""
     assert find_by_id(root, "errors-__all__") is not None
+    assert "Please correct the errors below." in text_of(find_by_id(root, "errors-__note__"))
+
+
+@pytest.mark.django_db
+def test_change_form_note_slot_sits_above_the_non_field_errors(admin_client, seeded):
+    """The change form prints an empty ``#errors-__note__`` right before ``#errors-__all__`` (contract C3)."""
+    post = Post.objects.order_by("pk").first()
+    html = admin_client.get(f"/admin/blog/post/{post.pk}/change/").content.decode()
+    assert re.search(r'<div id="errors-__note__">\s*</div>\s*<div id="errors-__all__">', html)
+
+
+@pytest.mark.django_db
+def test_user_password_note_slot_is_in_the_form(admin_client):
+    """The user password page prints its note inside ``#content-main``, in ``#errors-__note__``."""
+    user = admin_client.get("/admin/").wsgi_request.user
+    html = admin_client.post(f"/admin/auth/user/{user.pk}/password/", {"password1": "x"}).content.decode()
+    root = find_by_id(parse_html(live_html(html)), "content-main")
+    assert "Please correct the error" in text_of(find_by_id(root, "errors-__note__"))
+    assert html.count("Please correct the error") == 1
 
 
 CATEGORY_FORM = {
@@ -222,3 +244,27 @@ def test_change_form_prints_its_constants_inside_content_main(admin_client, seed
 
     assert live_html(html).count('id="django-admin-form-add-constants"') == 1
     assert 'data-model-name="post"' in str(find_by_id(parse_html(html), "content-main"))
+
+
+BLOCK_ALONE_PAGES = {
+    "changelist": (lambda c, pk: c.get("/admin/blog/category/"), 'class="btn btn-teal">Search<'),
+    "delete-confirmation": (lambda c, pk: c.get(f"/admin/blog/post/{pk}/delete/"), 'class="btn btn-pink w-100"'),
+    "delete-selected": (
+        lambda c, pk: c.post("/admin/blog/post/", {"action": "delete_selected", "_selected_action": [pk]}),
+        'class="btn btn-pink w-100"',
+    ),
+}
+
+
+@pytest.mark.django_db
+@override_settings(JAZZY_UI_TWEAKS={"button_classes": {"primary": "btn-teal", "danger": "btn-pink"}})
+@pytest.mark.parametrize("page", list(BLOCK_ALONE_PAGES))
+def test_content_block_alone_keeps_the_button_classes(admin_client, seeded, page):
+    """django-admin-htmx renders the content block alone: the block loads the theme's tweaks itself."""
+    request_page, button_class = BLOCK_ALONE_PAGES[page]
+    response = request_page(admin_client, Post.objects.order_by("pk").first().pk)
+    context = {k: v for k, v in response.context[0].flatten().items() if not k.startswith("jazzy_")}
+
+    html = render_block_alone(response.templates[0], "content", RequestContext(response.wsgi_request, context))
+
+    assert button_class in html

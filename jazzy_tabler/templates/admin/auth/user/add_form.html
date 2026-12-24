@@ -1,5 +1,9 @@
 {% extends "admin/change_form.html" %}
-{% load i18n %}
+{% load i18n static %}
+
+{% block extrastyle %}{{ block.super }}
+    {% if adminform.form.usable_password %}<link rel="stylesheet" href="{% static 'admin/css/unusable_password_field.css' %}">{% endif %}
+{% endblock %}
 
 {% block form_top %}
     {% if not is_popup %}

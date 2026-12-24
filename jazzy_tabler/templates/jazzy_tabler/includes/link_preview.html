@@ -1,0 +1,8 @@
+{% load static %}{% firstof jazzy_settings.login_logo jazzy_settings.site_logo jazzy_settings.site_icon as preview_logo %}
+{# Link preview (Open Graph) tags. A chat app's crawler has no session and lands on the login page. #}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ jazzy_settings.site_title }}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+{% if preview_logo %}{% static preview_logo as preview_image %}
+<meta property="og:image" content="{% if "//" not in preview_image %}{{ request.scheme }}://{{ request.get_host }}{% endif %}{{ preview_image }}">
+{% endif %}

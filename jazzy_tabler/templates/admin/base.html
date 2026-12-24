@@ -14,18 +14,9 @@
     <meta name="color-scheme" content="light dark">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="robots" content="none, noarchive">
-    <script>
-        (function () {
-            var mode = localStorage.getItem('jazzy-theme-mode') || '{{ jazzy_ui.default_theme_mode|default:"light" }}';
-            if (mode === 'auto') {
-                mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-bs-theme', mode);
-            document.querySelector('meta[name=color-scheme]').setAttribute('content', mode);
-        })();
-    </script>
+    {% include "jazzy_tabler/includes/theme_head.html" %}
 
-    <title>{% block title %}{% get_jazzy_settings request as jazzy_settings %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
+    <title>{% block title %}{% get_jazzy_settings request as jazzy_settings %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ jazzy_settings.site_title }}{% endblock %}</title>
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="{% static "vendor/fontawesome-free/css/all.min.css" %}">
@@ -64,6 +55,7 @@
         <link rel="shortcut icon" href="{% static jazzy_settings.site_icon %}" type="image/png">
         <link rel="icon" href="{% static jazzy_settings.site_icon %}" sizes="32x32" type="image/png">
     {% endif %}
+    {% include "jazzy_tabler/includes/link_preview.html" %}
 
     {% block extrastyle %}{% endblock %}
     {% block extrahead %}{% endblock %}
@@ -167,7 +159,8 @@
                                 </li>
 
                                 {% for app in side_menu_list %}
-                                    <li class="nav-item dropdown">
+                                    {% if app.section %}<li class="nav-item jazzy-sidebar-heading">{{ app.section }}</li>{% endif %}
+                                    <li class="nav-item dropdown{% if app.after_sections %} jazzy-sidebar-after-sections{% endif %}">
                                         <a class="nav-link dropdown-toggle" href="#navbar-app-{{ forloop.counter }}"
                                            data-bs-toggle="dropdown" data-bs-auto-close="false" role="button"
                                            aria-expanded="false">
@@ -176,11 +169,17 @@
                                             </span>
                                             <span class="nav-link-title">{{ app.name }}</span>
                                         </a>
-                                        <div class="dropdown-menu">
+                                        <div class="dropdown-menu{% if jazzy_settings.sidebar_add_links %} jazzy-sidebar-add-links{% endif %}">
                                             {% for model in app.models %}
                                                 <a class="dropdown-item" href="{% if model.url %}{{ model.url }}{% else %}#{% endif %}">
                                                     <i class="{{ model.icon }} me-2"></i> {{ model.name }}
                                                 </a>
+                                                {% if jazzy_settings.sidebar_add_links and model.add_url %}
+                                                    {% blocktrans with name=model.verbose_name asvar add_label %}Add {{ name }}{% endblocktrans %}
+                                                    <a class="jazzy-sidebar-add" href="{{ model.add_url }}" title="{{ add_label }}" aria-label="{{ add_label }}">
+                                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                                    </a>
+                                                {% endif %}
                                             {% endfor %}
                                         </div>
                                     </li>

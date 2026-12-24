@@ -51,6 +51,10 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "hide_models": [],
     "order_with_respect_to": [],
     "custom_links": {},
+    # A plus beside each sidebar model the user may add to, linking to its add form
+    "sidebar_add_links": False,
+    # Headed sidebar groups: {"Heading": ["app_label", ...]}; apps not named follow below
+    "sidebar_sections": {},
     # Custom icons for side menu apps/models
     # Uses Tabler Icons (ti ti-*) or FontAwesome (fas fa-*)
     "icons": {
@@ -104,6 +108,8 @@ DEFAULT_UI_TWEAKS: Dict[str, Any] = {
     "skin": None,
     # Show a skin menu next to the dark-mode toggle; the visitor's pick is kept in localStorage
     "skin_chooser": False,
+    # Replace the light/dark toggle with a menu: light, dark or follow the system, kept in localStorage
+    "theme_chooser": False,
     # Button classes
     "button_classes": {
         "primary": "btn-primary",
@@ -220,6 +226,7 @@ def get_ui_tweaks() -> Dict[str, Any]:
         "skin_href": skin_stylesheets.get(skin),
         "skin_chooser": skin_chooser,
         "skin_stylesheets": skin_stylesheets if skin_chooser else {},
+        "theme_chooser": bool(raw_tweaks.get("theme_chooser")),
         "button_classes": {**DEFAULT_UI_TWEAKS["button_classes"], **user_button_classes},
         # Space-separated keys the site sets: the change form keeps its own button colours for the others.
         "custom_button_classes": " ".join(sorted(user_button_classes)),

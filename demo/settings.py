@@ -31,7 +31,8 @@ ROOT_URLCONF = "demo.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        # 403.html, 403_csrf.html, 404.html and 500.html, each one line that extends the theme's page.
+        "DIRS": [BASE_DIR / "demo" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -85,6 +86,9 @@ JAZZY_SETTINGS = {
 _changeform_format = os.environ.get("DEMO_CHANGEFORM_FORMAT")
 if _changeform_format:
     JAZZY_SETTINGS["changeform_format"] = _changeform_format
+
+# Browser-test variant: DEMO_SETTINGS='{"sidebar_add_links": true}' (JSON) is merged into the settings.
+JAZZY_SETTINGS.update(json.loads(os.environ.get("DEMO_SETTINGS", "{}")))
 
 JAZZY_UI_TWEAKS = {"skin_chooser": True}
 

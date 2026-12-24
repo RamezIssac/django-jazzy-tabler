@@ -74,6 +74,8 @@ extension point — see [Extending the top navbar](../README.md#extending-the-to
 | `hide_models` | `[]` | Models to hide, as `"app.model"` (case-insensitive), e.g. `["auth.group"]`. |
 | `order_with_respect_to` | `[]` | Reorder sidebar apps/models, e.g. `["blog", "blog.post", "auth"]`. Unlisted items keep their relative order. |
 | `custom_links` | `{}` | Extra sidebar entries per app: `{"blog": [link, ...]}` (see [Menu links](#menu-links)). Custom apps not in `INSTALLED_APPS` get their own sidebar group. |
+| `sidebar_sections` | `{}` | Headed groups in the sidebar: `{"Content": ["blog"], "Administrator": ["auth"]}`. Keys are the headings (plain or `gettext_lazy` strings), values list app labels (case-insensitive; a `custom_links` group counts as an app). Groups come first in the order given, their apps in the order listed; apps not named follow below a rule, in their usual order. A group with no app the user may see draws no heading. The dashboard keeps its order. |
+| `sidebar_add_links` | `False` | bool: a plus at the end of each sidebar model entry opens its add form. It shows only for a user the model admin lets add (`has_add_permission`), is a separate link in the Tab order, and is named "Add post" for screen readers (Django's `Add %(name)s` text, translated). Custom links get none. |
 | `icons` | auth defaults below | Icon per app or model: `{"auth": "fas fa-users-cog", "auth.user": "fas fa-user", "blog.post": "fas fa-newspaper"}`. Keys are lower-cased (`auth.user`, not `auth.User`). Any [FontAwesome Free](https://fontawesome.com/search?ic=free) class (`fas fa-*`) works. |
 | `default_icon_parents` | `"fas fa-chevron-circle-right"` | Fallback icon for apps. |
 | `default_icon_children` | `"fas fa-circle"` | Fallback icon for models. |
@@ -134,7 +136,8 @@ Default `icons`:
 | `sidebar` | `"dark"` | `"light"` / `"dark"` — sidebar style. |
 | `sidebar_fixed` | `True` | bool: from 992px wide the sidebar stays in place while the page scrolls; `False` scrolls it with the page. Narrower screens show the sidebar as a menu under the top bar. |
 | `footer_fixed` | `False` | bool: the footer stays at the bottom of the screen, and the change form's action bar sits above it. |
-| `default_theme_mode` | `"light"` | `"light"` / `"dark"` / `"auto"` (follows `prefers-color-scheme`). Users can always toggle; their choice is remembered in `localStorage`. |
+| `default_theme_mode` | `"light"` | `"light"` / `"dark"` / `"auto"` (follows `prefers-color-scheme`, also when the system switches while the page is open). Users can always toggle; their choice is remembered in `localStorage`. |
+| `theme_chooser` | `False` | bool: a menu with Light, Dark and Follow the system takes the place of the light/dark toggle. The visitor's pick is kept in `localStorage` (`jazzy-theme-mode`, the toggle's key) and applied before first paint; a light or dark pick made with the toggle stays. Until they pick, `default_theme_mode` applies. |
 | `accent_color` | `"primary"` | Any Tabler color name: `"primary"`, `"azure"`, `"blue"`, `"indigo"`, `"purple"`, `"pink"`, `"red"`, `"orange"`, `"yellow"`, `"lime"`, `"green"`, `"teal"`, `"cyan"`. Colors the sidebar's active item. |
 | `skin` | `None` | One of the [skin names](#skins), or `None` for stock Tabler. An unknown name logs a warning and falls back to stock. A skin sets its own sidebar, navbar and accent colours, so `navbar`, `sidebar` and `accent_color` have no visible effect while it is active. |
 | `skin_chooser` | `False` | bool: a palette menu next to the dark-mode toggle lists "Stock" and every skin. The visitor's pick is kept in `localStorage` (`jazzy-skin`) and applied before first paint; until they pick, `skin` is the default. |
@@ -227,6 +230,7 @@ JAZZY_UI_TWEAKS = {
     "navbar_fixed": True,
     "sidebar_fixed": True,
     "default_theme_mode": "auto",
+    "theme_chooser": True,
     "accent_color": "azure",
 }
 ```
