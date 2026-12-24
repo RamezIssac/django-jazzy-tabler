@@ -95,7 +95,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-auth.png",
-    "bytes": 52898
+    "bytes": 52900
   },
   {
     "mode": "light",
@@ -165,7 +165,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-changelist.png",
-    "bytes": 64682
+    "bytes": 64680
   },
   {
     "mode": "light",
@@ -205,7 +205,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-search.png",
-    "bytes": 158627
+    "bytes": 158630
   },
   {
     "mode": "light",
@@ -265,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 66102
+    "bytes": 66384
   },
   {
     "mode": "light",
@@ -275,7 +275,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 65101
+    "bytes": 65104
   },
   {
     "mode": "light",
@@ -305,7 +305,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 113776
+    "bytes": 113772
   },
   {
     "mode": "light",
