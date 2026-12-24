@@ -74,6 +74,7 @@ extension point — see [Extending the top navbar](../README.md#extending-the-to
 | `hide_models` | `[]` | Models to hide, as `"app.model"` (case-insensitive), e.g. `["auth.group"]`. |
 | `order_with_respect_to` | `[]` | Reorder sidebar apps/models, e.g. `["blog", "blog.post", "auth"]`. Unlisted items keep their relative order. |
 | `custom_links` | `{}` | Extra sidebar entries per app: `{"blog": [link, ...]}` (see [Menu links](#menu-links)). Custom apps not in `INSTALLED_APPS` get their own sidebar group. |
+| `sidebar_add_links` | `False` | bool: a plus at the end of each sidebar model entry opens its add form. It shows only for a user the model admin lets add (`has_add_permission`), is a separate link in the Tab order, and is named "Add post" for screen readers (Django's `Add %(name)s` text, translated). Custom links get none. |
 | `icons` | auth defaults below | Icon per app or model: `{"auth": "fas fa-users-cog", "auth.user": "fas fa-user", "blog.post": "fas fa-newspaper"}`. Keys are lower-cased (`auth.user`, not `auth.User`). Any [FontAwesome Free](https://fontawesome.com/search?ic=free) class (`fas fa-*`) works. |
 | `default_icon_parents` | `"fas fa-chevron-circle-right"` | Fallback icon for apps. |
 | `default_icon_children` | `"fas fa-circle"` | Fallback icon for models. |

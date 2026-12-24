@@ -273,6 +273,37 @@ select:not(.form-select):not([multiple]):focus {
     z-index: 1030;
 }
 
+/* sidebar_add_links: each entry in column 1, its plus in column 2. */
+#jazzy-navigation .jazzy-sidebar-add-links.show {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+#jazzy-navigation .jazzy-sidebar-add-links > * {
+    grid-column: 1 / -1;
+}
+
+#jazzy-navigation .jazzy-sidebar-add-links > .dropdown-item {
+    grid-column: 1;
+}
+
+#jazzy-navigation .jazzy-sidebar-add-links > .jazzy-sidebar-add {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 1.5rem;
+    color: var(--tblr-secondary);
+    font-size: .75rem;
+    border-radius: var(--tblr-border-radius);
+}
+
+#jazzy-navigation .jazzy-sidebar-add:is(:hover, :focus-visible) {
+    color: var(--tblr-link-color);
+    background: var(--tblr-dropdown-link-hover-bg);
+}
+
 .sidebar-collapsed .navbar-vertical {
     width: 0;
     overflow: hidden;

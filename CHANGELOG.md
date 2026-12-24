@@ -25,6 +25,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README: how a project switches the error pages on, one line per page
   (`{% extends "admin/404.html" %}` in its own `404.html`), and the
   `home_url` block.
+- `JAZZY_SETTINGS["sidebar_add_links"]` (default `False`): a plus at the end of
+  each sidebar model entry opens the model's add form. It shows only to a user
+  with the add permission, is its own link after the entry (Tab reaches it),
+  and carries the label "Add post" from Django's translated `Add %(name)s`.
+  The menu gets the class `jazzy-sidebar-add-links`, each plus the class
+  `jazzy-sidebar-add`; the entry markup is unchanged. On an add form the model
+  entry, not its plus, is marked active.
 
 ### Changed
 

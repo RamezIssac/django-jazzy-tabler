@@ -57,6 +57,7 @@ def _side_menu_items_for_app(
         model["url"] = model["admin_url"]
         model["model_str"] = model_str
         model["icon"] = options["icons"].get(model_str, options["default_icon_children"])
+        model["verbose_name"] = model["model"]._meta.verbose_name
         menu_items.append(model)
 
     menu_items.extend(app_custom_links)
