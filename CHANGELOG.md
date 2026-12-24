@@ -47,6 +47,12 @@ What a site sees after the upgrade with no setting changed.
     has a heading and no sentence and no longer promises an error report, the
     home link reads "Home". The "Go back" button is removed: Django has no
     translated label for it.
+  - The pages carry the page's language and direction (`lang`, `dir="rtl"`,
+    the RTL stylesheet), the site's name (`site_header`, and `site_title` in
+    the tab) and the tab icon (`site_icon`). They printed `lang="en"` and left
+    to right in every language.
+  - The home link falls back to `/` on a project without `admin:index`, which
+    raised `NoReverseMatch`.
 - A project that overrides `admin/base.html`, `admin/404.html` or
   `registration/base.html` with a copy from 0.4.2 keeps working. The copy
   misses this release's changes to that file:
@@ -62,6 +68,10 @@ What a site sees after the upgrade with no setting changed.
     button.
   - Note: refresh these overrides from 0.5.0 and not keep the 0.4.2 copies,
     because the new settings print their markup in `admin/base.html`.
+  - Note: an override of `admin/base.html` that stays includes
+    `jazzy_tabler/includes/theme_head.html` in its `<head>` and not a copy of
+    the old inline script, because the theme menu calls the
+    `window.jazzyChooseThemeMode` function it defines.
 
 ### Added
 
@@ -99,11 +109,6 @@ New settings and templates. Each is off until a site turns it on.
 
 ### Fixed
 
-- The 404 and 500 pages carry the page's language and direction (`lang`,
-  `dir="rtl"`, the RTL stylesheet), the site's name (`site_header`, and
-  `site_title` in the tab) and the tab icon (`site_icon`). They printed
-  `lang="en"` and left to right in every language. The home link falls back
-  to `/` on a project without `admin:index`, which raised `NoReverseMatch`.
 - Tab reaches the changelist filters: `admin/filter.html` and
   `admin/mptt_filter.html` no longer set `tabindex="-1"` on the filter select,
   which select2 copied to its own box.
