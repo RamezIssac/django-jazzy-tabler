@@ -58,6 +58,7 @@ JAZZY_SETTINGS = {
     },
     "changeform_format": "horizontal_tabs",
     "sidebar_add_links": False,      # a plus beside each sidebar model opens its add form
+    "sidebar_sections": {},          # headed groups: {"Administrator": ["auth"]}
 }
 
 JAZZY_UI_TWEAKS = {

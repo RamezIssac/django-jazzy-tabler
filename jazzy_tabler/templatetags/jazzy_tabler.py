@@ -74,8 +74,32 @@ def _side_menu_items_for_app(
     return menu_items
 
 
+def group_by_sidebar_sections(menu: list[dict[str, Any]], sections: dict[Any, list[str]]) -> list[dict[str, Any]]:
+    """Order the menu by `sidebar_sections`: each heading lands on the first app of its group, the rest follow."""
+    position = {
+        label.lower(): (heading, index)
+        for heading, labels in sections.items()
+        for index, label in enumerate(labels)
+    }
+    grouped: dict[Any, list[dict[str, Any]]] = {heading: [] for heading in sections}
+    rest = []
+    for app in menu:
+        heading, _ = position.get(app["app_label"].lower(), (None, None))
+        (rest if heading is None else grouped[heading]).append(app)
+    ordered = []
+    for heading, apps in grouped.items():
+        apps.sort(key=lambda app: position[app["app_label"].lower()][1])
+        if apps:
+            apps[0]["section"] = heading
+        ordered.extend(apps)
+    if ordered and rest:
+        rest[0]["after_sections"] = True
+    return ordered + rest
+
+
 @register.simple_tag(takes_context=True)
-def get_side_menu(context: Context, using: str = "available_apps") -> List[Dict[str, Any]]:
+def get_side_menu(context: Context, using: str = "available_apps", sections: bool = True) -> List[Dict[str, Any]]:
+    """The sidebar's apps and models; with `sections`, grouped by `sidebar_sections`."""
     user = context.get("user")
     if not user:
         return []
@@ -112,6 +136,8 @@ def get_side_menu(context: Context, using: str = "available_apps") -> List[Dict[
         apps_order = [x for x in ordering if "." not in x]
         menu = order_with_respect_to(menu, apps_order, getter=lambda x: x["app_label"].lower())
 
+    if sections and options["sidebar_sections"]:
+        menu = group_by_sidebar_sections(menu, options["sidebar_sections"])
     return menu
 
 

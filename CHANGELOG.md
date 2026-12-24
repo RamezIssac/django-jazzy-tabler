@@ -32,6 +32,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   The menu gets the class `jazzy-sidebar-add-links`, each plus the class
   `jazzy-sidebar-add`; the entry markup is unchanged. On an add form the model
   entry, not its plus, is marked active.
+- `JAZZY_SETTINGS["sidebar_sections"]` (default `{}`): headings between
+  sidebar groups, e.g. `{"Content": ["blog"], "Administrator": ["auth"]}`.
+  Named groups come first, in the order given; apps not named follow below a
+  rule in their usual order. A group with nothing the user may see draws no
+  heading. Headings are `li.jazzy-sidebar-heading` items in the menu loop, the
+  first app after the groups gets the class `jazzy-sidebar-after-sections`.
+  `get_side_menu` takes `sections=False` to skip the grouping; the dashboard
+  uses it and keeps its order.
 
 ### Changed
 

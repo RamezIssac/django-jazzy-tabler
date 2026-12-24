@@ -304,6 +304,21 @@ select:not(.form-select):not([multiple]):focus {
     background: var(--tblr-dropdown-link-hover-bg);
 }
 
+/* sidebar_sections: a heading above each named group, a rule above the apps that follow them. */
+#jazzy-navigation .jazzy-sidebar-heading {
+    padding: 1rem var(--tblr-navbar-nav-link-padding-x, .75rem) .25rem;
+    font-size: .6875rem;
+    font-weight: var(--tblr-font-weight-bold);
+    text-transform: uppercase;
+    color: var(--tblr-secondary);
+}
+
+#jazzy-navigation .jazzy-sidebar-after-sections {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--tblr-border-color);
+}
+
 .sidebar-collapsed .navbar-vertical {
     width: 0;
     overflow: hidden;

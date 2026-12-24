@@ -53,6 +53,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "custom_links": {},
     # A plus beside each sidebar model the user may add to, linking to its add form
     "sidebar_add_links": False,
+    # Headed sidebar groups: {"Heading": ["app_label", ...]}; apps not named follow below
+    "sidebar_sections": {},
     # Custom icons for side menu apps/models
     # Uses Tabler Icons (ti ti-*) or FontAwesome (fas fa-*)
     "icons": {
