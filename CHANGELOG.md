@@ -29,11 +29,6 @@ What a site sees after the upgrade with no setting changed.
   `jazzy_tabler/error.html`. With `default_theme_mode = "auto"` the page now
   follows a system switch while it is open, and the error pages honour
   `default_theme_mode`.
-  - Note: refresh an override of `admin/base.html` from this release and not
-    keep a 0.4.2 copy, because the new settings live in it: the copy prints
-    the theme menu without the `jazzyChooseThemeMode` function of
-    `jazzy_tabler/includes/theme_head.html` (a pick does nothing), no sidebar
-    headings and no plus links.
 - The user password page prints the stock choice between a usable and an
   unusable password (Django 5.1 and later), its warning, and the
   `set-password` and `unset-password` submits. A user without a password gets
@@ -52,6 +47,21 @@ What a site sees after the upgrade with no setting changed.
     has a heading and no sentence and no longer promises an error report, the
     home link reads "Home". The "Go back" button is removed: Django has no
     translated label for it.
+- A project that overrides `admin/base.html`, `admin/404.html` or
+  `registration/base.html` with a copy from 0.4.2 keeps working. The copy
+  misses this release's changes to that file:
+  - `admin/base.html`: the link preview tags, the subtitle in the tab and the
+    live system switch. With the new settings on, the theme menu shows a blank
+    button and a pick throws a `TypeError` (the copy lacks the
+    `jazzyChooseThemeMode` function of `theme_head.html`), the sidebar draws
+    no headings (its apps still take the sections' order) and no plus links.
+  - `registration/base.html`: the link preview tags, the subtitle in the tab
+    and the live system switch.
+  - `admin/404.html`: the page's language and direction, the site's name and
+    icon, and the catalog texts. It keeps `lang="en"` and the "Go back"
+    button.
+  - Note: refresh these overrides from 0.5.0 and not keep the 0.4.2 copies,
+    because the new settings print their markup in `admin/base.html`.
 
 ### Added
 
