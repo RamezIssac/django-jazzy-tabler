@@ -14,21 +14,50 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   stays. Follow the system is applied before first paint and switches with
   the system while the page is open. Texts in English and Arabic, from the
   package's new `jazzy_tabler/locale/ar` catalog.
+- `admin/403.html` and `admin/403_csrf.html`: the permission denied page and
+  the expired form page (CSRF failure), on the layout of the 404 and 500
+  pages.
+- Link preview: `admin/base.html` and `registration/base.html` include
+  `jazzy_tabler/includes/link_preview.html`, which prints `og:type`,
+  `og:title` (`site_title`), `og:url` (the page's address without its query
+  string) and `og:image` (the first of `login_logo`, `site_logo` and
+  `site_icon` that is set; no tag without one).
+- README: how a project switches the error pages on, one line per page
+  (`{% extends "admin/404.html" %}` in its own `404.html`), and the
+  `home_url` block.
 
 ### Changed
 
 - The theme script in the page head lives in
   `jazzy_tabler/includes/theme_head.html`, shared by `admin/base.html`,
-  `registration/base.html`, `admin/404.html` and `admin/500.html`. With
-  `default_theme_mode = "auto"` the page now follows a system switch while it
-  is open, and the error pages honour `default_theme_mode`.
+  `registration/base.html` and the error pages' layout
+  `jazzy_tabler/error.html`. With `default_theme_mode = "auto"` the page now
+  follows a system switch while it is open, and the error pages honour
+  `default_theme_mode`.
   - Note: an override of `admin/base.html` includes
     `jazzy_tabler/includes/theme_head.html` in its `<head>` and not a copy of
     the old inline script, because the theme menu calls the
     `window.jazzyChooseThemeMode` function it defines.
+- `admin/404.html` and `admin/500.html` extend one layout,
+  `jazzy_tabler/error.html`, with the blocks `title`, `code`, `heading`,
+  `message` and `home_url`.
+- Every text of the error pages is a message of Django's own catalogs. The
+  404 sentence reads "We’re sorry, but the requested page could not be
+  found.", the 500 page has a heading and no sentence, the home link reads
+  "Home". The "Go back" button is removed: Django has no translated label for
+  it.
+- The demo's `/preview/403/`, `/preview/403-csrf/`, `/preview/404/` and
+  `/preview/500/` run Django's own error views on the one-line templates in
+  `demo/templates/`.
 
 ### Fixed
 
+- The 404 and 500 pages carry the page's language and direction (`lang`,
+  `dir="rtl"`, the RTL stylesheet), the site's name (`site_header`, and
+  `site_title` in the tab) and the tab icon (`site_icon`). They printed
+  `lang="en"` and left to right in every language. The 500 page no longer
+  promises an error report. The home link falls back to `/` on a project
+  without `admin:index`, which raised `NoReverseMatch`.
 - Tab reaches the changelist filters: `admin/filter.html` and
   `admin/mptt_filter.html` no longer set `tabindex="-1"` on the filter select,
   which select2 copied to its own box.

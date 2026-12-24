@@ -7,7 +7,8 @@ from django.utils import translation
 
 from .conftest import ADMIN_PASSWORD, ADMIN_USERNAME, VIEWPORT, _boot_server, requires_screenshots
 
-PAGES = ["/admin/", "/admin/blog/post/", "/preview/404/", "/preview/500/"]
+ERROR_PAGES = ["/preview/403/", "/preview/403-csrf/", "/preview/404/", "/preview/500/"]
+PAGES = ["/admin/", "/admin/blog/post/", *ERROR_PAGES]
 CHOICE = "document.documentElement.getAttribute('data-jazzy-theme-mode')"
 MODE = "document.documentElement.getAttribute('data-bs-theme')"
 PHONE = {"width": 390, "height": 740}
@@ -52,7 +53,7 @@ def test_every_page_follows_the_system_while_open(admin_client, url):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("url", ["/preview/404/", "/preview/500/"])
+@pytest.mark.parametrize("url", ERROR_PAGES)
 def test_error_pages_fall_back_to_the_default_theme_mode(admin_client, settings, url):
     settings.JAZZY_UI_TWEAKS = {"default_theme_mode": "dark"}
     content = admin_client.get(url).content.decode()
