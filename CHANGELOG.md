@@ -16,6 +16,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   print translated: "Yes, I’m sure", "Popup closing…", the empty history
   note, the password change and password reset texts. A history entry for a
   deleted inline prints Django's "Deleted {name} “{object}”.".
+- A popup add or change form (`?_popup=1`) prints its title ("Add post") in
+  the page header, as stock Django does. Breadcrumbs and page actions stay
+  hidden on popups.
 
 ## [0.5.0] - 2026-12-24
 

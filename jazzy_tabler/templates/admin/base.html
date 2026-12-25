@@ -330,22 +330,23 @@
     {% endif %}{# not is_popup #}
 
         <div id="content-start">{% block page_content %}
-            {% if not is_popup %}
-                <div class="page-header d-print-none">
-                    <div class="container-fluid">
-                        {% block breadcrumbs %}{% endblock %}
-                        <div class="row g-2 align-items-center">
-                            <div class="col">
-                                <h2 class="page-title">{% block content_title %}{{ title }}{% endblock %}</h2>
-                                {% if subtitle %}<div class="text-secondary mt-1">{{ subtitle }}</div>{% endif %}
-                            </div>
+            {# A popup prints the title, as stock Django does, without breadcrumbs and page actions. #}
+            <div class="page-header d-print-none">
+                <div class="container-fluid">
+                    {% if not is_popup %}{% block breadcrumbs %}{% endblock %}{% endif %}
+                    <div class="row g-2 align-items-center">
+                        <div class="col">
+                            <h2 class="page-title">{% block content_title %}{{ title }}{% endblock %}</h2>
+                            {% if subtitle %}<div class="text-secondary mt-1">{{ subtitle }}</div>{% endif %}
+                        </div>
+                        {% if not is_popup %}
                             <div class="col-auto ms-auto d-print-none">
                                 {% block page_actions %}{% endblock %}
                             </div>
-                        </div>
+                        {% endif %}
                     </div>
                 </div>
-            {% endif %}
+            </div>
 
             <div class="page-body">
                 <div class="container-fluid">
