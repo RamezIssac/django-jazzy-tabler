@@ -32,6 +32,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   in Arabic order). The user add form's note is Django's current "After
   you’ve created a user, you’ll be able to edit more user options.". The skin
   menu's "Stock" carries the context `skin`.
+- Several fields on one line (`fields = (("client", "agent"),)`): each label
+  and its field form one box (`.fieldBox` in `.jazzy-field-line`), the boxes
+  share the line and wrap as a whole, and below 576px each label sits above
+  its field. No select, Select2 or input on such a line is narrower than
+  120px; a Select2 next to the related links keeps 120px too. A date with
+  its time stays on one line where the line has room, and wraps only after
+  the date's "Today" link.
+- An input without a class (Django's `DecimalField` and `FloatField` with
+  `NumberInput`, also in inline lines) has the field look of the other
+  inputs, and so do `vUUIDField` and `vManyToManyRawIdAdminField`.
+- "Add another" of an inline stands at the start of the inline (right in
+  Arabic, left in English). A tabular inline's button sits under the table,
+  outside the part that scrolls sideways.
+- A new tabular line's delete button has its own cell at the end of the
+  line, also on an inline with `can_delete = False`.
 
 ## [0.5.0] - 2026-12-24
 

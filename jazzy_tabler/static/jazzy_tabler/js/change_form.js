@@ -86,8 +86,14 @@
         var $collapsible = $('form #changeform-accordion', main);
 
         $('.related-lookup', main).append('<i class="fa fa-search"></i>');
-        $('.inline-related fieldset.module .add-row a', main).addClass('btn btn-sm btn-outline-secondary float-end');
-        $('div.add-row>a', main).addClass('btn btn-sm btn-outline-secondary float-end');
+        // A tabular inline's "Add another" leaves the table: the start of the inline, outside the part that scrolls sideways.
+        $('.tabular tr.add-row', main).each(function () {
+            var $row = $(this);
+            var hidden = $row.children('td').css('display') === 'none';
+            $('<div class="add-row"></div>').append($row.find('a')).toggle(!hidden).insertAfter($row.closest('.table-responsive'));
+            $row.remove();
+        });
+        $('div.add-row>a', main).addClass('btn btn-sm btn-outline-secondary');
 
         if ($tabs.length) { handleTabs($tabs); }
         else if ($collapsible.length) { handleCollapsible($collapsible); }

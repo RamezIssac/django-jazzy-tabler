@@ -17,13 +17,13 @@
                             </th>
                         {% endif %}
                     {% endfor %}
-                    {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}<th class="delete"></th>{% endif %}
+                    {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission or inline_admin_formset.has_add_permission %}<th class="delete"></th>{% endif %}
                 </tr></thead>
 
                 <tbody>
                 {% for inline_admin_form in inline_admin_formset %}
                     {% if inline_admin_form.form.non_field_errors %}
-                        <tr class="row-form-errors"><td colspan="{{ inline_admin_form|cell_count }}" id="errors-{{ inline_admin_form.form.prefix }}-__all__">{{ inline_admin_form.form.non_field_errors }}</td></tr>
+                        <tr class="row-form-errors"><td colspan="{% if not inline_admin_formset.formset.can_delete and inline_admin_formset.has_add_permission %}{{ inline_admin_form|cell_count|add:1 }}{% else %}{{ inline_admin_form|cell_count }}{% endif %}" id="errors-{{ inline_admin_form.form.prefix }}-__all__">{{ inline_admin_form.form.non_field_errors }}</td></tr>
                     {% endif %}
                     <tr class="form-row{% if inline_admin_form.original or inline_admin_form.show_url %} has_original{% endif %}{% if forloop.last and inline_admin_formset.has_add_permission %} empty-form{% endif %}"
                         id="{{ inline_admin_formset.formset.prefix }}-{% if not forloop.last %}{{ forloop.counter0 }}{% else %}empty{% endif %}">
@@ -83,9 +83,10 @@
                                 {% endfor %}
                             {% endfor %}
                         {% endfor %}
-                        {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
+                        {# A new line's delete button (inlines.js) goes into the row's last cell: this one. #}
+                        {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission or inline_admin_formset.has_add_permission %}
                             <td class="delete">
-                                {% if inline_admin_form.original %}
+                                {% if inline_admin_form.original and inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
                                     {{ inline_admin_form.deletion_field.field }}
                                     <button type="button" class="btn btn-sm btn-outline-danger jazzy-delete-btn" title="{% trans "Delete" %}">
                                         <i class="fas fa-trash-alt fa-sm"></i>
