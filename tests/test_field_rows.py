@@ -162,6 +162,8 @@ def test_add_another_stands_at_the_start_outside_the_scroller(demo_server, brows
     _show(page, "#lines-group")
 
     button = _add_button(page, "#lines-group")
+    assert page.locator("#lines-group tr.add-row").count() == 0
+    assert page.locator("#lines-group div.add-row > a.btn").count() == 1
     assert not button["scrolls"]
     assert button["inView"]
     assert 0 <= button["startGap"] < 24, button  # noqa: PLR2004
@@ -198,6 +200,27 @@ def test_add_another_still_adds_and_hides_at_max_num(demo_server, browser):
     _close(context, page)
 
 
+def test_add_another_hidden_at_load_when_max_num_is_reached(demo_server, browser):
+    """An inline already at max_num when the page loads shows no add button; the inline itself stays."""
+    context = fresh_context(browser, demo_server.base_url, "light", DESKTOP)
+    page = context.new_page()
+    login(page, demo_server.base_url)
+
+    def cap_at_three(route):
+        """Serve the form with MAX_NUM_FORMS 3: the two saved lines and the extra one fill it."""
+        body = route.fetch().text().replace('name="lines-MAX_NUM_FORMS" value="5"', 'name="lines-MAX_NUM_FORMS" value="3"')
+        route.fulfill(body=body, content_type="text/html")
+
+    page.route(f"**{SPONSORSHIP}", cap_at_three)
+    page.goto(f"{demo_server.base_url}{SPONSORSHIP}", wait_until="networkidle")
+    _show(page, "#lines-group")
+
+    assert page.locator("#lines-group div.add-row").count() == 1
+    assert not page.is_visible("#lines-group .add-row a")
+    assert page.locator("#lines-group").is_visible()
+    context.close()
+
+
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize(
     ("path", "group"), [(SPONSORSHIP, "#lines-group"), ("/admin/blog/category/1/change/", "#posts-group")],
@@ -219,6 +242,11 @@ def test_delete_button_of_a_new_line_has_its_own_cell(demo_server, browser, lang
     )
     assert len(placed) == 2  # noqa: PLR2004
     assert all(p["own"] and p["level"] for p in placed), placed
+    if group == "#lines-group":
+        assert page.locator("#lines-group .jazzy-delete-btn").count() == 0
+    header = page.locator(f"{group} thead th").count()
+    cells = page.locator(f"{group} tr.form-row:not(.empty-form)").evaluate_all("rows => rows.map(r => r.cells.length)")
+    assert set(cells) == {header}
     _close(context, page)
 
 
