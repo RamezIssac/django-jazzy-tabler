@@ -85,7 +85,7 @@ def test_login_page_switch_lands_back_on_the_login_page_in_the_new_language(clie
 
 
 PHONE = {"width": 390, "height": 844}
-GLOBE = ".jazzy-language-chooser:visible [aria-label=Language]"
+GLOBE = ".jazzy-language-chooser:visible [data-bs-toggle=dropdown]"
 
 
 def _open_menu(page):

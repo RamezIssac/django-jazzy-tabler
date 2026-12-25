@@ -6,7 +6,7 @@
     </a>
     <div class="dropdown-menu dropdown-menu-end">
         <span class="dropdown-header">{% trans 'Skin' %}</span>
-        <button type="button" class="dropdown-item" data-jazzy-skin-choice="">{% trans 'Stock' %}</button>
+        <button type="button" class="dropdown-item" data-jazzy-skin-choice="">{% trans 'Stock' context 'skin' %}</button>
         {% for name in jazzy_ui.skin_stylesheets %}
             <button type="button" class="dropdown-item" data-jazzy-skin-choice="{{ name }}">{{ name }}</button>
         {% endfor %}

@@ -43,7 +43,7 @@ Note: set the look in `JAZZY_UI_TWEAKS`, not `JAZZMIN_UI_TWEAKS`, because jazzy-
 | `site_icon` | `site_logo` | Static-file path of the favicon (ideally 32×32). |
 | `login_logo` | `site_logo` | Logo on the login screen. |
 | `login_logo_dark` | `login_logo` | Login logo used when dark mode is active. |
-| `welcome_sign` | `"Welcome"` | Heading text on the login screen. |
+| `welcome_sign` | `"Welcome"` | Heading text on the login screen. The default prints in the page's language. |
 | `copyright` | `""` | Footer copyright holder. |
 
 ### Top navbar

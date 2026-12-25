@@ -24,3 +24,149 @@ msgstr "داكن"
 #: templates/jazzy_tabler/includes/theme_controls.html
 msgid "Follow the system"
 msgstr "حسب النظام"
+
+#: templates/jazzy_tabler/includes/theme_controls.html
+msgid "Toggle dark mode"
+msgstr "تبديل الوضع الداكن"
+
+#: templates/jazzy_tabler/includes/skin_chooser.html
+msgid "Skin"
+msgstr "المظهر"
+
+#: templates/jazzy_tabler/includes/skin_chooser.html
+msgctxt "skin"
+msgid "Stock"
+msgstr "الافتراضي"
+
+#: templates/jazzy_tabler/includes/language_chooser.html
+msgid "Language"
+msgstr "اللغة"
+
+#: templates/jazzy_tabler/includes/horizontal_tabs.html
+#: templates/jazzy_tabler/includes/vertical_tabs.html
+#: templates/jazzy_tabler/includes/carousel.html
+#: templates/jazzy_tabler/includes/collapsible.html
+msgid "General"
+msgstr "عام"
+
+#: templates/admin/base.html
+msgid "Open user menu"
+msgstr "افتح قائمة المستخدم"
+
+#: templates/admin/base.html templates/admin/index.html
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: templates/admin/base.html
+msgid "Toggle sidebar"
+msgstr "إظهار الشريط الجانبي أو إخفاؤه"
+
+#: templates/admin/base.html
+msgid "Account"
+msgstr "الحساب"
+
+#: templates/admin/base.html
+msgid "See Profile"
+msgstr "عرض الملف الشخصي"
+
+#: templates/admin/base.html
+msgid "Copyright"
+msgstr "حقوق النشر"
+
+#: templates/admin/base.html
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+#: templates/admin/date_hierarchy.html
+msgid "Date hierarchy"
+msgstr "التسلسل الزمني"
+
+#: templates/admin/edit_inline/stacked.html
+#, python-format
+msgid "New %(name)s"
+msgstr "%(name)s جديد"
+
+#: templates/admin/index.html
+#, python-format
+msgid "%(timesince)s ago"
+msgstr "منذ %(timesince)s"
+
+#: settings.py
+msgid "Welcome"
+msgstr "مرحباً"
+
+#: templates/admin/logout.html
+msgid "You have been successfully logged out."
+msgstr "تم تسجيل خروجك بنجاح."
+
+#: templates/admin/login.html templates/registration/password_reset_form.html
+msgid "Forgot password?"
+msgstr "نسيت كلمة المرور؟"
+
+#: templates/registration/password_reset_form.html
+msgid "Enter your email address below, and we'll email instructions for setting a new one."
+msgstr "أدخل بريدك الإلكتروني أدناه وسنرسل إليك تعليمات تعيين كلمة مرور جديدة."
+
+#: templates/registration/password_reset_done.html
+msgid "Check your email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+#: templates/registration/password_reset_confirm.html
+msgid "Set new password"
+msgstr "تعيين كلمة مرور جديدة"
+
+#: templates/registration/password_reset_confirm.html
+msgid "Invalid link"
+msgstr "رابط غير صالح"
+
+#. Django 4.2 has no Arabic for this message; the text is Django 5.2's.
+#: templates/admin/auth/user/add_form.html
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "بعد إضافة مستخدم, ستكون قادراً على تعديل المزيد من إعدادات المستخدم."
+
+#. Django 5.0 and later have no Arabic for this message; the text is Django 4.2's.
+#: templates/admin/auth/user/add_form.html
+msgid "Enter a username and password."
+msgstr "أدخل اسم مستخدم وكلمة مرور."
+
+#. Django 4.2 has no Arabic plural for this message; the text is Django 6.1's.
+#: templates/admin/change_form.html templates/admin/change_list.html
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "لا توجد أخطاء لتصحيحها."
+msgstr[1] "الرجاء تصحيح الخطأ أدناه."
+msgstr[2] "الرجاء تصحيح الأخطاء أدناه."
+msgstr[3] "الرجاء تصحيح الأخطاء أدناه."
+msgstr[4] "الرجاء تصحيح الأخطاء أدناه."
+msgstr[5] "الرجاء تصحيح الأخطاء أدناه."
+
+#. Django 4.2 has no Arabic for this message; the text is Django 6.1's.
+#: templates/admin/base.html
+msgid "Error:"
+msgstr "خطأ:"
+
+#. Django 4.2 has no Arabic for this message; the text is Django 6.1's.
+#: templates/admin/widgets/related_widget_wrapper.html
+#, python-format
+msgid "View selected %(model)s"
+msgstr "استعرض %(model)s المختارة"
+
+#. Django 4.2 has no Arabic for this message; the text is Django 6.1's.
+#: templates/admin/auth/user/change_password.html
+msgid "Set password"
+msgstr "اختر كلمة مرور"
+
+#. Django 4.2 has no Arabic for this message; the text is Django 6.1's.
+#: templates/admin/auth/user/change_password.html
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "<strong>ستُفعِّل</strong> هذه العملية المصادقة المعتمدة على كلمة المرور لهذا المستخدم."
+
+#. Django 4.2 has no Arabic for this message; the text is Django 6.1's.
+#: templates/admin/auth/user/change_password.html
+msgid "Enable password-based authentication"
+msgstr "تفعيل المصادقة المعتمدة على كلمة المرور"
+
+#. Django 4.2 has no Arabic for this message; the text is Django 6.1's.
+#: templates/admin/auth/user/change_password.html
+msgid "Disable password-based authentication"
+msgstr "تعطيل المصادقة المعتمدة على كلمة المرور"

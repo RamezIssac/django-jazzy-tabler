@@ -77,7 +77,7 @@
                         <!-- Mobile toggle -->
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false"
-                                aria-label="Toggle navigation">
+                                aria-label="{% trans 'Toggle navigation' %}">
                             <span class="navbar-toggler-icon"></span>
                         </button>
 
@@ -101,7 +101,7 @@
                             {% include "jazzy_tabler/includes/theme_controls.html" %}
                             <div class="nav-item dropdown">
                                 <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown"
-                                   aria-label="Open user menu">
+                                   aria-label="{% trans 'Open user menu' %}">
                                     {% get_user_avatar request.user as avatar_url %}
                                     {% if avatar_url %}
                                         <span class="avatar avatar-sm" style="background-image: url({{ avatar_url }})"></span>
@@ -359,7 +359,7 @@
                                         <div><i class="fas fa-check me-2"></i></div>
                                         <div>{{ message|capfirst }}</div>
                                     </div>
-                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="Close"></a>
+                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></a>
                                 </div>
                             {% elif message.tags == 'error' %}
                                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -367,7 +367,7 @@
                                         <div><i class="fas fa-exclamation-circle me-2"></i></div>
                                         <div>{{ message|capfirst }}</div>
                                     </div>
-                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="Close"></a>
+                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></a>
                                 </div>
                             {% elif message.tags == 'warning' %}
                                 <div class="alert alert-warning alert-dismissible fade show" role="alert">
@@ -375,7 +375,7 @@
                                         <div><i class="fas fa-exclamation-triangle me-2"></i></div>
                                         <div>{{ message|capfirst }}</div>
                                     </div>
-                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="Close"></a>
+                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></a>
                                 </div>
                             {% elif message.tags == 'info' %}
                                 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -383,7 +383,7 @@
                                         <div><i class="fas fa-info-circle me-2"></i></div>
                                         <div>{{ message|capfirst }}</div>
                                     </div>
-                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="Close"></a>
+                                    <a class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></a>
                                 </div>
                             {% endif %}
                         {% endfor %}

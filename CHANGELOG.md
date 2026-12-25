@@ -19,6 +19,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A popup add or change form (`?_popup=1`) prints its title ("Add post") in
   the page header, as stock Django does. Breadcrumbs and page actions stay
   hidden on popups.
+- Every message the package prints has Arabic, on Django 4.2 to 6.1 and in
+  every change form layout. The package catalogue adds the theme's own words
+  (Dashboard, Account, See Profile, Copyright, All rights reserved., Language,
+  Skin, General, Date hierarchy, the password reset headings and others) and
+  copies Django's Arabic for the messages Django 4.2 or 5.x lacks. The other
+  languages keep what they have.
+- The header's "Toggle navigation" and "Open user menu" labels and the
+  message close buttons are translated. The default `welcome_sign` prints in
+  the page's language.
+- A new stacked inline row reads "New {name}" as one message ("%(name)s جديد"
+  in Arabic order). The user add form's note is Django's current "After
+  you’ve created a user, you’ll be able to edit more user options.". The skin
+  menu's "Stock" carries the context `skin`.
 
 ## [0.5.0] - 2026-12-24
 

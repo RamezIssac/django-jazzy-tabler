@@ -10,7 +10,7 @@ import pytest
 from django.contrib import admin
 from django.contrib.admin.models import LogEntry
 from django.utils import translation
-from django.utils.translation import gettext, ngettext
+from django.utils.translation import gettext, ngettext, pgettext
 from django.utils.translation.template import templatize
 
 import jazzy_tabler
@@ -22,10 +22,12 @@ PACKAGE = Path(jazzy_tabler.__file__).parent
 LITERAL = r"""u?(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")"""
 SINGULAR = re.compile(rf"\b(?:gettext|gettext_lazy|_)\(\s*({LITERAL})\s*\)")
 PLURAL = re.compile(rf"\bngettext(?:_lazy)?\(\s*({LITERAL})\s*,\s*({LITERAL})\s*,")
+CONTEXT = re.compile(rf"\bpgettext(?:_lazy)?\(\s*({LITERAL})\s*,\s*({LITERAL})\s*\)")
+LOG_ONLY = {"Could not reverse url from {instance}"}
 
 
 def package_messages():
-    """Every ``(msgid, msgid_plural)`` the package's templates and Python modules mark for translation."""
+    """Every ``(msgid, msgid_plural, context)`` the package's templates and Python modules mark for translation."""
     found = set()
     for path in sorted(PACKAGE.rglob("*")):
         if path.suffix == ".html":
@@ -34,8 +36,9 @@ def package_messages():
             source = path.read_text(encoding="utf-8")
         else:
             continue
-        found |= {(ast.literal_eval(m.group(1)), None) for m in SINGULAR.finditer(source)}
-        found |= {(ast.literal_eval(m.group(1)), ast.literal_eval(m.group(2))) for m in PLURAL.finditer(source)}
+        found |= {(ast.literal_eval(m.group(1)), None, None) for m in SINGULAR.finditer(source)}
+        found |= {(ast.literal_eval(m.group(1)), ast.literal_eval(m.group(2)), None) for m in PLURAL.finditer(source)}
+        found |= {(ast.literal_eval(m.group(2)), None, ast.literal_eval(m.group(1))) for m in CONTEXT.finditer(source)}
     return sorted(found, key=str)
 
 
@@ -90,7 +93,7 @@ def test_django_messages_are_copied_as_django_writes_them():
     by_plain = {}
     for msgid in django_msgids():
         by_plain.setdefault(typography_free(msgid), set()).add(msgid)
-    twins = {msgid: by_plain.get(typography_free(msgid), {msgid}) for msgid, _ in package_messages()}
+    twins = {msgid: by_plain.get(typography_free(msgid), {msgid}) for msgid, _, _ in package_messages()}
     assert {msgid: theirs for msgid, theirs in twins.items() if msgid not in theirs} == {}
 
 
@@ -102,3 +105,44 @@ def test_history_deleted_message_is_djangos():
         expected = gettext("Deleted {name} \u201c{object}\u201d.").format(name=gettext("comment"), object="Ann")
         assert [message["msg"] for message in action_message_to_list(entry)] == [expected]
     assert expected != "Deleted comment \u201cAnn\u201d."
+
+
+def test_every_package_message_has_arabic():
+    """Each message the package prints has Arabic, from Django's catalogue or the package's own."""
+    untranslated = []
+    with translation.override("ar"):
+        for msgid, plural, context in package_messages():
+            if plural:
+                translated = ngettext(msgid, plural, 5) != plural
+            elif context:
+                translated = pgettext(context, msgid) != msgid
+            else:
+                translated = gettext(msgid) != msgid
+            if not translated and msgid not in LOG_ONLY:
+                untranslated.append(msgid)
+    assert untranslated == []
+
+
+@pytest.mark.django_db
+def test_header_labels_are_translated(seeded, admin_client):
+    """The header's aria-labels and the message close buttons print in the page's language."""
+    response = admin_client.post(
+        "/admin/blog/category/add/",
+        {"name": "Notes", "posts-TOTAL_FORMS": 0, "posts-INITIAL_FORMS": 0},
+        HTTP_ACCEPT_LANGUAGE="ar",
+        follow=True,
+    )
+    labels = set(re.findall(r'aria-label="([^"]*)"', response.content.decode()))
+    with translation.override("ar"):
+        assert {gettext("Toggle navigation"), gettext("Open user menu"), gettext("Close")} <= labels
+    assert labels & {"Toggle navigation", "Open user menu", "Close"} == set()
+
+
+@pytest.mark.django_db
+def test_login_welcome_sign_is_translated(client):
+    """The default ``welcome_sign`` prints in the page's language."""
+    response = client.get("/admin/login/", HTTP_ACCEPT_LANGUAGE="ar")
+    with translation.override("ar"):
+        welcome = gettext("Welcome")
+    assert welcome != "Welcome"
+    assert f">{welcome}</p>" in response.content.decode()
