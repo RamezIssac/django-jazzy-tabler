@@ -3,7 +3,7 @@ from django.contrib import admin
 
 from jazzy_tabler.widgets import JazzySelect
 
-from .models import Author, Category, Comment, Post, Tag
+from .models import Author, Category, Comment, Post, Sponsorship, SponsorshipLine, Tag
 
 
 class PostInlineForm(forms.ModelForm):
@@ -69,3 +69,23 @@ class PostAdmin(admin.ModelAdmin):
     filter_horizontal = ["tags"]
     list_per_page = 10
     inlines = [CommentInline]
+
+
+class SponsorshipLineInline(admin.TabularInline):
+    """Tabular inline with decimal inputs, no delete column for saved lines and a cap on the number of lines."""
+
+    model = SponsorshipLine
+    fields = ("description", "quantity", "price")
+    extra = 1
+    max_num = 5
+    can_delete = False
+
+
+@admin.register(Sponsorship)
+class SponsorshipAdmin(admin.ModelAdmin):
+    """Several fields on one line: two selects, a select with a date and time, a decimal with a number and a checkbox."""
+
+    list_display = ("title", "sponsor", "amount", "starts_at")
+    fields = ("title", ("sponsor", "category"), ("post", "starts_at"), ("amount", "slots", "is_paid"))
+    autocomplete_fields = ["category"]
+    inlines = [SponsorshipLineInline]

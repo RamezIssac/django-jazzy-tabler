@@ -6,6 +6,7 @@ and by the test suites, so every admin view always renders meaningfully.
 
 import random
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 
 CATEGORIES = ["News", "Tutorials", "Releases", "Opinions", "Events"]
 TAGS = ["python", "django", "tabler", "css", "release", "tutorial", "community", "howto"]
@@ -28,7 +29,7 @@ def seed(create_superuser: bool = False, verbosity: int = 1) -> dict:
     from django.contrib.auth.models import Group, Permission
     from django.contrib.contenttypes.models import ContentType
 
-    from demo.blog.models import Author, Category, Comment, Post, Tag
+    from demo.blog.models import Author, Category, Comment, Post, Sponsorship, SponsorshipLine, Tag
 
     summary = {"created": False}
     if Post.objects.exists():
@@ -76,6 +77,20 @@ def seed(create_superuser: bool = False, verbosity: int = 1) -> dict:
                 text=f"Seeded comment {j + 1} on “{post.title[:32]}…”.",
             )
 
+    sponsorship = Sponsorship.objects.create(
+        title="Spring sponsorship",
+        sponsor=authors[0],
+        category=categories[0],
+        post=posts[0],
+        starts_at=base,
+        amount=Decimal("1250.00"),
+        slots=3,
+    )
+    for description, quantity, price in (("Banner", "2", "400.00"), ("Newsletter mention", "1", "450.00")):
+        SponsorshipLine.objects.create(
+            sponsorship=sponsorship, description=description, quantity=Decimal(quantity), price=Decimal(price)
+        )
+
     editors, _ = Group.objects.get_or_create(name="Editors")
     viewers, _ = Group.objects.get_or_create(name="Viewers")
     blog_permissions = Permission.objects.filter(content_type__app_label="blog")
@@ -107,7 +122,7 @@ def seed(create_superuser: bool = False, verbosity: int = 1) -> dict:
     log(posts[0], '[{"changed": {"fields": ["title", "status"]}}]')
     log(posts[0], '[{"changed": {"fields": ["body"]}}]')
     # every inventoried history page (first object per model) gets an entry
-    for obj in (categories[0], tags[0], authors[0], editors, editor):
+    for obj in (categories[0], tags[0], authors[0], sponsorship, editors, editor):
         log(obj, "Seeded change so the history view has entries.")
 
     if create_superuser and not User.objects.filter(username="admin").exists():
@@ -136,7 +151,7 @@ def reset(create_superuser: bool = False, verbosity: int = 1) -> dict:
     """Delete the blog data and the admin history, then seed again; users and groups are kept and reused."""
     from django.contrib.admin.models import LogEntry
 
-    from demo.blog.models import Author, Category, Comment, Post, Tag
+    from demo.blog.models import Author, Category, Comment, Post, Sponsorship, SponsorshipLine, Tag
 
     for model in (Comment, Post, Tag, Category, Author, LogEntry):
         model.objects.all().delete()

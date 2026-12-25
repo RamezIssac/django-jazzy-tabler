@@ -27,7 +27,7 @@ def test_demo_account_is_view_only_staff(seeded):
     user = ensure_viewer("demo", "pw")
 
     assert user.is_staff and not user.is_superuser
-    assert user.get_all_permissions() == {f"blog.view_{m}" for m in ("post", "category", "tag", "author", "comment")}
+    assert user.get_all_permissions() == {f"blog.view_{m}" for m in ("post", "category", "tag", "author", "comment", "sponsorship", "sponsorshipline")}
 
 
 @pytest.mark.django_db
