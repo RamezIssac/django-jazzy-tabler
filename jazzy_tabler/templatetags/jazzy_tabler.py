@@ -467,7 +467,7 @@ def action_message_to_list(action: LogEntry) -> List[Dict[str, Any]]:
                     messages.append(changed(gettext("Changed {fields}.").format(**sub_message["changed"])))
             elif "deleted" in sub_message:
                 sub_message["deleted"]["name"] = gettext(sub_message["deleted"]["name"])
-                messages.append(deleted(gettext("Deleted \u201c{object}\u201d.").format(**sub_message["deleted"])))
+                messages.append(deleted(gettext("Deleted {name} \u201c{object}\u201d.").format(**sub_message["deleted"])))
 
     return messages if len(messages) else [changed(gettext(action.change_message))]
 

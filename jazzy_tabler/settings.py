@@ -4,6 +4,7 @@ from typing import Any, Dict
 
 from django.conf import settings
 from django.templatetags.static import static
+from django.utils.translation import gettext_lazy
 
 from .utils import get_admin_url, get_model_meta, non_default_fields
 
@@ -27,7 +28,7 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     # Relative path to a favicon for your site (ideally 32x32 px)
     "site_icon": None,
     # Welcome text on the login screen
-    "welcome_sign": "Welcome",
+    "welcome_sign": gettext_lazy("Welcome"),
     # Copyright on the footer
     "copyright": "",
     # The model admin to search from the search bar, search bar omitted if excluded

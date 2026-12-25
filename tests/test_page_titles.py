@@ -78,6 +78,8 @@ PAGES = {
     "changelist": lambda c: c.get("/admin/blog/post/"),
     "add-form": lambda c: c.get("/admin/blog/post/add/"),
     "change-form": lambda c: c.get(f"/admin/blog/post/{_post().pk}/change/"),
+    "popup-add-form": lambda c: c.get("/admin/blog/post/add/?_popup=1"),
+    "popup-change-form": lambda c: c.get(f"/admin/blog/post/{_post().pk}/change/?_popup=1"),
     "delete-confirmation": lambda c: c.get(f"/admin/blog/post/{_post().pk}/delete/"),
     "delete-selected": lambda c: c.post(
         "/admin/blog/post/", {"action": "delete_selected", "_selected_action": [_post().pk]}
