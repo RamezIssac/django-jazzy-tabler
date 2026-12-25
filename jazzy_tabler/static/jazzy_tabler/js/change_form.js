@@ -96,6 +96,8 @@
         applySelect2();
         styleInlineDeleteLinks();
         applyExistingDeleteState();
+        // A text box opens as high as its rows (main.css reads --jazzy-rows); an added line clones the style.
+        $('textarea[rows]', main).each(function () { this.style.setProperty('--jazzy-rows', this.rows); });
     });
     // An htmx errors answer places errors into the form without a page load.
     document.addEventListener('admin-htmx:errors-placed', revealFirstError);

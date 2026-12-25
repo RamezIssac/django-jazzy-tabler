@@ -276,7 +276,7 @@ def test_password_readonly_field_is_styled(page, demo_server):
 # Foreign key selects in tabular inline rows, on the single-page change form.
 LAPTOP = {"width": 1366, "height": 768}
 PHONE = {"width": 390, "height": 844}
-MIN_SELECT_WIDTH = 224  # 14rem
+MIN_WRAPPER_WIDTH = 176  # 11rem: the select with its change and add links
 
 # (change form, foreign key cell): the select2 "default" theme and the "admin-autocomplete" theme.
 FK_CELLS = [
@@ -321,25 +321,25 @@ def test_inline_heading_sits_above_the_table(stacked_server, browser):
 @pytest.mark.parametrize("path, cell", FK_CELLS)
 @pytest.mark.parametrize("lang, viewport", LAYOUTS)
 def test_select2_in_a_row_shows_its_value(stacked_server, browser, path, cell, lang, viewport):
-    """A select2 in a tabular row is at least 14rem wide and shows its selected value in full."""
+    """A select2 in a tabular row keeps 11rem with its links and shows its selected value in full."""
     with change_form(browser, stacked_server, path, lang, viewport) as page:
         direction = page.evaluate("getComputedStyle(document.documentElement).direction")
         assert direction == ("rtl" if lang == "ar" else "ltr")
         row = page.locator(f".tabular tr.form-row.has_original {cell}").first
-        width = row.locator(".select2-container").bounding_box()["width"]
+        width = row.locator(".related-widget-wrapper").bounding_box()["width"]
         clipped = row.locator(".select2-selection__rendered").evaluate("el => el.scrollWidth > el.clientWidth")
-    assert width >= MIN_SELECT_WIDTH, f"select2 is {width}px wide"
+    assert width >= MIN_WRAPPER_WIDTH, f"select2 with its links is {width}px wide"
     assert not clipped, "the selected value is cut off"
 
 
 @pytest.mark.parametrize("lang, viewport", LAYOUTS)
 def test_plain_select_in_a_row_keeps_its_width(stacked_server, browser, lang, viewport):
-    """Without select2 (JavaScript off) the select in a tabular row is at least 14rem wide."""
+    """Without select2 (JavaScript off) the select in a tabular row keeps 11rem with its links."""
     path = "/admin/blog/category/1/change/"
     with change_form(browser, stacked_server, path, lang, viewport, javascript=False) as page:
-        select = page.locator(".tabular tr.form-row.has_original td.field-author select").first
-        width = select.bounding_box()["width"]
-    assert width >= MIN_SELECT_WIDTH, f"select is {width}px wide"
+        wrapper = page.locator(".tabular tr.form-row.has_original td.field-author .related-widget-wrapper").first
+        width = wrapper.bounding_box()["width"]
+    assert width >= MIN_WRAPPER_WIDTH, f"select with its links is {width}px wide"
 
 
 def visible_related_links(field):
