@@ -11,6 +11,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   changelist prints Django's translation. Both templates use Django's own
   `blocktranslate count` form: the note over two or more errors stayed
   English.
+- Django messages copied with a straight apostrophe, three dots or one space
+  where Django writes `’`, `…` or two spaces now match Django's catalogue and
+  print translated: "Yes, I’m sure", "Popup closing…", the empty history
+  note, the password change and password reset texts. A history entry for a
+  deleted inline prints Django's "Deleted {name} “{object}”.".
 
 ## [0.5.0] - 2026-12-24
 
