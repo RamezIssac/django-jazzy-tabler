@@ -379,6 +379,31 @@ select:not(.form-select):not([multiple]):focus {
     }
 }
 
+/* navbar_fixed "auto": main.js sets jazzy-navbar-away on <html> while the reader scrolls down. */
+@media (min-width: 992px) {
+    .jazzy-navbar-auto.jazzy-navbar-away .page-wrapper > header.navbar {
+        transform: translateY(-100%);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .jazzy-navbar-auto.jazzy-navbar-away #jazzy-sidebar {
+        transform: translateY(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .jazzy-navbar-auto .page-wrapper > header.navbar {
+        transition: transform .2s ease-in-out;
+    }
+}
+
+@media (max-width: 991.98px) and (prefers-reduced-motion: no-preference) {
+    .jazzy-navbar-auto #jazzy-sidebar {
+        transition: transform .2s ease-in-out;
+    }
+}
+
 .jazzy-footer-fixed {
     --jazzy-footer-height: 2.75rem;
 }
@@ -796,6 +821,15 @@ select:not(.form-select):not([multiple]):focus {
    ========================================================================== */
 .page-header .breadcrumb {
     margin-bottom: .375rem;
+}
+
+/* One divider for both directions: Tabler's RTL sheet mirrors "/" into a backslash. Set your own on :root. */
+:root {
+    --tblr-breadcrumb-divider: "/";
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    transform: none;
 }
 
 /* Page actions wrap below the title before they squeeze it into a sliver. */

@@ -3,9 +3,12 @@
 The markup checks run in the fast suite; the scroll checks are part of the opt-in browser pass.
 """
 
+import logging
 import re
 
 import pytest
+
+from jazzy_tabler.settings import get_ui_tweaks
 
 from .conftest import fresh_context, login, requires_screenshots
 
@@ -20,22 +23,44 @@ def _html_classes(content: str) -> set[str]:
 
 
 @pytest.mark.django_db
-def test_defaults_fix_the_top_bar_and_sidebar_but_not_the_footer(admin_client):
-    """The documented defaults: navbar_fixed and sidebar_fixed True, footer_fixed False."""
-    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+def test_defaults_fix_the_sidebar_only(admin_client, caplog):
+    """The documented defaults: sidebar_fixed True, navbar_fixed and footer_fixed False, with no warning."""
+    with caplog.at_level(logging.WARNING, logger="jazzy_tabler.settings"):
+        classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
 
-    assert "jazzy-navbar-fixed" in classes
-    assert not {"jazzy-sidebar-unfixed", "jazzy-footer-fixed"} & classes
+    assert "navbar_fixed" not in caplog.text
+    assert not {"jazzy-navbar-fixed", "jazzy-navbar-auto", "jazzy-sidebar-unfixed", "jazzy-footer-fixed"} & classes
 
 
 @pytest.mark.django_db
 def test_each_setting_toggles_its_class(admin_client, settings):
     """Every fixed-chrome setting, flipped, flips its class on <html>."""
-    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": False, "sidebar_fixed": False, "footer_fixed": True}
+    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": True, "sidebar_fixed": False, "footer_fixed": True}
     classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
 
-    assert "jazzy-navbar-fixed" not in classes
-    assert {"jazzy-sidebar-unfixed", "jazzy-footer-fixed"} <= classes
+    assert {"jazzy-navbar-fixed", "jazzy-sidebar-unfixed", "jazzy-footer-fixed"} <= classes
+    assert "jazzy-navbar-auto" not in classes
+
+
+@pytest.mark.django_db
+def test_navbar_fixed_auto_sets_both_classes(admin_client, settings):
+    """navbar_fixed "auto" keeps the fixed bar's rules and adds the class main.js hides the bar by."""
+    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": "auto"}
+    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+
+    assert {"jazzy-navbar-fixed", "jazzy-navbar-auto"} <= classes
+
+
+@pytest.mark.django_db
+def test_unknown_navbar_fixed_value_warns_and_scrolls_away(admin_client, settings, caplog):
+    """A value other than True, False or "auto" logs a warning and falls back to the default."""
+    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": "sticky"}
+    with caplog.at_level(logging.WARNING, logger="jazzy_tabler.settings"):
+        classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+
+    assert not {"jazzy-navbar-fixed", "jazzy-navbar-auto"} & classes
+    assert 'navbar_fixed must be True, False or "auto"; using False' in caplog.messages
+    assert get_ui_tweaks()["navbar_fixed"] is False
 
 
 def _open(browser, server, viewport, mode="light", lang="en"):
@@ -61,12 +86,13 @@ def _scroll_to_end(page, url):
 @pytest.mark.parametrize("mode", ["light", "dark"])
 @pytest.mark.parametrize("lang", ["en", "ar"])
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
-def test_fixed_top_bar_and_sidebar_stay_in_view(demo_server, browser, viewport, lang, mode):
-    """With the defaults the top bar, and from lg up the sidebar, stay at the top while the page scrolls."""
+def test_default_top_bar_scrolls_away_and_sidebar_stays(demo_server, browser, viewport, lang, mode):
+    """With the defaults the top bar scrolls with the page; from lg up the sidebar stays at the top."""
     context, page = _open(browser, demo_server, viewport, mode, lang)
 
-    assert _scroll_to_end(page, f"{demo_server.base_url}/admin/blog/post/") > 100
-    assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == 0
+    scrolled = _scroll_to_end(page, f"{demo_server.base_url}/admin/blog/post/")
+    assert scrolled > 100
+    assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == -scrolled
     if viewport is DESKTOP:
         assert page.evaluate("document.querySelector('#jazzy-sidebar').getBoundingClientRect().top") == 0
     context.close()
@@ -76,12 +102,12 @@ def test_fixed_top_bar_and_sidebar_stay_in_view(demo_server, browser, viewport, 
 @requires_screenshots
 @pytest.mark.parametrize("lang", ["en", "ar"])
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
-def test_unfixed_top_bar_and_sidebar_scroll_away(tweaked_server, browser, viewport, lang):
-    """navbar_fixed and sidebar_fixed False: both scroll with the page, the sidebar still spans it."""
+def test_fixed_top_bar_stays_and_unfixed_sidebar_scrolls_away(tweaked_server, browser, viewport, lang):
+    """navbar_fixed True keeps the top bar in view; sidebar_fixed False scrolls the sidebar, which still spans the page."""
     context, page = _open(browser, tweaked_server, viewport, lang=lang)
 
     scrolled = _scroll_to_end(page, f"{tweaked_server.base_url}/admin/blog/post/")
-    assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == -scrolled
+    assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == 0
     if viewport is DESKTOP:
         sidebar = page.evaluate("document.querySelector('#jazzy-sidebar').getBoundingClientRect().toJSON()")
         assert sidebar["top"] == -scrolled
@@ -109,10 +135,10 @@ def test_fixed_footer_stays_in_view_above_the_action_bar(tweaked_server, browser
 @pytest.mark.screenshots
 @requires_screenshots
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
-def test_anchor_target_lands_below_the_fixed_bar(demo_server, browser, viewport):
+def test_anchor_target_lands_below_the_fixed_bar(tweaked_server, browser, viewport):
     """A jump to an anchor stops below the fixed top bar, not under it."""
-    context, page = _open(browser, demo_server, viewport)
-    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    context, page = _open(browser, tweaked_server, viewport)
+    page.goto(f"{tweaked_server.base_url}/admin/blog/post/", wait_until="networkidle")
     page.evaluate("document.querySelector('#changelist-form').id = 'anchor-target'")
     page.evaluate("location.hash = 'anchor-target'")
     page.wait_for_timeout(100)
@@ -125,10 +151,10 @@ def test_anchor_target_lands_below_the_fixed_bar(demo_server, browser, viewport)
 
 @pytest.mark.screenshots
 @requires_screenshots
-def test_phone_menu_scrolls_inside_the_fixed_bar(demo_server, browser):
+def test_phone_menu_scrolls_inside_the_fixed_bar(tweaked_server, browser):
     """The open phone menu fits under the fixed bar and scrolls on its own."""
-    context, page = _open(browser, demo_server, {"width": 390, "height": 400})
-    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    context, page = _open(browser, tweaked_server, {"width": 390, "height": 400})
+    page.goto(f"{tweaked_server.base_url}/admin/blog/post/", wait_until="networkidle")
     page.click("#jazzy-sidebar .navbar-toggler")
     page.wait_for_selector("#sidebar-menu.show")
     page.wait_for_timeout(400)
@@ -144,10 +170,10 @@ def test_phone_menu_scrolls_inside_the_fixed_bar(demo_server, browser):
 
 @pytest.mark.screenshots
 @requires_screenshots
-def test_changelist_table_still_scrolls_sideways_under_the_fixed_bar(demo_server, browser):
+def test_changelist_table_still_scrolls_sideways_under_the_fixed_bar(tweaked_server, browser):
     """The changelist's own horizontal scroller keeps working on a phone."""
-    context, page = _open(browser, demo_server, PHONE)
-    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    context, page = _open(browser, tweaked_server, PHONE)
+    page.goto(f"{tweaked_server.base_url}/admin/blog/post/", wait_until="networkidle")
 
     scroller = "document.querySelector('#changelist-form .table-responsive')"
     assert page.evaluate(f"{scroller}.scrollWidth > {scroller}.clientWidth")
@@ -159,10 +185,10 @@ def test_changelist_table_still_scrolls_sideways_under_the_fixed_bar(demo_server
 
 @pytest.mark.screenshots
 @requires_screenshots
-def test_language_menu_keeps_its_own_height_cap_in_the_fixed_bar(demo_server, browser):
+def test_language_menu_keeps_its_own_height_cap_in_the_fixed_bar(tweaked_server, browser):
     """The fixed bar's dropdown cap yields to the language chooser's 60vh rule."""
-    context, page = _open(browser, demo_server, DESKTOP)
-    page.goto(f"{demo_server.base_url}/admin/", wait_until="networkidle")
+    context, page = _open(browser, tweaked_server, DESKTOP)
+    page.goto(f"{tweaked_server.base_url}/admin/", wait_until="networkidle")
     page.evaluate(
         "document.querySelector('header.navbar .navbar-nav.order-md-last').insertAdjacentHTML('afterbegin',"
         " '<div class=\"nav-item dropdown jazzy-language-chooser\"><div class=\"dropdown-menu\" id=\"probe\"></div></div>')"

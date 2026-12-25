@@ -132,7 +132,7 @@ Default `icons`:
 | Key | Default | Allowed values |
 |---|---|---|
 | `navbar` | `"light"` | `"light"` / `"dark"` — top navbar style. |
-| `navbar_fixed` | `True` | bool: the top bar stays at the top of the screen while the page scrolls. On phones that is the bar with the menu button. |
+| `navbar_fixed` | `False` | `False`: the top bar scrolls away with the page. `True`: it stays at the top of the screen. `"auto"`: see [Top bar modes](#top-bar-modes). On phones the top bar is the one with the menu button. Another value logs a warning and counts as `False`. |
 | `sidebar` | `"dark"` | `"light"` / `"dark"` — sidebar style. |
 | `sidebar_fixed` | `True` | bool: from 992px wide the sidebar stays in place while the page scrolls; `False` scrolls it with the page. Narrower screens show the sidebar as a menu under the top bar. |
 | `footer_fixed` | `False` | bool: the footer stays at the bottom of the screen, and the change form's action bar sits above it. |
@@ -155,6 +155,31 @@ Default `button_classes`:
     "success": "btn-success",
 }
 ```
+
+### Top bar modes
+
+| `navbar_fixed` | Desktop and phone |
+|---|---|
+| `False` (default) | The bar scrolls away with the page. A phone user finds the menu button at the start of the page. |
+| `True` | The bar stays at the top of the screen. Anchor jumps stop below it. |
+| `"auto"` | For a site with its navigation in the top bar. The bar hides while the reader scrolls down and returns on scroll up, at the top of the page, when the mouse reaches the upper 24px of the window and when keyboard focus enters it. It stays while one of its menus is open or the mouse is on it. The content keeps its place; with `prefers-reduced-motion` the bar moves without sliding. |
+
+In `"auto"` mode `<html>` carries `jazzy-navbar-auto`, and `jazzy-navbar-away` while the bar is hidden: a skin's
+own rules can follow the bar with `.jazzy-navbar-away`. The script reads `jazzy-navbar-auto` at every scroll, so a
+skin may add or remove that class at run time, for example from a per-user choice.
+
+### Breadcrumb divider
+
+The sign between breadcrumbs is `/` in both directions, set by `--tblr-breadcrumb-divider` on `:root` in
+`main.css`. Set your own in `custom_css`:
+
+```css
+:root { --tblr-breadcrumb-divider: "›"; }
+[dir="rtl"] { --tblr-breadcrumb-divider: "‹"; }
+```
+
+Note: give right-to-left pages their own sign for an arrow, not the left-to-right one, because the theme does not
+mirror the divider.
 
 ### Skins
 
@@ -227,7 +252,7 @@ JAZZY_SETTINGS = {
 JAZZY_UI_TWEAKS = {
     "navbar": "light",
     "sidebar": "dark",
-    "navbar_fixed": True,
+    "navbar_fixed": "auto",
     "sidebar_fixed": True,
     "default_theme_mode": "auto",
     "theme_chooser": True,
