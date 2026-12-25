@@ -64,12 +64,19 @@ def _close(context, page):
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("viewport", VIEWPORTS)
 def test_controls_on_a_shared_line_are_at_least_120px(demo_server, browser, viewport, lang):
-    """No select, select2 or input of a multi-field line is narrower than 120px, and the page does not scroll sideways."""
+    """No control of a multi-field line is narrower than 120px or wider than its box; the page does not scroll sideways."""
     context, page = _open(browser, demo_server, viewport, lang)
 
     widths = page.evaluate(CONTROL_WIDTHS)
     assert len(widths) >= 6
     assert [w for w in widths if w[1] < MIN_CONTROL] == []
+    overflow = page.evaluate(
+        """() => [...document.querySelectorAll('.jazzy-field-line > .fieldBox')].filter(b => b.offsetParent !== null)
+          .filter(b => [...b.children].some(c => { const r = c.getBoundingClientRect(), o = b.getBoundingClientRect();
+                                                   return r.left < o.left - 1 || r.right > o.right + 1; }))
+          .map(b => b.className)"""
+    )
+    assert overflow == []
     assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
     _close(context, page)
 
