@@ -151,6 +151,7 @@
     function initAutoNavbar() {
         var root = document.documentElement;
         var wide = window.matchMedia('(min-width: 992px)');
+        var hovers = window.matchMedia('(hover: hover)');
         var EDGE = 24, STEP = 8;
         var lastY = window.scrollY, seenY = lastY, ticking = false, height = null;
 
@@ -166,10 +167,10 @@
             root.classList.toggle('jazzy-navbar-away', away);
         }
 
-        // The bar stays while the mouse is on it, the keyboard is in it or one of its menus is open.
+        // The bar stays while the mouse is on it, the keyboard is in it or one of its menus is open (a tap leaves :hover set).
         function held(el) {
             var menus = wide.matches ? '.dropdown-menu.show' : '.navbar-nav.flex-row .dropdown-menu.show, #sidebar-menu.show, #sidebar-menu.collapsing';
-            return el.matches(':hover') || !!el.querySelector(':focus-visible, ' + menus);
+            return (hovers.matches && el.matches(':hover')) || !!el.querySelector(':focus-visible, ' + menus);
         }
 
         function update() {

@@ -823,12 +823,13 @@ select:not(.form-select):not([multiple]):focus {
     margin-bottom: .375rem;
 }
 
-/* One divider for both directions: Tabler's RTL sheet mirrors "/" into a backslash. Set your own on :root. */
+/* One divider for both directions: Tabler's RTL sheet mirrors "/" into a backslash. Set your own on :root.
+   Tabler's .breadcrumb-arrows keeps the mirror: its arrow points the reading way. */
 :root {
     --tblr-breadcrumb-divider: "/";
 }
 
-.breadcrumb-item + .breadcrumb-item::before {
+.breadcrumb:not(.breadcrumb-arrows) > .breadcrumb-item + .breadcrumb-item::before {
     transform: none;
 }
 

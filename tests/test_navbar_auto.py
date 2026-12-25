@@ -62,7 +62,9 @@ def test_bar_hides_on_scroll_down_and_returns_on_scroll_up(auto_server, browser,
     _goto(page, f"{auto_server.base_url}/admin/blog/post/")
     content_top = page.evaluate(CONTENT_TOP)
 
-    _wheel(page, 600, viewport)
+    _wheel(page, 40, viewport)
+    assert not page.evaluate(AWAY)
+    _wheel(page, 560, viewport)
     assert page.evaluate(AWAY)
     assert _bar_rect(page)["bottom"] <= 0
     assert page.evaluate(CONTENT_TOP) == content_top
@@ -185,4 +187,34 @@ def test_page_move_brings_the_bar_back(auto_server, browser):
 
     page.evaluate("document.getElementById('content-start').dispatchEvent(new CustomEvent('htmx:load', {bubbles: true}))")
     assert not page.evaluate(AWAY)
+    _close(context, page)
+
+
+def test_touch_phone_menu_holds_the_bar_until_it_shuts(auto_server, browser):
+    """On a touch phone the open menu holds the bar; once a tap shuts it, the next scroll down hides the bar."""
+    context = browser.new_context(viewport=PHONE, has_touch=True, is_mobile=True)
+    context.add_init_script("localStorage.setItem('jazzy-theme-mode', 'light');")
+    page = context.new_page()
+    page.errors = []
+    page.on("pageerror", lambda exc: page.errors.append(str(exc)))
+    login(page, auto_server.base_url)
+    _goto(page, f"{auto_server.base_url}/admin/blog/post/")
+
+    def scroll(dy):
+        page.evaluate(f"window.scrollBy(0, {dy})")
+        page.wait_for_timeout(400)
+
+    scroll(300)
+    scroll(-100)
+    assert not page.evaluate(AWAY)
+    page.tap("#jazzy-sidebar .navbar-toggler")
+    page.wait_for_selector("#sidebar-menu.show")
+    page.wait_for_timeout(400)
+    scroll(200)
+    assert not page.evaluate(AWAY)
+
+    page.tap("#jazzy-sidebar .navbar-toggler")
+    page.wait_for_function("!document.querySelector('#sidebar-menu').matches('.show, .collapsing')")
+    scroll(200)
+    assert page.evaluate(AWAY)
     _close(context, page)
