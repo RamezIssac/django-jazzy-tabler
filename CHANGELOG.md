@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The "Please correct the errors below." note of the change form and the
+  changelist prints Django's translation. Both templates use Django's own
+  `blocktranslate count` form: the note over two or more errors stayed
+  English.
+
 ## [0.5.0] - 2026-12-24
 
 ### Changed
