@@ -17,7 +17,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/index.png",
-    "bytes": 57616
+    "bytes": 62181
   },
   {
     "mode": "light",
@@ -27,7 +27,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change.png",
-    "bytes": 58960
+    "bytes": 60360
   },
   {
     "mode": "light",
@@ -37,7 +37,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change-done.png",
-    "bytes": 40860
+    "bytes": 40863
   },
   {
     "mode": "light",
@@ -105,7 +105,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-add.png",
-    "bytes": 119905
+    "bytes": 119970
   },
   {
     "mode": "light",
@@ -115,7 +115,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-change.png",
-    "bytes": 151974
+    "bytes": 152084
   },
   {
     "mode": "light",
@@ -125,7 +125,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-changelist.png",
-    "bytes": 65736
+    "bytes": 65739
   },
   {
     "mode": "light",
@@ -135,7 +135,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-add.png",
-    "bytes": 82559
+    "bytes": 83087
   },
   {
     "mode": "light",
@@ -155,7 +155,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-blog.png",
-    "bytes": 49742
+    "bytes": 53235
   },
   {
     "mode": "light",
@@ -165,7 +165,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-changelist.png",
-    "bytes": 64682
+    "bytes": 66705
   },
   {
     "mode": "light",
@@ -175,7 +175,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-add.png",
-    "bytes": 50729
+    "bytes": 52409
   },
   {
     "mode": "light",
@@ -185,7 +185,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-change.png",
-    "bytes": 55447
+    "bytes": 57467
   },
   {
     "mode": "light",
@@ -195,7 +195,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist.png",
-    "bytes": 158131
+    "bytes": 159999
   },
   {
     "mode": "light",
@@ -205,7 +205,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-search.png",
-    "bytes": 158630
+    "bytes": 160501
   },
   {
     "mode": "light",
@@ -215,7 +215,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-page2.png",
-    "bytes": 155590
+    "bytes": 157551
   },
   {
     "mode": "light",
@@ -225,7 +225,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-date-hierarchy.png",
-    "bytes": 168756
+    "bytes": 170633
   },
   {
     "mode": "light",
@@ -235,7 +235,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add.png",
-    "bytes": 69972
+    "bytes": 71838
   },
   {
     "mode": "light",
@@ -245,7 +245,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-change.png",
-    "bytes": 90229
+    "bytes": 92151
   },
   {
     "mode": "light",
@@ -265,7 +265,57 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 65682
+    "bytes": 66089
+  },
+  {
+    "mode": "light",
+    "slug": "blog-sponsorship-changelist",
+    "url": "/admin/blog/sponsorship/",
+    "name": "blog.sponsorship changelist",
+    "console_errors": [],
+    "status": 200,
+    "file": "proofs/develop/light/blog-sponsorship-changelist.png",
+    "bytes": 62458
+  },
+  {
+    "mode": "light",
+    "slug": "blog-sponsorship-add",
+    "url": "/admin/blog/sponsorship/add/",
+    "name": "blog.sponsorship add",
+    "console_errors": [],
+    "status": 200,
+    "file": "proofs/develop/light/blog-sponsorship-add.png",
+    "bytes": 71865
+  },
+  {
+    "mode": "light",
+    "slug": "blog-sponsorship-change",
+    "url": "/admin/blog/sponsorship/1/change/",
+    "name": "blog.sponsorship change",
+    "console_errors": [],
+    "status": 200,
+    "file": "proofs/develop/light/blog-sponsorship-change.png",
+    "bytes": 83446
+  },
+  {
+    "mode": "light",
+    "slug": "blog-sponsorship-delete",
+    "url": "/admin/blog/sponsorship/1/delete/",
+    "name": "blog.sponsorship delete",
+    "console_errors": [],
+    "status": 200,
+    "file": "proofs/develop/light/blog-sponsorship-delete.png",
+    "bytes": 67957
+  },
+  {
+    "mode": "light",
+    "slug": "blog-sponsorship-history",
+    "url": "/admin/blog/sponsorship/1/history/",
+    "name": "blog.sponsorship history",
+    "console_errors": [],
+    "status": 200,
+    "file": "proofs/develop/light/blog-sponsorship-history.png",
+    "bytes": 50228
   },
   {
     "mode": "light",
@@ -275,7 +325,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 65065
+    "bytes": 66971
   },
   {
     "mode": "light",
@@ -285,7 +335,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-author-open.png",
-    "bytes": 70756
+    "bytes": 72558
   },
   {
     "mode": "light",
@@ -305,7 +355,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 113772
+    "bytes": 116274
   },
   {
     "mode": "light",
@@ -315,7 +365,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-change-stacked.png",
-    "bytes": 171826
+    "bytes": 173598
   },
   {
     "mode": "dark",
@@ -325,7 +375,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/dark/index.png",
-    "bytes": 58343
+    "bytes": 63039
   },
   {
     "mode": "dark",
@@ -335,7 +385,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/dark/blog-post-changelist.png",
-    "bytes": 159212
+    "bytes": 161114
   },
   {
     "mode": "dark",
@@ -345,6 +395,6 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/dark/blog-post-change.png",
-    "bytes": 90972
+    "bytes": 92938
   }
 ]
