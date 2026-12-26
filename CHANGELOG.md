@@ -19,6 +19,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A popup add or change form (`?_popup=1`) prints its title ("Add post") in
   the page header, as stock Django does. Breadcrumbs and page actions stay
   hidden on popups.
+- Tabular inline lines fit their box from 1366px with a usual set of columns,
+  and scroll inside it below that. A select takes the free room down to 11rem
+  with its links, a number field is 6.5rem, a text field at least 8rem, and
+  number, checkbox and date cells keep their content's width. A line's date
+  and time stand on two rows; their labels stay for screen readers. A line's
+  select was at least 14rem plus the width of its value.
+- A text box opens as high as its widget's `rows`, grows while typing up to
+  20 lines (`field-sizing: content`), then scrolls, and resizes vertically. A
+  text box in a change form was at least 8rem high whatever its `rows`.
+- The changelist's date hierarchy links and its pagination wrap inside their
+  column on a phone.
+- `{% block after_related_objects %}` renders inside the change form's card,
+  under the last inline, in every `changeform_format`. It rendered outside the
+  card.
 - Every message the package prints has Arabic, on Django 4.2 to 6.1 and in
   every change form layout. The package catalogue adds the theme's own words
   (Dashboard, Account, See Profile, Copyright, All rights reserved., Language,

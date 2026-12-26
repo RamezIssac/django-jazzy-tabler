@@ -1,0 +1,5 @@
+{% extends "admin/change_form.html" %}
+{# A line under the inlines, as a site puts totals under a document's lines. #}
+{% block after_related_objects %}
+    {% if original %}<p class="text-secondary mt-3 mb-0" id="author-post-count">Posts by this author: {{ original.posts.count }}</p>{% endif %}
+{% endblock %}

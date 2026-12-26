@@ -31,10 +31,22 @@ class AuthoredPostInline(admin.TabularInline):
     extra = 1
 
 
+class CommentInlineForm(forms.ModelForm):
+    """A comment's text box two rows high."""
+
+    class Meta:
+        """The text field's widget with rows=2."""
+
+        model = Comment
+        fields = "__all__"
+        widgets = {"text": admin.widgets.AdminTextareaWidget(attrs={"rows": 2})}
+
+
 class CommentInline(admin.StackedInline):
     """Stacked inline: exercises the stacked inline template."""
 
     model = Comment
+    form = CommentInlineForm
     fields = ("author_name", "text")
     extra = 1
 
