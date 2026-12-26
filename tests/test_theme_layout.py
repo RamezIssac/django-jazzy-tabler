@@ -159,6 +159,28 @@ def test_page_title_groups_with_content(page, demo_server):
     )
 
 
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_breadcrumb_divider_is_a_slash_in_both_directions(demo_server, browser, lang):
+    """The divider reads "/" unmirrored under Tabler's right-to-left sheet, a site's :root value wins, arrows keep the mirror."""
+    context = fresh_context(browser, demo_server.base_url, "light")
+    host = demo_server.base_url.split("//")[1].split(":")[0]
+    context.add_cookies([{"name": "django_language", "value": lang, "domain": host, "path": "/"}])
+    page = context.new_page()
+    login(page, demo_server.base_url)
+    page.goto(f"{demo_server.base_url}/admin/blog/post/", wait_until="networkidle")
+    divider = "getComputedStyle(document.querySelector('.breadcrumb-item + .breadcrumb-item'), '::before')"
+
+    assert page.evaluate("document.documentElement.dir") == ("rtl" if lang == "ar" else "")
+    assert page.evaluate(f"{divider}.content") == '"/"'
+    assert page.evaluate(f"{divider}.transform") == "none"
+    page.add_style_tag(content=':root { --tblr-breadcrumb-divider: "›"; }')
+    assert page.evaluate(f"{divider}.content") == '"›"'
+    page.evaluate("document.querySelector('.page-header .breadcrumb').classList.add('breadcrumb-arrows')")
+    mirrored = "matrix(-1, 0, 0, 1, 0, 0)" if lang == "ar" else "none"
+    assert page.evaluate(f"{divider}.transform") == mirrored
+    context.close()
+
+
 def test_long_page_action_wraps_below_title_on_phone(demo_server, browser):
     """A wide Add button on a phone moves below the title, not over it (issue #17)."""
     context = fresh_context(browser, demo_server.base_url, "light")

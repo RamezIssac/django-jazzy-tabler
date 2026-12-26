@@ -93,8 +93,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
 DEFAULT_UI_TWEAKS: Dict[str, Any] = {
     # Navbar style: "light" or "dark"
     "navbar": "light",
-    # Make the top navbar sticky
-    "navbar_fixed": True,
+    # Top bar: False scrolls away, True stays, "auto" hides on scroll down and returns on scroll up
+    "navbar_fixed": False,
     # Sidebar style: "light" or "dark"
     "sidebar": "dark",
     # Make the sidebar sticky
@@ -203,6 +203,11 @@ def get_ui_tweaks() -> Dict[str, Any]:
         logger.warning("default_theme_mode must be light, dark, or auto; using light")
         default_theme_mode = "light"
 
+    navbar_fixed = raw_tweaks.get("navbar_fixed")
+    if navbar_fixed not in (True, False, "auto"):
+        logger.warning('navbar_fixed must be True, False or "auto"; using False')
+        navbar_fixed = False
+
     skin = raw_tweaks.get("skin")
     if skin and skin not in SKINS:
         logger.warning("skin must be one of %s; using the stock theme", ", ".join(SKINS))
@@ -217,7 +222,7 @@ def get_ui_tweaks() -> Dict[str, Any]:
     ret = {
         "raw": raw_tweaks,
         "default_theme_mode": default_theme_mode,
-        "navbar_fixed": raw_tweaks.get("navbar_fixed", True),
+        "navbar_fixed": navbar_fixed,
         "navbar_data_theme": navbar_data_theme,
         "sidebar_fixed": raw_tweaks.get("sidebar_fixed", True),
         "sidebar_data_theme": sidebar_data_theme,

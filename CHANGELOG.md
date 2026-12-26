@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+What a site sees after the upgrade with no setting changed.
+
+- `navbar_fixed` defaults to `False`: the top bar scrolls away with the page,
+  on desktop and on phones. On phones the menu button is at the start of the
+  page. To keep the bar at the top of the screen as before, set
+  `"navbar_fixed": True` in `JAZZY_UI_TWEAKS`.
+- Breadcrumbs read "/" between items in every language. Tabler's
+  right-to-left sheet mirrored the sign into a backslash on Arabic pages. The
+  sign is `--tblr-breadcrumb-divider` on `:root`, and a site can set its own.
+
+### Added
+
+- `navbar_fixed: "auto"`, for a site with its navigation in the top bar: the
+  bar hides while the reader scrolls down and returns on scroll up, at the top
+  of the page, when the mouse reaches the upper edge of the window and when
+  keyboard focus enters it. It stays while one of its menus is open or the
+  mouse is on it. The content does not move, and with
+  `prefers-reduced-motion` the bar moves without sliding. On phones a scroll
+  up brings it back.
+
 ### Fixed
 
 - The "Please correct the errors below." note of the change form and the

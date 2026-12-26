@@ -144,6 +144,72 @@
         });
     }
 
+    var autoNavbar = initAutoNavbar();
+
+    /** navbar_fixed "auto": the bar leaves on scroll down; scroll up, the top of the page, the mouse at the upper
+        edge and keyboard focus bring it back. Returns show(), for an htmx page move. */
+    function initAutoNavbar() {
+        var root = document.documentElement;
+        var wide = window.matchMedia('(min-width: 992px)');
+        var hovers = window.matchMedia('(hover: hover)');
+        var EDGE = 24, STEP = 8;
+        var lastY = window.scrollY, seenY = lastY, ticking = false, height = null;
+
+        function bar() {
+            return wide.matches ? document.querySelector('.page-wrapper > header.navbar') : document.getElementById('jazzy-sidebar');
+        }
+
+        function on() {
+            return root.classList.contains('jazzy-navbar-auto');
+        }
+
+        function setAway(away) {
+            root.classList.toggle('jazzy-navbar-away', away);
+        }
+
+        // The bar stays while the mouse is on it, the keyboard is in it or one of its menus is open (a tap leaves :hover set).
+        function held(el) {
+            var menus = wide.matches ? '.dropdown-menu.show' : '.navbar-nav.flex-row .dropdown-menu.show, #sidebar-menu.show, #sidebar-menu.collapsing';
+            return (hovers.matches && el.matches(':hover')) || !!el.querySelector(':focus-visible, ' + menus);
+        }
+
+        function update() {
+            ticking = false;
+            var el = bar(), y = window.scrollY;
+            if (!el) return;
+            if (height === null) height = el.offsetHeight;
+            var delta = y - lastY;
+            if (y <= height || delta < -STEP) setAway(false);
+            else if (delta > STEP) setAway(!held(el));
+            else return;
+            lastY = y;
+        }
+
+        function show() {
+            setAway(false);
+            lastY = window.scrollY;
+        }
+
+        wide.addEventListener('change', function () { height = null; show(); });
+        window.addEventListener('scroll', function () {
+            seenY = window.scrollY;
+            if (ticking || !on()) return;
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }, { passive: true });
+        document.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'mouse' && e.clientY <= EDGE && on()) show();
+        }, { passive: true });
+        document.addEventListener('focusin', function (e) {
+            var el = bar();
+            if (!el || !el.contains(e.target)) return;
+            // The browser scrolls to reveal focus in the hidden bar: put the page back where the reader left it.
+            if (root.classList.contains('jazzy-navbar-away')) window.scrollTo({ top: seenY, behavior: 'instant' });
+            show();
+        });
+        return show;
+    }
+
     // A link that acts as a button opens on Space as a button does; the browser only gives links Enter.
     $(document).on('keydown', 'a[role="button"], a[data-bs-toggle]', function (e) {
         if (e.key === ' ') {
@@ -172,6 +238,7 @@
         var phoneMenu = document.getElementById('sidebar-menu');
         if (phoneMenu) tabler.Collapse.getOrCreateInstance(phoneMenu, { toggle: false }).hide();
         setActiveLinks();
+        autoNavbar();
     });
 
     window.jazzyInitRegion(function (main) {
