@@ -97,6 +97,25 @@ def test_each_label_stays_with_its_field(demo_server, browser, viewport, lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
+def test_phone_labels_sit_on_their_fields_alike(demo_server, browser, lang):
+    """At 390 no label box overlaps a control of a multi-field line, and every label sits as far above its field."""
+    context, page = _open(browser, demo_server, PHONE, lang)
+
+    fields = page.evaluate(FIELD_BOXES)
+    assert len(fields) == 7  # noqa: PLR2004
+    overlaps = [
+        (f["name"], g["name"])
+        for f in fields
+        for g in fields
+        if f["label"]["bottom"] > g["control"]["top"] and f["label"]["top"] < g["control"]["bottom"]
+    ]
+    assert overlaps == []
+    distances = [f["control"]["top"] - f["label"]["bottom"] for f in fields]
+    assert max(distances) - min(distances) < 1, [(f["name"], d) for f, d in zip(fields, distances)]
+    _close(context, page)
+
+
+@pytest.mark.parametrize("lang", LANGS)
 def test_fields_of_a_line_fill_the_row(demo_server, browser, lang):
     """At 1440 the boxes of a line reach the end of the row: each takes a share of it, not its content's width."""
     context, page = _open(browser, demo_server, DESKTOP, lang)

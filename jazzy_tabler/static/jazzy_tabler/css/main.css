@@ -1402,10 +1402,16 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
         padding-bottom: .375rem;
     }
 
+    /* In a column box the basis is a height: a label takes its own, every label sits on its field alike. */
+    .change-form .jazzy-field-line .col-form-label {
+        flex: none;
+    }
+
     .change-form .jazzy-field-line > .fieldBox {
         flex-basis: 100%;
         flex-direction: column;
         align-items: stretch;
+        gap: 0;
     }
 
     .change-form .jazzy-field-control {
@@ -1414,6 +1420,7 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
 
     .change-form .form-group .jazzy-field-control > input[type="checkbox"] {
         margin-top: 0;
+        vertical-align: top;
     }
 
     .change-form #content-main > form > .card > .row > [class*="col-"] > .card > .card-body,
