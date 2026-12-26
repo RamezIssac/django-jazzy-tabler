@@ -37,7 +37,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change-done.png",
-    "bytes": 40863
+    "bytes": 40860
   },
   {
     "mode": "light",
@@ -115,7 +115,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-change.png",
-    "bytes": 152077
+    "bytes": 152084
   },
   {
     "mode": "light",
@@ -125,7 +125,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-changelist.png",
-    "bytes": 65739
+    "bytes": 65736
   },
   {
     "mode": "light",
@@ -225,7 +225,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-date-hierarchy.png",
-    "bytes": 170631
+    "bytes": 170633
   },
   {
     "mode": "light",
@@ -265,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 65632
+    "bytes": 65475
   },
   {
     "mode": "light",
@@ -275,7 +275,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-changelist.png",
-    "bytes": 62455
+    "bytes": 62458
   },
   {
     "mode": "light",
@@ -285,7 +285,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-add.png",
-    "bytes": 71865
+    "bytes": 71867
   },
   {
     "mode": "light",
@@ -315,7 +315,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-history.png",
-    "bytes": 50087
+    "bytes": 50043
   },
   {
     "mode": "light",
@@ -325,7 +325,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 66971
+    "bytes": 66974
   },
   {
     "mode": "light",
@@ -335,7 +335,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-author-open.png",
-    "bytes": 72502
+    "bytes": 72558
   },
   {
     "mode": "light",
