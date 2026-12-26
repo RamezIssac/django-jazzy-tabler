@@ -60,3 +60,31 @@ class Comment(models.Model):
 
     def __str__(self) -> str:
         return f"Comment by {self.author_name}"
+
+
+class Sponsorship(models.Model):
+    """A sponsor's deal: the change form puts several fields on one line, the lines sit in a tabular inline."""
+
+    title = models.CharField(max_length=200)
+    sponsor = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="sponsorships")
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
+    post = models.ForeignKey(Post, on_delete=models.SET_NULL, null=True, blank=True)
+    starts_at = models.DateTimeField(null=True, blank=True)
+    amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    slots = models.PositiveIntegerField(default=1)
+    is_paid = models.BooleanField(default=False)
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class SponsorshipLine(models.Model):
+    """One line of a sponsorship: a description, a quantity and a price."""
+
+    sponsorship = models.ForeignKey(Sponsorship, on_delete=models.CASCADE, related_name="lines")
+    description = models.CharField(max_length=200)
+    quantity = models.DecimalField(max_digits=8, decimal_places=2, default=1)
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
+    def __str__(self) -> str:
+        return self.description

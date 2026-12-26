@@ -75,6 +75,7 @@ JAZZY_SETTINGS = {
         "blog.tag": "fas fa-tags",
         "blog.author": "fas fa-user-edit",
         "blog.comment": "fas fa-comments",
+        "blog.sponsorship": "fas fa-handshake",
     },
     "topmenu_links": [
         {"name": "404 Preview", "url": "preview_404", "icon": "fas fa-exclamation-triangle"},
