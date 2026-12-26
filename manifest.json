@@ -105,7 +105,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-add.png",
-    "bytes": 119970
+    "bytes": 119965
   },
   {
     "mode": "light",
@@ -165,7 +165,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-changelist.png",
-    "bytes": 66705
+    "bytes": 66703
   },
   {
     "mode": "light",
@@ -235,7 +235,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add.png",
-    "bytes": 71838
+    "bytes": 71840
   },
   {
     "mode": "light",
@@ -265,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 66089
+    "bytes": 65730
   },
   {
     "mode": "light",
@@ -295,7 +295,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-change.png",
-    "bytes": 83446
+    "bytes": 83443
   },
   {
     "mode": "light",
@@ -315,7 +315,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-history.png",
-    "bytes": 50228
+    "bytes": 50120
   },
   {
     "mode": "light",
@@ -325,7 +325,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 66971
+    "bytes": 66974
   },
   {
     "mode": "light",
@@ -335,7 +335,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-author-open.png",
-    "bytes": 72558
+    "bytes": 72548
   },
   {
     "mode": "light",
@@ -355,7 +355,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 116274
+    "bytes": 115000
   },
   {
     "mode": "light",
@@ -365,7 +365,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-change-stacked.png",
-    "bytes": 173598
+    "bytes": 169483
   },
   {
     "mode": "dark",
