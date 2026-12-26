@@ -105,7 +105,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-add.png",
-    "bytes": 119965
+    "bytes": 119970
   },
   {
     "mode": "light",
@@ -115,7 +115,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-group-change.png",
-    "bytes": 152084
+    "bytes": 152077
   },
   {
     "mode": "light",
@@ -165,7 +165,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-category-changelist.png",
-    "bytes": 66703
+    "bytes": 66705
   },
   {
     "mode": "light",
@@ -225,7 +225,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-changelist-date-hierarchy.png",
-    "bytes": 170633
+    "bytes": 170631
   },
   {
     "mode": "light",
@@ -265,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 65730
+    "bytes": 65632
   },
   {
     "mode": "light",
@@ -275,7 +275,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-changelist.png",
-    "bytes": 62458
+    "bytes": 62455
   },
   {
     "mode": "light",
@@ -295,7 +295,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-change.png",
-    "bytes": 83443
+    "bytes": 83446
   },
   {
     "mode": "light",
@@ -315,7 +315,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-history.png",
-    "bytes": 50120
+    "bytes": 50087
   },
   {
     "mode": "light",
@@ -325,7 +325,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 66974
+    "bytes": 66971
   },
   {
     "mode": "light",
@@ -335,7 +335,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-author-open.png",
-    "bytes": 72548
+    "bytes": 72502
   },
   {
     "mode": "light",
@@ -355,7 +355,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-add-stacked.png",
-    "bytes": 115000
+    "bytes": 114982
   },
   {
     "mode": "light",
