@@ -70,9 +70,10 @@ What a site sees after the upgrade with no setting changed.
   menu's "Stock" carries the context `skin`.
 - Several fields on one line (`fields = (("client", "agent"),)`): each label
   and its field form one box (`.fieldBox` in `.jazzy-field-line`), the boxes
-  share the line and wrap as a whole, and below 576px each label sits above
-  its field. No select, Select2 or input on such a line is narrower than
-  120px; a Select2 next to the related links keeps 120px too. A date with
+  share the line and wrap as a whole, and below 576px each label sits right
+  above its field, at the same distance for every field. No select, Select2
+  or input on such a line is narrower than 120px; a Select2 next to the
+  related links keeps 120px too. A date with
   its time stays on one line where the line has room, and wraps only after
   the date's "Today" link.
 - An input without a class (Django's `DecimalField` and `FloatField` with
