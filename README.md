@@ -92,6 +92,15 @@ Use Tabler navbar markup, e.g. `<div class="nav-item d-none d-md-flex me-3"><a c
 spacing utilities like `me-3` are RTL-safe. See the comments in
 `jazzy_tabler/templates/jazzy_tabler/includes/navbar_extra.html`.
 
+## Extending the side menu and the page title
+
+`admin/base.html` has two empty blocks for a site's own `admin/base_site.html`:
+
+- `{% block sidebar_menu_start %}`: the first entries of the side menu, above Dashboard. Use the menu's own
+  markup, `<li class="nav-item">` or `<li class="nav-item dropdown">` with a `.dropdown-menu`.
+- `{% block page_title_after %}`: beside the page title, after its `<h2>` and outside it, on every page with a
+  title. A page template that replaces `{% block content_title %}` keeps it.
+
 ## Extending the login form
 
 `admin/login.html` has an empty `{% block login_extra %}` above the submit button, for hints or a captcha
