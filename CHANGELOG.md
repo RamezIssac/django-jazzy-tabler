@@ -19,6 +19,10 @@ What a site sees after the upgrade with no setting changed.
 
 ### Added
 
+- Two empty blocks in `admin/base.html` for a site's own `admin/base_site.html`:
+  `sidebar_menu_start`, the first entries of the side menu above Dashboard, and
+  `page_title_after`, beside the page title outside its heading. A page template
+  that replaces `content_title` keeps what the site puts there.
 - `navbar_fixed: "auto"`, for a site with its navigation in the top bar: the
   bar hides while the reader scrolls down and returns on scroll up, at the top
   of the page, when the mouse reaches the upper edge of the window and when

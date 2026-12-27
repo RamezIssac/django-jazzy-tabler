@@ -149,6 +149,7 @@
                             {% endif %}
 
                             <ul class="navbar-nav" id="jazzy-navigation">
+                                {% block sidebar_menu_start %}{% endblock %}
                                 <li class="nav-item">
                                     <a href="{% url 'admin:index' %}" class="nav-link">
                             <span class="nav-link-icon d-md-none d-lg-inline-block">
@@ -337,6 +338,7 @@
                     <div class="row g-2 align-items-center">
                         <div class="col">
                             <h2 class="page-title">{% block content_title %}{{ title }}{% endblock %}</h2>
+                            {% block page_title_after %}{% endblock %}
                             {% if subtitle %}<div class="text-secondary mt-1">{{ subtitle }}</div>{% endif %}
                         </div>
                         {% if not is_popup %}
