@@ -450,6 +450,11 @@ select:not(.form-select):not([multiple]):focus {
 }
 
 @media (max-width: 991.98px) {
+    /* show_sidebar False: the header is hidden here and there is no other bar. */
+    .jazzy-navbar-fixed:has(body.no-sidebar) {
+        --jazzy-navbar-height: 0px;
+    }
+
     .jazzy-navbar-fixed #jazzy-sidebar {
         position: sticky;
         top: 0;

@@ -13,7 +13,10 @@ What a site sees after the upgrade with no setting changed.
   the reader scrolls down and returns on scroll up, on desktop and on phones.
   To keep the bar at the top of the screen as before, set
   `"navbar_fixed": True` in `JAZZY_UI_TWEAKS`. `False` lets it scroll away with
-  the page. An unknown value counts as `"auto"`.
+  the page. An unknown value counts as `"auto"`. A sticky heading of a site's
+  own at `top: var(--jazzy-navbar-height)` moves to
+  `top: var(--jazzy-navbar-space)`: the first leaves a gap of `3.5rem` while the
+  bar is away.
 - Breadcrumbs read "/" between items in every language. Tabler's
   right-to-left sheet mirrored the sign into a backslash on Arabic pages. The
   sign is `--tblr-breadcrumb-divider` on `:root`, and a site can set its own.

@@ -7,7 +7,7 @@ import pytest
 
 from jazzy_tabler.settings import SKINS
 
-from .conftest import fresh_context, login, requires_screenshots
+from .conftest import _boot_server, fresh_context, login, requires_screenshots
 
 pytestmark = [pytest.mark.screenshots, requires_screenshots]
 
@@ -301,6 +301,7 @@ def test_scrolled_form_saves_what_was_typed(demo_server, browser, viewport, doub
     context, page = _open(browser, demo_server, viewport)
     url = f"{demo_server.base_url}/admin/blog/post/2/change/"
     page.goto(url, wait_until="networkidle")
+    original = page.input_value("#id_title")
     title = f"Typed at {viewport['width']}px, double={double}"
     if double:
         page.route("**/post/2/change/", lambda route: (page.wait_for_timeout(700), route.continue_()))
@@ -318,6 +319,9 @@ def test_scrolled_form_saves_what_was_typed(demo_server, browser, viewport, doub
     page.unroute_all()
     page.goto(url, wait_until="networkidle")
     assert page.input_value("#id_title") == title
+    page.fill("#id_title", original)
+    with page.expect_navigation(url="**/admin/blog/post/"):
+        save.click()
     _close(context, page)
 
 
@@ -333,3 +337,39 @@ def test_bar_covers_the_page_behind_it_in_every_skin(demo_server, browser, mode)
         colour = page.evaluate(f"getComputedStyle({BAR}).backgroundColor")
         assert colour.startswith("rgb("), f"{skin}: {colour}"
     context.close()
+
+
+@pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
+def test_failed_save_shows_the_first_error_clear_of_the_bar(demo_server, browser, viewport):
+    """Save a scrolled form with an empty title: the answer shows the title's error below the bar."""
+    context, page = _open(browser, demo_server, viewport)
+    page.goto(f"{demo_server.base_url}/admin/blog/post/2/change/", wait_until="networkidle")
+    page.fill("#id_title", "")
+    _wheel(page, 1200, viewport)
+    assert page.evaluate(AWAY)
+
+    with page.expect_navigation():
+        page.click(".jazzy-actions-bottom [name=_save]")
+    error = page.locator(".field-title .errorlist").bounding_box()
+    assert _bar_rect(page)["bottom"] <= error["y"]
+    assert error["y"] + error["height"] <= viewport["height"]
+    _close(context, page)
+
+
+@pytest.fixture(scope="module")
+def no_sidebar_server(tmp_path_factory):
+    """The demo with show_sidebar False: below 992px its pages have no bar."""
+    server = _boot_server(tmp_path_factory.mktemp("no-sidebar"), "no-sidebar", extra_env={"DEMO_SETTINGS": '{"show_sidebar": false}'})
+    yield server
+    server.stop()
+
+
+@pytest.mark.parametrize(("viewport", "space"), [(DESKTOP, 56), (PHONE, 0)], ids=["desktop", "phone"])
+def test_page_without_a_bar_keeps_no_room_for_one(no_sidebar_server, browser, viewport, space):
+    """Without the sidebar the header is the only bar: a sticky element's top is 0 where the header is hidden."""
+    context, page = _open(browser, no_sidebar_server, viewport)
+    _goto(page, f"{no_sidebar_server.base_url}/admin/blog/post/")
+    page.evaluate("document.body.insertAdjacentHTML('beforeend', '<i id=probe style=\"position: sticky; top: var(--jazzy-navbar-space)\"></i>')")
+
+    assert page.evaluate("getComputedStyle(document.getElementById('probe')).top") == f"{space}px"
+    _close(context, page)
