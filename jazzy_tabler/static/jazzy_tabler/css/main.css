@@ -704,6 +704,7 @@ select:not(.form-select):not([multiple]):focus {
    section is the only styling — keep it complete.
    ========================================================================== */
 .selector {
+    container-type: inline-size;
     display: flex;
     align-items: stretch;
     width: 100%;
@@ -765,6 +766,17 @@ select:not(.form-select):not([multiple]):focus {
 .selector .selector-clearall:hover {
     color: var(--tblr-primary);
     border-color: var(--tblr-primary);
+}
+
+/* A narrow widget wraps its title bars and their buttons. */
+@container (max-width: 40rem) {
+    :is(.selector-available-title, .selector-chosen-title, .selector-available h2, .selector-chosen h2) {
+        flex-wrap: wrap;
+    }
+
+    .selector :is(.selector-chooseall, .selector-clearall) {
+        white-space: normal;
+    }
 }
 
 /* Middle column: compact icon boxes for move add/remove */
@@ -1190,6 +1202,16 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
     border-bottom: 0;
 }
 
+/* The row is as wide as its container: the label's padding makes the gap, Tabler's gutter hangs out on both sides. */
+.change-form .form-group > .row {
+    --tblr-gutter-x: 0;
+}
+
+.change-form .form-group > .row > .col-sm-3.col-form-label,
+.change-form .jazzy-field-line > .fieldBox:first-child > .col-form-label {
+    padding-inline-end: .75rem;
+}
+
 .change-form .form-group > .row > .col-sm-3.col-form-label,
 .change-form .jazzy-field-line .col-form-label {
     flex: 0 0 var(--jazzy-label-gutter);
@@ -1226,6 +1248,12 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
     flex-basis: 28rem;
 }
 
+/* A box is at least as wide as its label and its field; one that does not fit moves to the next line. */
+.change-form .jazzy-field-line > .fieldBox:not(:has(select)),
+.change-form .jazzy-field-control:has(> input[type="number"]) {
+    min-width: min-content;
+}
+
 /* A select's label moves above it when both have no room side by side. */
 @media (min-width: 576px) {
     .change-form .jazzy-field-line > .fieldBox:has(select) {
@@ -1240,10 +1268,6 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
 
 .change-form .jazzy-field-line > .fieldBox:first-child:has(.related-widget-wrapper) {
     flex-basis: calc(var(--jazzy-label-gutter) + 20rem);
-}
-
-.change-form .jazzy-field-line > .fieldBox:first-child > .col-form-label {
-    padding-inline-end: .75rem;
 }
 
 .change-form .jazzy-field-line > .fieldBox:has(p.datetime) {
@@ -1439,6 +1463,10 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
         max-width: 100%;
         padding-top: 0;
         padding-bottom: .375rem;
+    }
+
+    .change-form .form-group > .row > .col-sm-9 {
+        flex-basis: 100%;
     }
 
     /* In a column box the basis is a height: a label takes its own, every label sits on its field alike. */
