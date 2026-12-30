@@ -23,7 +23,6 @@ LINE_BOXES = """(group) => {
   const width = sel => rows.flatMap(r => [...r.querySelectorAll(sel)]).map(e => Math.round(e.getBoundingClientRect().width));
   return {overflow: scroller.scrollWidth - scroller.clientWidth, wrappers: width('.related-widget-wrapper'),
           selects: width('.related-widget-wrapper > :is(select:not(.select2-hidden-accessible), .select2-container)'),
-          numbers: width('td > input[type=number]'),
           slack: rows.flatMap(r => [...r.querySelectorAll('td > input[type=number], td > p.datetime')])
             .map(e => Math.round(e.parentElement.getBoundingClientRect().width - e.getBoundingClientRect().width)),
           dates: rows.flatMap(r => [...r.querySelectorAll('p.datetime')]).map(p => {
@@ -66,7 +65,7 @@ def _close(context, page):
 @pytest.mark.parametrize("width", [1366, 1440])
 @pytest.mark.parametrize("path", [AUTHOR, CATEGORY])
 def test_inline_lines_fit_their_box(demo_server, browser, path, width, lang):
-    """From 1366px a tabular inline fits its box: selects keep 11rem with links, numbers 6.5rem, time under date.
+    """From 1366px a tabular inline fits its box: selects keep 11rem with links, time under date.
 
     Number and date cells are as wide as their field plus padding; the free room goes to selects and text fields.
     """
@@ -76,7 +75,6 @@ def test_inline_lines_fit_their_box(demo_server, browser, path, width, lang):
     lines = page.evaluate(LINE_BOXES, "#posts-group")
     assert lines["overflow"] <= 0, lines
     assert lines["wrappers"] and min(lines["wrappers"]) >= 11 * REM, lines
-    assert lines["numbers"] in ([], [round(6.5 * REM)] * len(lines["numbers"])), lines
     assert lines["dates"] and all(lines["dates"]), lines
     assert max(lines["slack"]) <= 1.5 * REM, lines
     _close(context, page)

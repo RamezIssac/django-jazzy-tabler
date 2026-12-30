@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django import forms
 from django.contrib import admin
 
@@ -84,13 +86,18 @@ class PostAdmin(admin.ModelAdmin):
 
 
 class SponsorshipLineInline(admin.TabularInline):
-    """Tabular inline with decimal inputs, no delete column for saved lines and a cap on the number of lines."""
+    """Tabular inline: decimal inputs, a read-only total, no delete column for saved lines, a cap on the lines."""
 
     model = SponsorshipLine
-    fields = ("description", "quantity", "price")
+    fields = ("description", "quantity", "price", "total")
+    readonly_fields = ("total",)
     extra = 1
     max_num = 5
     can_delete = False
+
+    def total(self, line: SponsorshipLine) -> Decimal:
+        """The line's quantity times its price."""
+        return line.quantity * line.price
 
 
 @admin.register(Sponsorship)
