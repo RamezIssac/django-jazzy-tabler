@@ -177,6 +177,18 @@ def test_lines_fit_beside_the_time_zone_note(open_form, path, group, width, lang
 
 
 @pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("width", [FITS_FROM, DESKTOP])
+def test_a_line_with_a_text_field_without_a_class_fits(open_form, width, lang):
+    """A plain TextInput in a line is 8rem wide, and the lines need no sideways scroll."""
+    page = open_form(AUTHOR, width, lang, "#posts-group")
+    titles = page.locator("#posts-group tr.form-row:not(.empty-form) td.field-title > input")
+    titles.evaluate_all("inputs => inputs.forEach(i => i.removeAttribute('class'))")
+
+    assert set(titles.evaluate_all("inputs => inputs.map(i => i.offsetWidth)")) == {128}
+    assert page.locator("#posts-group .table-responsive").evaluate("e => e.scrollWidth - e.clientWidth") <= 0
+
+
+@pytest.mark.parametrize("lang", LANGS)
 def test_a_typed_million_is_saved_once_and_shown_again(open_form, demo_server, lang):
     """Typed with keys and saved with a double click on a slow answer, the number comes back in full on one line."""
     page = open_form("/admin/blog/sponsorship/add/", DESKTOP, lang)

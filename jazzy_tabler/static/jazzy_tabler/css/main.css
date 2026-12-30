@@ -287,6 +287,11 @@ select:not(.form-select):not([multiple]):focus {
     min-width: 8rem;
 }
 
+/* A plain TextInput has no class; its 20 characters would widen the line. */
+.tabular td > input[type="text"]:not([class]) {
+    width: 8rem;
+}
+
 /* Number, checkbox and date cells keep their content's width; the free room goes to the selects and text fields. */
 .tabular td:is(:has(> input:is([type="number"], [type="checkbox"])), :has(> p.datetime)) {
     width: 1%;
