@@ -85,6 +85,8 @@ def seed(create_superuser: bool = False, verbosity: int = 1) -> dict:
         starts_at=base,
         amount=Decimal("1250.00"),
         slots=3,
+        reference="PO-1042",
+        tax_rate=Decimal("14.00"),
     )
     for description, quantity, price in (("Banner", "2", "400.00"), ("Newsletter mention", "1", "450.00")):
         SponsorshipLine.objects.create(

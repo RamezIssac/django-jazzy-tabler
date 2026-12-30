@@ -102,9 +102,11 @@ class SponsorshipLineInline(admin.TabularInline):
 
 @admin.register(Sponsorship)
 class SponsorshipAdmin(admin.ModelAdmin):
-    """Several fields on one line: two selects, a select with a date and time, a decimal with a number and a checkbox."""
+    """Several fields on one line: two selects, a select with a date and time, a decimal with a number and a
+    checkbox, a text with a number whose label is long."""
 
     list_display = ("title", "sponsor", "amount", "starts_at")
-    fields = ("title", ("sponsor", "category"), ("post", "starts_at"), ("amount", "slots", "is_paid"))
+    fields = ("title", ("sponsor", "category"), ("post", "starts_at"), ("amount", "slots", "is_paid"),
+              ("reference", "tax_rate"))
     autocomplete_fields = ["category"]
     inlines = [SponsorshipLineInline]
