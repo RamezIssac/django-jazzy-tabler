@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django import forms
 from django.contrib import admin
 
@@ -93,7 +95,7 @@ class SponsorshipLineInline(admin.TabularInline):
     max_num = 5
     can_delete = False
 
-    def total(self, line):
+    def total(self, line: SponsorshipLine) -> Decimal:
         """The line's quantity times its price."""
         return line.quantity * line.price
 
