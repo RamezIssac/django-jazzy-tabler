@@ -132,7 +132,7 @@ Default `icons`:
 | Key | Default | Allowed values |
 |---|---|---|
 | `navbar` | `"light"` | `"light"` / `"dark"` — top navbar style. |
-| `navbar_fixed` | `False` | `False`: the top bar scrolls away with the page. `True`: it stays at the top of the screen. `"auto"`: see [Top bar modes](#top-bar-modes). On phones the top bar is the one with the menu button. Another value logs a warning and counts as `False`. |
+| `navbar_fixed` | `"auto"` | `"auto"`: the top bar hides on scroll down and returns on scroll up. `True`: it stays at the top of the screen. `False`: it scrolls away with the page. See [Top bar modes](#top-bar-modes). On phones the top bar is the one with the menu button. Another value logs a warning and counts as `"auto"`. |
 | `sidebar` | `"dark"` | `"light"` / `"dark"` — sidebar style. |
 | `sidebar_fixed` | `True` | bool: from 992px wide the sidebar stays in place while the page scrolls; `False` scrolls it with the page. Narrower screens show the sidebar as a menu under the top bar. |
 | `footer_fixed` | `False` | bool: the footer stays at the bottom of the screen, and the change form's action bar sits above it. |
@@ -160,13 +160,23 @@ Default `button_classes`:
 
 | `navbar_fixed` | Desktop and phone |
 |---|---|
-| `False` (default) | The bar scrolls away with the page. A phone user finds the menu button at the start of the page. |
+| `"auto"` (default) | The bar hides while the reader scrolls down and returns on scroll up, at the top of the page, when the mouse reaches the upper 24px of the window and when keyboard focus enters it. It stays while one of its menus is open or the mouse is on it. The content keeps its place; with `prefers-reduced-motion` the bar moves without sliding. Anchor jumps stop below the bar. |
 | `True` | The bar stays at the top of the screen. Anchor jumps stop below it. |
-| `"auto"` | For a site with its navigation in the top bar. The bar hides while the reader scrolls down and returns on scroll up, at the top of the page, when the mouse reaches the upper 24px of the window and when keyboard focus enters it. It stays while one of its menus is open or the mouse is on it. The content keeps its place; with `prefers-reduced-motion` the bar moves without sliding. |
+| `False` | The bar scrolls away with the page. A phone user finds the menu button at the start of the page. |
 
 In `"auto"` mode `<html>` carries `jazzy-navbar-auto`, and `jazzy-navbar-away` while the bar is hidden: a skin's
 own rules can follow the bar with `.jazzy-navbar-away`. The script reads `jazzy-navbar-auto` at every scroll, so a
 skin may add or remove that class at run time, for example from a per-user choice.
+
+A sticky element of your own, such as a table heading, follows the bar in every mode with `--jazzy-navbar-space`: the
+height the bar covers at that moment, `3.5rem` or `0px`.
+
+```css
+.my-sheet thead th { position: sticky; top: var(--jazzy-navbar-space); }
+```
+
+Note: use `top: var(--jazzy-navbar-space)` and not `top: 0`, because the returning bar covers the first `3.5rem` of the
+screen.
 
 ### Breadcrumb divider
 
@@ -252,7 +262,6 @@ JAZZY_SETTINGS = {
 JAZZY_UI_TWEAKS = {
     "navbar": "light",
     "sidebar": "dark",
-    "navbar_fixed": "auto",
     "sidebar_fixed": True,
     "default_theme_mode": "auto",
     "theme_chooser": True,

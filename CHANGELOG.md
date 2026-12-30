@@ -9,10 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 What a site sees after the upgrade with no setting changed.
 
-- `navbar_fixed` defaults to `False`: the top bar scrolls away with the page,
-  on desktop and on phones. On phones the menu button is at the start of the
-  page. To keep the bar at the top of the screen as before, set
-  `"navbar_fixed": True` in `JAZZY_UI_TWEAKS`.
+- `navbar_fixed` defaults to `"auto"` (it was `True`): the top bar hides while
+  the reader scrolls down and returns on scroll up, on desktop and on phones.
+  To keep the bar at the top of the screen as before, set
+  `"navbar_fixed": True` in `JAZZY_UI_TWEAKS`. `False` lets it scroll away with
+  the page. An unknown value counts as `"auto"`.
 - Breadcrumbs read "/" between items in every language. Tabler's
   right-to-left sheet mirrored the sign into a backslash on Arabic pages. The
   sign is `--tblr-breadcrumb-divider` on `:root`, and a site can set its own.
@@ -23,16 +24,19 @@ What a site sees after the upgrade with no setting changed.
   `sidebar_menu_start`, the first entries of the side menu above Dashboard, and
   `page_title_after`, beside the page title outside its heading. A page template
   that replaces `content_title` keeps what the site puts there.
-- `navbar_fixed: "auto"`, for a site with its navigation in the top bar: the
-  bar hides while the reader scrolls down and returns on scroll up, at the top
-  of the page, when the mouse reaches the upper edge of the window and when
-  keyboard focus enters it. It stays while one of its menus is open or the
-  mouse is on it. The content does not move, and with
-  `prefers-reduced-motion` the bar moves without sliding. On phones a scroll
-  up brings it back.
+- `navbar_fixed: "auto"`, the new default: the bar hides while the reader
+  scrolls down and returns on scroll up, at the top of the page, when the mouse
+  reaches the upper edge of the window and when keyboard focus enters it. It
+  stays while one of its menus is open or the mouse is on it. The content does
+  not move, and with `prefers-reduced-motion` the bar moves without sliding. On
+  phones a scroll up brings it back.
+- `--jazzy-navbar-space`: the height the top bar covers at the moment, `0px`
+  while `"auto"` has it away. A site's own sticky heading sets
+  `top: var(--jazzy-navbar-space)` and stays below the bar in every mode.
 
 ### Fixed
 
+- A popup form has no top bar and no longer keeps room for one.
 - The "Please correct the errors below." note of the change form and the
   changelist prints Django's translation. Both templates use Django's own
   `blocktranslate count` form: the note over two or more errors stayed

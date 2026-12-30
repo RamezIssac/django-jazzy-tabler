@@ -122,7 +122,7 @@ def stacked_server(tmp_path_factory):
     server.stop()
 
 
-# Every fixed-chrome tweak flipped from its default, and the three change-form button classes set.
+# Every fixed-chrome tweak away from its default, and the three change-form button classes set.
 TWEAKED_UI = {
     "navbar_fixed": True,
     "sidebar_fixed": False,
@@ -132,14 +132,14 @@ TWEAKED_UI = {
 
 
 @pytest.fixture(scope="session")
-def auto_server(tmp_path_factory):
-    """Same demo server with navbar_fixed "auto": the top bar hides on scroll down and returns on scroll up."""
+def scrolling_bar_server(tmp_path_factory):
+    """Same demo server with navbar_fixed False: the top bar scrolls away with the page."""
     if not SCREENSHOTS_ENABLED:
         pytest.skip("browser pass is opt-in: set JAZZY_SCREENSHOTS=1")
     server = _boot_server(
-        tmp_path_factory.mktemp("jazzy-screenshots-auto"),
-        "auto",
-        extra_env={"DEMO_UI_TWEAKS": '{"navbar_fixed": "auto"}'},
+        tmp_path_factory.mktemp("jazzy-screenshots-scrolling-bar"),
+        "scrolling-bar",
+        extra_env={"DEMO_UI_TWEAKS": '{"navbar_fixed": false}'},
     )
     yield server
     server.stop()
