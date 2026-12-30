@@ -37,7 +37,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/password-change-done.png",
-    "bytes": 40863
+    "bytes": 40860
   },
   {
     "mode": "light",
@@ -145,7 +145,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/auth-user-change.png",
-    "bytes": 71094
+    "bytes": 71091
   },
   {
     "mode": "light",
@@ -155,7 +155,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/app-blog.png",
-    "bytes": 53233
+    "bytes": 53235
   },
   {
     "mode": "light",
@@ -245,7 +245,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-change.png",
-    "bytes": 92151
+    "bytes": 92149
   },
   {
     "mode": "light",
@@ -265,7 +265,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-post-history.png",
-    "bytes": 67142
+    "bytes": 66502
   },
   {
     "mode": "light",
@@ -275,7 +275,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-changelist.png",
-    "bytes": 62455
+    "bytes": 62458
   },
   {
     "mode": "light",
@@ -285,7 +285,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-add.png",
-    "bytes": 79073
+    "bytes": 79078
   },
   {
     "mode": "light",
@@ -315,7 +315,7 @@
     "console_errors": [],
     "status": 200,
     "file": "proofs/develop/light/blog-sponsorship-history.png",
-    "bytes": 50562
+    "bytes": 50358
   },
   {
     "mode": "light",
@@ -325,7 +325,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-category-open.png",
-    "bytes": 67012
+    "bytes": 66974
   },
   {
     "mode": "light",
@@ -335,7 +335,7 @@
     "status": 200,
     "console_errors": [],
     "file": "proofs/develop/light/blog-post-add-select2-author-open.png",
-    "bytes": 72589
+    "bytes": 72548
   },
   {
     "mode": "light",
