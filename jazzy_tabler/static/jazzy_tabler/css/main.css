@@ -704,7 +704,6 @@ select:not(.form-select):not([multiple]):focus {
    section is the only styling — keep it complete.
    ========================================================================== */
 .selector {
-    container-type: inline-size;
     display: flex;
     align-items: stretch;
     width: 100%;
@@ -768,7 +767,11 @@ select:not(.form-select):not([multiple]):focus {
     border-color: var(--tblr-primary);
 }
 
-/* A narrow widget wraps its title bars and their buttons. */
+/* A narrow widget in a form row wraps its title bars and their buttons; in a table cell it is as wide as its content. */
+.form-group .selector {
+    container-type: inline-size;
+}
+
 @container (max-width: 40rem) {
     :is(.selector-available-title, .selector-chosen-title, .selector-available h2, .selector-chosen h2) {
         flex-wrap: wrap;

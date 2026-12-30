@@ -88,7 +88,7 @@ def test_a_long_label_keeps_its_field_in_the_row(format_page, field, lang):
     page.evaluate("([field, text]) => { document.querySelector(`.fieldBox.field-${field} > label`).textContent = text; }",
                   [field, LONG_LABELS[lang]])
 
-    for width in range(390, 1921, 18):
+    for width in sorted({*WIDTHS, *range(390, 1921, 18)}):
         page.set_viewport_size({"width": width, "height": 900})
         fit = page.evaluate(FIT)
         assert fit["rows"] and fit["outside"] == [], width
@@ -105,6 +105,19 @@ def test_a_wide_table_scrolls_inside_its_own_box(format_page):
 
     assert scroller.evaluate("e => e.scrollWidth - e.clientWidth") > 0
     assert page.evaluate(FIT)["tabs"] == []
+
+
+def test_a_picker_in_a_table_cell_keeps_its_content_width(format_page):
+    """A filter_horizontal widget in a tabular line is not squeezed: its lists and titles set its width."""
+    picker = _open(format_page, "blog/post/1", "en").locator(".field-tags .related-widget-wrapper").evaluate("e => e.outerHTML")
+    page = _open(format_page, "blog/author/1", "en")
+    cell = page.locator("#posts-group tr.form-row td.field-title").first
+    cell.evaluate("(td, html) => { td.innerHTML = html; }", picker)
+    for _ in _sections(page):
+        if cell.is_visible():
+            break
+
+    assert cell.locator(".selector").bounding_box()["width"] > 400  # noqa: PLR2004
 
 
 @pytest.mark.parametrize("lang", ["en", "ar"])
