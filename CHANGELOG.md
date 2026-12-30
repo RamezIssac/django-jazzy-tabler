@@ -47,10 +47,18 @@ What a site sees after the upgrade with no setting changed.
   hidden on popups.
 - Tabular inline lines fit their box from 1366px with a usual set of columns,
   and scroll inside it below that. A select takes the free room down to 11rem
-  with its links, a number field is 6.5rem, a text field at least 8rem, and
-  number, checkbox and date cells keep their content's width. A line's date
-  and time stand on two rows; their labels stay for screen readers. A line's
-  select was at least 14rem plus the width of its value.
+  with its links, a text field at least 8rem, and number, checkbox and date
+  cells keep their content's width. A line's date and time stand on two rows;
+  their labels stay for screen readers. Django's time zone note and a field's
+  errors wrap inside their cell. A line's select was at least 14rem plus the
+  width of its value.
+- A number field, on a field row and in an inline line, is as wide as
+  `1000000.000` with the browser's arrows, in the skin's own font: 126px in the
+  default font. On right-to-left pages its digits stand at the right edge.
+- Several fields on one line: a select has room for 12 characters or more
+  beside its links from 390px up. It takes the line's free room; number,
+  checkbox and date fields beside it keep their width. Where its label and its
+  links do not fit side by side, the label moves above.
 - A text box opens as high as its widget's `rows`, grows while typing up to
   20 lines (`field-sizing: content`), then scrolls, and resizes vertically. A
   text box in a change form was at least 8rem high whatever its `rows`.

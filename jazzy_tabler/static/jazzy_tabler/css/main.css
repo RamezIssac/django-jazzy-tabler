@@ -257,7 +257,7 @@ select:not(.form-select):not([multiple]):focus {
     line-height: 1;
 }
 
-/* Tabular inline rows: a select takes the free room down to 11rem with its links ("change" and "add"), a number 6.5rem. */
+/* Tabular inline rows: a select takes the free room down to 11rem with its links ("change" and "add"). */
 .tabular td .related-widget-wrapper {
     min-width: 11rem;
 }
@@ -267,8 +267,19 @@ select:not(.form-select):not([multiple]):focus {
     min-width: 0;
 }
 
-.tabular td > input[type="number"] {
-    width: 6.5rem;
+/* A number field, in a line or a field row: 1000000.000 in full beside the browser's arrows (1rem). */
+.tabular td > input[type="number"],
+.change-form .form-group :is(.col-sm-9, .jazzy-field-control) > input[type="number"] {
+    width: calc(10.5ch + 2.5rem + 2px);
+}
+
+/* Numbers read left to right on every page (Tabler) and stand at the right edge on a right-to-left one, arrows left. */
+[dir="rtl"] input[type="number"] {
+    text-align: right;
+}
+
+[dir="rtl"] input[type="number"]::-webkit-inner-spin-button {
+    order: -1;
 }
 
 .tabular td > input.vTextField {
@@ -297,12 +308,24 @@ select:not(.form-select):not([multiple]):focus {
     margin: 0;
 }
 
+.change-form .tabular td p.datetime > :is(.vDateField, .vTimeField) {
+    width: calc(10ch + 1.75rem);
+}
+
 .change-form .tabular td p.datetime > label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+}
+
+/* Errors and the time zone note wrap to their cell's width and never widen the column (Django 4.2: the note is in the grid). */
+.tabular td :is(.help-block, .timezonewarning) {
+    grid-column: 1 / -1;
+    width: 0;
+    min-width: 100%;
+    white-space: normal;
 }
 
 .tabular td .related-widget-wrapper > :is(.delete-related, .view-related) {
@@ -1188,14 +1211,21 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
 
 .change-form .jazzy-field-line > .fieldBox {
     display: flex;
-    flex: 1 1 16rem;
+    flex: 100 1 16rem;
     align-items: flex-start;
     gap: .75rem;
     min-width: 0;
 }
 
 .change-form .jazzy-field-line > .fieldBox:has(.related-widget-wrapper) {
-    flex-basis: 26rem;
+    flex-basis: 28rem;
+}
+
+/* A select's label moves above it when both have no room side by side. */
+@media (min-width: 576px) {
+    .change-form .jazzy-field-line > .fieldBox:has(.related-widget-wrapper) {
+        flex-wrap: wrap;
+    }
 }
 
 .change-form .jazzy-field-line > .fieldBox:first-child {
@@ -1204,7 +1234,7 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
 }
 
 .change-form .jazzy-field-line > .fieldBox:first-child:has(.related-widget-wrapper) {
-    flex-basis: calc(var(--jazzy-label-gutter) + 18rem);
+    flex-basis: calc(var(--jazzy-label-gutter) + 20rem);
 }
 
 .change-form .jazzy-field-line > .fieldBox:first-child > .col-form-label {
@@ -1213,6 +1243,11 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
 
 .change-form .jazzy-field-line > .fieldBox:has(p.datetime) {
     flex-basis: auto;
+}
+
+/* A line's free room goes to its selects and text fields; number, checkbox and date boxes grow only among themselves. */
+.change-form .jazzy-field-line > .fieldBox:has(> .jazzy-field-control > :is(input[type="number"], input[type="checkbox"], p.datetime)) {
+    flex-grow: 1;
 }
 
 .change-form .jazzy-field-line > .hidden {
@@ -1231,9 +1266,13 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
     min-width: 7.5rem;
 }
 
-/* A select with its four related links (add, change, view, delete) keeps 7.5rem for the select. */
+/* A select shows 12 to 16 characters beside its arrow and clear button: 10.5rem, and its four related links. */
+.change-form .jazzy-field-control:has(> select) {
+    min-width: 10.5rem;
+}
+
 .change-form .jazzy-field-control:has(> .related-widget-wrapper) {
-    min-width: 18rem;
+    min-width: 20rem;
 }
 
 /* Help text and errors wrap to the field's width and never widen its box. */
@@ -1266,11 +1305,6 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
     min-height: calc(var(--jazzy-rows, 2) * 1lh + .75rem + 2px);
     max-height: calc(20lh + .75rem + 2px);
     field-sizing: content;
-}
-
-.change-form .form-group :is(.col-sm-9, .jazzy-field-control) > input[type="number"],
-.change-form .form-group :is(.col-sm-9, .jazzy-field-control) > input.vIntegerField {
-    max-width: 10rem;
 }
 
 .change-form .form-group .col-sm-9 > .related-widget-wrapper:has(.selector) {
@@ -1414,8 +1448,9 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
         gap: 0;
     }
 
-    .change-form .jazzy-field-control {
+    .change-form .jazzy-field-line .jazzy-field-control {
         flex: none;
+        min-width: 0;
     }
 
     .change-form .form-group .jazzy-field-control > input[type="checkbox"] {
