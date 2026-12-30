@@ -1223,13 +1223,13 @@ html:not([data-jazzy-theme-mode="auto"]) [data-jazzy-theme-icon="auto"] {
 
 /* A select's label moves above it when both have no room side by side. */
 @media (min-width: 576px) {
-    .change-form .jazzy-field-line > .fieldBox:has(.related-widget-wrapper) {
+    .change-form .jazzy-field-line > .fieldBox:has(select) {
         flex-wrap: wrap;
     }
 }
 
 .change-form .jazzy-field-line > .fieldBox:first-child {
-    flex-basis: calc(var(--jazzy-label-gutter) + 10rem);
+    flex-basis: calc(var(--jazzy-label-gutter) + 10.5rem);
     gap: 0;
 }
 

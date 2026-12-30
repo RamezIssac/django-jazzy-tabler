@@ -16,6 +16,7 @@ FITS_FROM = 1366
 SPONSORSHIP = "/admin/blog/sponsorship/1/change/"
 AUTHOR = "/admin/blog/author/1/change/"
 CATEGORY = "/admin/blog/category/1/change/"
+POST = "/admin/blog/post/1/change/"
 MIN_CHARACTERS = 12
 MAX_SPARE = 24
 
@@ -66,12 +67,13 @@ def open_form(demo_server, browser):
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("width", WIDTHS)
 def test_number_fields_show_a_million_with_three_decimals(open_form, width, lang):
-    """1000000.000 fits beside the arrows in a field row and in a line, with less than 24px to spare."""
+    """1000000.000 fits beside the arrows on a shared row, in a line and on a row of its own, with less than 24px to spare."""
     fields = open_form(SPONSORSHIP, width, lang).evaluate(SPARE_ROOM)
     lines = open_form(SPONSORSHIP, width, lang, "#lines-group").evaluate(SPARE_ROOM)
+    single = open_form(POST, width, lang).evaluate(SPARE_ROOM)
 
-    assert len(fields) == 2 and len(lines) == 6  # noqa: PLR2004
-    assert all(0 <= spare < MAX_SPARE for spare in fields + lines), (fields, lines)
+    assert (len(fields), len(lines), len(single)) == (2, 6, 1)
+    assert all(0 <= spare < MAX_SPARE for spare in fields + lines + single), (fields, lines, single)
 
 
 @pytest.mark.parametrize("skin", ["major", "blue-note", "tritone", "dominant"])
@@ -109,6 +111,40 @@ def test_selects_on_a_shared_line_stay_readable(open_form, width, lang):
     assert all(s["characters"] >= MIN_CHARACTERS and s["beside"] for s in selects), selects
     assert page.evaluate(OUT_OF_BOX) == []
     assert page.evaluate(PAGE_OVERFLOW) <= 0
+
+
+@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("field", ["sponsor", "category"])
+def test_a_choice_select_with_a_long_label_stays_in_its_box(open_form, field, lang):
+    """A select without related links, first on its line or second, keeps 168px and its box at every width from 576px."""
+    page = open_form(SPONSORSHIP, DESKTOP, lang)
+    page.evaluate(
+        """(field) => { const box = document.querySelector(`.fieldBox.field-${field}`), select = document.createElement('select');
+          select.id = 'choice'; select.append(new Option('Published'));
+          box.querySelector('.jazzy-field-control').replaceChildren(select);
+          box.querySelector('label').textContent = 'Preferred contact'; window.jQuery(select).select2({width: '100%'}); }""",
+        field,
+    )
+
+    for width in range(576, 1921, 16):
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate(OUT_OF_BOX) == [], width
+        assert page.locator("#choice + .select2-container").bounding_box()["width"] >= 168, width  # noqa: PLR2004
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_a_long_error_wraps_inside_its_cell(open_form, lang):
+    """The error of a quantity over 8 digits takes several rows under its field; the column keeps its width."""
+    page = open_form(SPONSORSHIP, DESKTOP, lang, "#lines-group")
+    cell = page.locator("#lines-0 td.field-quantity")
+    width = cell.bounding_box()["width"]
+    page.fill("#id_lines-0-quantity", "123456789.12")
+    page.locator("[name=_continue]").first.click()
+
+    error = cell.locator(".help-block li").first
+    error.wait_for(state="visible")
+    assert cell.bounding_box()["width"] == pytest.approx(width, abs=1)
+    assert error.bounding_box()["height"] > 24  # noqa: PLR2004
 
 
 def test_a_select_takes_the_free_room_of_its_line(open_form):
