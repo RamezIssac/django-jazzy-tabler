@@ -102,7 +102,7 @@ def test_phone_labels_sit_on_their_fields_alike(demo_server, browser, lang):
     context, page = _open(browser, demo_server, PHONE, lang)
 
     fields = page.evaluate(FIELD_BOXES)
-    assert len(fields) == 7  # noqa: PLR2004
+    assert len(fields) == 9  # noqa: PLR2004
     overlaps = [
         (f["name"], g["name"])
         for f in fields
@@ -126,7 +126,7 @@ def test_fields_of_a_line_fill_the_row(demo_server, browser, lang):
                       const last = [...g.querySelectorAll('.fieldBox')].pop().getBoundingClientRect();
                       return document.dir === 'rtl' ? last.left - row.left : row.right - last.right; })"""
     )
-    assert len(gaps) == 3  # noqa: PLR2004
+    assert len(gaps) == 4  # noqa: PLR2004
     assert all(gap < 24 for gap in gaps), gaps  # noqa: PLR2004
     _close(context, page)
 

@@ -55,6 +55,15 @@ What a site sees after the upgrade with no setting changed.
 - A number field, on a field row and in an inline line, is as wide as
   `1000000.000` with the browser's arrows, in the skin's own font: 126px in the
   default font. On right-to-left pages its digits stand at the right edge.
+- A change form's tab does not scroll sideways: Tabler's row gutter reached 8px
+  past it (4px below 992px). Fields and labels keep their places.
+- Several fields on one line: a box is at least as wide as its label and its
+  field, and one that does not fit moves to the next line. A number field with
+  a long label stuck out of the row.
+- `changeform_format: "vertical_tabs"`: below 768px the list of tabs stands
+  above the fields. Dates and related links stuck out of the row beside it.
+- The title bars of `filter_horizontal` wrap, with their "Choose all" and
+  "Remove all" buttons, inside a narrow box.
 - Several fields on one line: a select has room for 12 characters or more
   beside its links from 390px up. It takes the line's free room; number,
   checkbox and date fields beside it keep their width. Where its label and its

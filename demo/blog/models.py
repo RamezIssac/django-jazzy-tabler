@@ -73,6 +73,11 @@ class Sponsorship(models.Model):
     amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     slots = models.PositiveIntegerField(default=1)
     is_paid = models.BooleanField(default=False)
+    reference = models.CharField(max_length=100, blank=True)
+    tax_rate = models.DecimalField(
+        "value added tax rate (%)", max_digits=5, decimal_places=2, null=True, blank=True,
+        help_text="Added on top of the lines' value.",
+    )
 
     def __str__(self) -> str:
         return self.title

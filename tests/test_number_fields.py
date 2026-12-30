@@ -72,7 +72,7 @@ def test_number_fields_show_a_million_with_three_decimals(open_form, width, lang
     lines = open_form(SPONSORSHIP, width, lang, "#lines-group").evaluate(SPARE_ROOM)
     single = open_form(POST, width, lang).evaluate(SPARE_ROOM)
 
-    assert (len(fields), len(lines), len(single)) == (2, 6, 1)
+    assert (len(fields), len(lines), len(single)) == (3, 6, 1)
     assert all(0 <= spare < MAX_SPARE for spare in fields + lines + single), (fields, lines, single)
 
 
@@ -96,7 +96,7 @@ def test_numbers_stand_at_the_reading_start(open_form, lang, side):
       .map(e => { const s = getComputedStyle(e);
                   return s.textAlign === 'start' ? (s.direction === 'rtl' ? 'right' : 'left') : s.textAlign; })"""
 
-    assert open_form(SPONSORSHIP, DESKTOP, lang).evaluate(aligned) == [side] * 2
+    assert open_form(SPONSORSHIP, DESKTOP, lang).evaluate(aligned) == [side] * 3
     assert set(open_form(SPONSORSHIP, DESKTOP, lang, "#lines-group").evaluate(aligned)) == {side}
 
 
