@@ -93,8 +93,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
 DEFAULT_UI_TWEAKS: Dict[str, Any] = {
     # Navbar style: "light" or "dark"
     "navbar": "light",
-    # Top bar: False scrolls away, True stays, "auto" hides on scroll down and returns on scroll up
-    "navbar_fixed": False,
+    # Top bar: "auto" hides on scroll down and returns on scroll up, True stays, False scrolls away
+    "navbar_fixed": "auto",
     # Sidebar style: "light" or "dark"
     "sidebar": "dark",
     # Make the sidebar sticky
@@ -205,8 +205,8 @@ def get_ui_tweaks() -> Dict[str, Any]:
 
     navbar_fixed = raw_tweaks.get("navbar_fixed")
     if navbar_fixed not in (True, False, "auto"):
-        logger.warning('navbar_fixed must be True, False or "auto"; using False')
-        navbar_fixed = False
+        navbar_fixed = DEFAULT_UI_TWEAKS["navbar_fixed"]
+        logger.warning('navbar_fixed must be True, False or "auto"; using "%s"', navbar_fixed)
 
     skin = raw_tweaks.get("skin")
     if skin and skin not in SKINS:

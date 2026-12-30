@@ -23,44 +23,57 @@ def _html_classes(content: str) -> set[str]:
 
 
 @pytest.mark.django_db
-def test_defaults_fix_the_sidebar_only(admin_client, caplog):
-    """The documented defaults: sidebar_fixed True, navbar_fixed and footer_fixed False, with no warning."""
+def test_defaults_give_the_auto_bar_and_the_fixed_sidebar(admin_client, settings, caplog):
+    """The documented defaults: navbar_fixed "auto", sidebar_fixed True, footer_fixed False, with no warning."""
+    settings.JAZZY_UI_TWEAKS = {}
     with caplog.at_level(logging.WARNING, logger="jazzy_tabler.settings"):
         classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
 
     assert "navbar_fixed" not in caplog.text
-    assert not {"jazzy-navbar-fixed", "jazzy-navbar-auto", "jazzy-sidebar-unfixed", "jazzy-footer-fixed"} & classes
-
-
-@pytest.mark.django_db
-def test_each_setting_toggles_its_class(admin_client, settings):
-    """Every fixed-chrome setting, flipped, flips its class on <html>."""
-    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": True, "sidebar_fixed": False, "footer_fixed": True}
-    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
-
-    assert {"jazzy-navbar-fixed", "jazzy-sidebar-unfixed", "jazzy-footer-fixed"} <= classes
-    assert "jazzy-navbar-auto" not in classes
-
-
-@pytest.mark.django_db
-def test_navbar_fixed_auto_sets_both_classes(admin_client, settings):
-    """navbar_fixed "auto" keeps the fixed bar's rules and adds the class main.js hides the bar by."""
-    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": "auto"}
-    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
-
     assert {"jazzy-navbar-fixed", "jazzy-navbar-auto"} <= classes
+    assert not {"jazzy-sidebar-unfixed", "jazzy-footer-fixed"} & classes
 
 
 @pytest.mark.django_db
-def test_unknown_navbar_fixed_value_warns_and_scrolls_away(admin_client, settings, caplog):
+def test_sidebar_and_footer_settings_toggle_their_class(admin_client, settings):
+    """sidebar_fixed and footer_fixed, flipped, each add their class to <html>."""
+    settings.JAZZY_UI_TWEAKS = {"sidebar_fixed": False, "footer_fixed": True}
+    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+
+    assert {"jazzy-sidebar-unfixed", "jazzy-footer-fixed"} <= classes
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [("auto", {"jazzy-navbar-fixed", "jazzy-navbar-auto"}), (True, {"jazzy-navbar-fixed"}), (False, set())],
+)
+def test_navbar_fixed_value_sets_its_classes(admin_client, settings, value, expected):
+    """Each explicit navbar_fixed value puts its own classes on <html>."""
+    settings.JAZZY_UI_TWEAKS = {"navbar_fixed": value}
+    classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+
+    assert {name for name in classes if name.startswith("jazzy-navbar-")} == expected
+
+
+@pytest.mark.django_db
+def test_unknown_navbar_fixed_value_warns_and_uses_the_default(settings, caplog):
     """A value other than True, False or "auto" logs a warning and falls back to the default."""
     settings.JAZZY_UI_TWEAKS = {"navbar_fixed": "sticky"}
     with caplog.at_level(logging.WARNING, logger="jazzy_tabler.settings"):
-        classes = _html_classes(admin_client.get("/admin/blog/post/").content.decode())
+        tweaks = get_ui_tweaks()
 
-    assert not {"jazzy-navbar-fixed", "jazzy-navbar-auto"} & classes
-    assert 'navbar_fixed must be True, False or "auto"; using False' in caplog.messages
-    assert get_ui_tweaks()["navbar_fixed"] is False
+    assert tweaks["navbar_fixed"] == "auto"
+    assert 'navbar_fixed must be True, False or "auto"; using "auto"' in caplog.messages
+
+
+@pytest.mark.django_db
+def test_popup_keeps_no_room_for_a_bar(admin_client):
+    """A popup form has no top bar: <html> carries none of its classes."""
+    content = admin_client.get("/admin/blog/post/add/?_popup=1").content.decode()
+
+    assert "<header" not in content
+    assert not {"jazzy-navbar-fixed", "jazzy-navbar-auto"} & _html_classes(content)
 
 
 def _open(browser, server, viewport, mode="light", lang="en"):
@@ -86,11 +99,11 @@ def _scroll_to_end(page, url):
 @pytest.mark.parametrize("mode", ["light", "dark"])
 @pytest.mark.parametrize("lang", ["en", "ar"])
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
-def test_default_top_bar_scrolls_away_and_sidebar_stays(demo_server, browser, viewport, lang, mode):
-    """With the defaults the top bar scrolls with the page; from lg up the sidebar stays at the top."""
-    context, page = _open(browser, demo_server, viewport, mode, lang)
+def test_unfixed_top_bar_scrolls_away_and_sidebar_stays(scrolling_bar_server, browser, viewport, lang, mode):
+    """navbar_fixed False scrolls the top bar with the page; from lg up the sidebar stays at the top."""
+    context, page = _open(browser, scrolling_bar_server, viewport, mode, lang)
 
-    scrolled = _scroll_to_end(page, f"{demo_server.base_url}/admin/blog/post/")
+    scrolled = _scroll_to_end(page, f"{scrolling_bar_server.base_url}/admin/blog/post/")
     assert scrolled > 100
     assert page.evaluate(f"({BAR}).getBoundingClientRect().top") == -scrolled
     if viewport is DESKTOP:
