@@ -895,7 +895,7 @@ select:not(.form-select):not([multiple]):focus {
    ========================================================================== */
 #jazzy-actions {
     position: sticky;
-    top: calc(var(--jazzy-navbar-space) + .5rem);
+    top: calc(var(--jazzy-navbar-height) + .5rem);
 }
 
 #jazzy-actions .d-flex {
