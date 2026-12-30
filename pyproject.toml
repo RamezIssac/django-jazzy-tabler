@@ -57,18 +57,3 @@ pythonpath = ["."]
 markers = [
     "screenshots: browser-based screenshot matrix and layout assertions (opt-in: JAZZY_SCREENSHOTS=1, needs the 'screenshots' dependency group)",
 ]
-
-# Before and after pictures: DEMO_ADMIN_USERNAME=admin DEMO_ADMIN_PASSWORD=admin qa-gates shots --base origin/develop
-[tool.qa-gates.shots]
-prepare = ["python manage.py migrate --run-syncdb -v0", "python manage.py seed_demo --with-superuser -v0"]
-serve = "python manage.py runserver 127.0.0.1:{port} --noreload"
-languages = ["en", "ar"]
-login = {page = "/admin/login/", fields = {username = "DEMO_ADMIN_USERNAME", password = "DEMO_ADMIN_PASSWORD"}}
-pages = [
-    "/admin/",
-    "/admin/blog/post/",
-    "/admin/blog/post/1/change/",
-    {path = "/admin/blog/sponsorship/1/change/", name = "form with shared rows"},
-    {path = "/admin/blog/sponsorship/1/change/", name = "form with lines", click = ['[data-bs-target="#tab-sponsorship-lines"]']},
-    {path = "/admin/blog/author/1/change/", name = "form with dated lines", click = ['[data-bs-target="#tab-posts"]']},
-]
