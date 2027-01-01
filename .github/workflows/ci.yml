@@ -3,6 +3,7 @@ name: ci
 on:
   push:
     branches: [develop, main]
+  # Checks wait for "ready for review": a new job without `needs` takes the same draft `if`.
   pull_request:
     branches: [develop, main]
     types: [opened, synchronize, reopened, ready_for_review]
